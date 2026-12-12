@@ -15,7 +15,7 @@ Thông tin từ trao đổi được phân biệt với bằng chứng file tạ
 | Dữ liệu và data audit | Chưa có artifacts trong thư mục được kiểm kê | Không thấy dataset, dictionary, audit report hoặc data manifest; chưa có bằng chứng tải/audit dữ liệu |
 | Protocol/preregistration | Chưa có bằng chứng đã khóa hoặc đăng ký trước | K01–K13 vẫn là quyết định cần ghi theo giai đoạn; PLAN không thay thế protocol đã khóa |
 | Huấn luyện, calibration, SHAP, stability | Chưa có mã hoặc artifacts trong thư mục | Chưa có bằng chứng fit model, batch seeds, kết quả hay tests ML |
-| Repo GitHub mới | Đã tạo private, đang chuẩn bị push ban đầu | `nguyentrann0703/credit-default-reliability`, Git local nhánh `main`, `origin` đã nối |
+| Repo GitHub mới | Đã tạo private và push bộ tài liệu | `nguyentrann0703/credit-default-reliability`, nhánh `main`; GitHub xác nhận commit/tree gồm đúng sáu file |
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị tài liệu
 
@@ -35,7 +35,7 @@ Thông tin từ trao đổi được phân biệt với bằng chứng file tạ
 
 **Phạm vi:** chỉ đưa README.md, PROPOSAL.md, PLAN.md, PROGRESS.md, .gitignore và DSAI-concepts.html vào phiên bản. PDF gốc được ignore và giữ nguyên local; không tải dữ liệu hoặc chạy thực nghiệm ML.
 
-**Push:** bước tiếp theo là commit và push bộ sáu file, sau đó đối chiếu commit/tree từ GitHub. Chưa ghi nhận push hoàn tất tại thời điểm entry này.
+**Push và kiểm tra:** đã commit và push bộ sáu file lên `origin/main`; GitHub API xác nhận commit và root tree khớp, không có PDF. Trước commit đã kiểm tra index đúng allowlist, PDF được ignore, các liên kết Markdown local hợp lệ, hash PDF/HTML và nội dung PLAN/PROPOSAL không đổi. Bằng chứng kiểm tra được lưu ngoài dự án tại `../reports/DSAI-github-2026-12-13/`; cập nhật nhật ký này sẽ được commit và push tiếp theo.
 
 ## Mẫu ghi nhận tiếp theo
 
