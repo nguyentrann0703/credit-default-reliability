@@ -30,6 +30,9 @@ def test_synthetic_pipeline_produces_nine_variants_without_test_predictions(tmp_
     manifest = json.loads((tmp_path/'run'/'manifest.json').read_text())
     assert manifest['reference_ids'] and manifest['background_ids']
     assert len(manifest['artifact_sha256']) >= 6
+    def reject_constant(value):
+        raise ValueError(f'Nonstandard JSON constant: {value}')
+    json.loads((tmp_path/'run'/'fit_records.json').read_text(),parse_constant=reject_constant)
     memberships = pd.read_csv(tmp_path/'run'/'splits.csv')
     roles = memberships[memberships.run_id.eq('partition')]
     test_ids = set(roles[roles.partition.eq('test')].row_id)

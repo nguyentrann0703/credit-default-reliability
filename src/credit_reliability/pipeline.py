@@ -85,7 +85,9 @@ def run(frame, config, output, source_hash):
                         importance.append(dict(**context,variant='raw',class_id=1,output_space='probability',feature=feature,mean_abs_shap=float(imp[j]),rank=float(ranks[j])))
                         for i,row_id in enumerate(reference.ID):
                             phis.append(dict(**context,variant='raw',class_id=1,row_id=int(row_id),feature=feature,phi=float(phi[i,j]),base_value=float(base[i]),output_space='probability'))
-                    fit_records.append(dict(**context,parameters=model.named_steps['model'].get_params(),
+                    parameters = {k:(str(v) if isinstance(v,float) and not np.isfinite(v) else v)
+                                  for k,v in model.named_steps['model'].get_params().items()}
+                    fit_records.append(dict(**context,parameters=parameters,
                         train_rows=len(train),train_unique_ids=int(train.ID.nunique()),
                         calibration_rows=len(cal),evaluation_rows=len(evaluation),
                         transformed_features=model.named_steps['preprocess'].get_feature_names_out().tolist(),
@@ -105,7 +107,7 @@ def run(frame, config, output, source_hash):
     for name,table in tables.items():
         table.to_csv(output/f'{name}.csv',index=False)
     (output/'warnings.json').write_text(json.dumps(warning_rows,indent=2)+'\n')
-    (output/'fit_records.json').write_text(json.dumps(fit_records,indent=2)+'\n')
+    (output/'fit_records.json').write_text(json.dumps(fit_records,indent=2,allow_nan=False)+'\n')
     (output/'config.json').write_text(json.dumps(config,sort_keys=True,indent=2)+'\n')
     try:
         commit = subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
