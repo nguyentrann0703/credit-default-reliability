@@ -37,9 +37,9 @@ stability, fit metadata, timing, warnings and manifest are generated alongside t
 The local manifest stores config/code/source/artifact hashes, exact versions, Git commit
 plus dirty state, roles and panel IDs, timings and process peak RSS. RSS is process-level
 high-water memory, not a per-model allocation measurement. Threadpoolctl limits CPU pools
+to ≤4; XGB also has n_jobs≤4 and CPU hist/device parameters. SHAP stays sequential.
 Nonfinite estimator configuration sentinels (XGBoost's default missing=`nan`) are encoded
 as strings in strict JSON metadata; prediction/SHAP nonfinite values fail validation.
-to ≤4; XGB also has n_jobs≤4 and CPU hist/device parameters. SHAP stays sequential.
 
 The manifest's paths are relative to its run directory. Its hash map intentionally covers
 CSV/config/fit/warnings files; report and manifest are generated last and are not recursive
