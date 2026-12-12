@@ -1,0 +1,15 @@
+{
+  "mode": "pilot",
+  "protocol_version": "0.1-proposed",
+  "split_seed": 271828,
+  "seeds": [1101, 1102],
+  "model_seed": 31415,
+  "explainer_seed": 161803,
+  "train_n": 1200,
+  "calibration_n": 800,
+  "eval_n": 240,
+  "background_n": 8,
+  "reference_n": 16,
+  "shap_permutations": 1,
+  "threads": 4
+}

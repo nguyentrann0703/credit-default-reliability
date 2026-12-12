@@ -1,0 +1,17 @@
+{
+  "dataset": "Default of Credit Card Clients",
+  "uci_id": 350,
+  "source": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+  "download_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+  "local_raw_path": "data/raw/uci_credit_default.xls",
+  "archive_member": "default of credit card clients.xls",
+  "sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "size_bytes": 5539328,
+  "sheet": "Data",
+  "header_zero_based": 1,
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H",
+  "retrieval": "Reused coordinator's official archive probe on 2026-12-13; XLS bytes verified independently; no raw changes",
+  "raw_policy": "Immutable local bytes; verify hash before every load; original IDs and target preserved; binaries ignored"
+}

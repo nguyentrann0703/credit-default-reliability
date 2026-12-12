@@ -1,0 +1,27 @@
+{
+  "mode": "proposed_main_not_executable",
+  "protocol_version": "0.1-proposed",
+  "status": "owner_review_required_before_stage6",
+  "dataset_manifest": "data/manifest.json",
+  "split_seed": 271828,
+  "resample_seeds": [2101,2102,2103,2104,2105,2106,2107,2108,2109,2110],
+  "model_seed": 31415,
+  "explainer_seed": 161803,
+  "cv_seed": 57721,
+  "panel_seed": 271834,
+  "roles": {"train":0.6,"calibration":0.1,"dev_eval":0.1,"test":0.2},
+  "tuning": {
+    "cv_folds": 3,
+    "selection_metric": "roc_auc",
+    "lr": [{"C":0.1},{"C":1.0},{"C":10.0}],
+    "tree": [{"max_depth":2,"min_samples_leaf":20},{"max_depth":3,"min_samples_leaf":20},{"max_depth":4,"min_samples_leaf":20},{"max_depth":3,"min_samples_leaf":50}],
+    "xgb": [{"max_depth":2,"learning_rate":0.05,"n_estimators":100},{"max_depth":3,"learning_rate":0.05,"n_estimators":100},{"max_depth":2,"learning_rate":0.1,"n_estimators":100},{"max_depth":2,"learning_rate":0.05,"n_estimators":200}],
+    "budget_cv_fits":33,
+    "early_stopping":false
+  },
+  "calibration": {"variants":["raw","platt","isotonic"],"platt_score":"logit(clip(p_default,1e-6,1-1e-6))","platt_C":1000000,"isotonic_score":"p_default"},
+  "ece": {"bins":10,"strategy":"equal_width","boundaries":"left_closed_right_open_except_last_includes_1"},
+  "shap": {"variant":"raw","class_id":1,"output_space":"probability","explainer":"PermutationExplainer","masker":"Independent","background_n":32,"reference_n":128,"permutations":5,"feature_units":"23_original_columns"},
+  "resampling": "stratified_customer_bootstrap_in_fixed_train_pool_excluding_background",
+  "threads":4
+}
