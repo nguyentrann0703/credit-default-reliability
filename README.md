@@ -15,6 +15,8 @@ Ba câu hỏi nghiên cứu:
 | [PROPOSAL.md](./PROPOSAL.md) | Đề cương tiếng Việt độc lập, nguyên văn ba RQ, phạm vi và sản phẩm dự kiến |
 | [PLAN.md](./PLAN.md) | 12 task triển khai, yêu cầu cần giữ và K01–K13 còn mở |
 | [PROGRESS.md](./PROGRESS.md) | Nhật ký thực tế, bằng chứng tiến độ và bước tiếp theo |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Cách chia Task, làm nhánh, kiểm tra và review PR trong nhóm |
+| [AGENTS.md](./AGENTS.md) / [CLAUDE.md](./CLAUDE.md) | Hướng dẫn agent theo phạm vi và trạng thái thực tế của dự án |
 | [DSAI-concepts.html](./DSAI-concepts.html) | Trang học khái niệm có số liệu giả lập; mở file bằng trình duyệt |
 | [.gitignore](./.gitignore) | Giữ PDF gốc và các file môi trường local ngoài phiên bản Git |
 

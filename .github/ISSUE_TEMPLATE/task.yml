@@ -1,0 +1,76 @@
+name: Task
+description: Đầu việc nghiên cứu, code hoặc tài liệu với đầu ra và cách nghiệm thu rõ ràng.
+title: "[Task] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Một issue cho một đầu ra có thể nghiệm thu. Đọc [PLAN](https://github.com/nguyentrann0703/credit-default-reliability/blob/main/PLAN.md) và [CONTRIBUTING](https://github.com/nguyentrann0703/credit-default-reliability/blob/main/CONTRIBUTING.md).
+        Trước khi bắt đầu, ghi một người phụ trách và một người nhận tiếp/review; không cần có sẵn dataset hay run ID cho việc tài liệu.
+  - type: input
+    id: plan-task
+    attributes:
+      label: Task / mục trong PLAN
+      description: Ghi số Task, mục hoặc URL; việc chung ngoài PLAN có thể ghi không áp dụng và lý do.
+      placeholder: "Task 3 — Data Dictionary; hoặc chung — hướng dẫn repo"
+    validations:
+      required: false
+  - type: dropdown
+    id: rq
+    attributes:
+      label: RQ liên quan
+      description: Chọn RQ chính; ghi thêm trong mục tiêu nếu liên quan nhiều RQ.
+      options:
+        - RQ1
+        - RQ2
+        - RQ3
+        - Chung / không áp dụng
+    validations:
+      required: false
+  - type: textarea
+    id: goal
+    attributes:
+      label: Mục tiêu và lý do
+      placeholder: Đầu ra này giải quyết điều gì và giúp ai thực hiện bước tiếp theo?
+    validations:
+      required: true
+  - type: input
+    id: handoff
+    attributes:
+      label: Người phụ trách → người nhận tiếp / reviewer
+      placeholder: Tên hoặc GitHub handle; có thể bổ sung trước khi bắt đầu.
+    validations:
+      required: false
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Đầu vào và phụ thuộc
+      description: Link tài liệu, issue, quyết định còn mở hoặc dữ liệu cần thiết; ghi không áp dụng nếu không có.
+    validations:
+      required: false
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Đầu ra dự kiến
+      description: Nêu file/tài liệu; thêm schema hoặc artifact khi liên quan. Không cần run ID cho docs-only.
+      placeholder: "Ví dụ: CONTRIBUTING.md; hoặc docs/data_dictionary.md với tên biến, ý nghĩa, kiểu và mã giá trị."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Done when — tiêu chí và cách kiểm
+      description: Viết checklist có thể kiểm chứng; ghi cách kiểm từng đầu ra. Task chỉ Done sau PR được review và merge.
+      placeholder: |
+        - [ ] Đầu ra ... đáp ứng ...; kiểm bằng ...
+        - [ ] Tài liệu/bàn giao được cập nhật nếu liên quan.
+        - [ ] PR có bằng chứng kiểm, được reviewer khác approve và đã merge.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Giới hạn phạm vi / không làm
+      description: Nêu việc để sau, giả định chưa chốt hoặc blocker; phân biệt pilot và thực nghiệm chính nếu có.
+    validations:
+      required: false
