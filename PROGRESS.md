@@ -12,9 +12,9 @@ Thông tin từ trao đổi được phân biệt với bằng chứng file tạ
 | Học workflow FaceTrace | Đã xem theo thông tin trao đổi | Chỉ học cách tổ chức; không đồng nghĩa đã áp dụng pipeline hoặc license vào DSAI |
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Related Work | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
-| Dữ liệu và data audit | Chưa có artifacts trong thư mục được kiểm kê | Không thấy dataset, dictionary, audit report hoặc data manifest; chưa có bằng chứng tải/audit dữ liệu |
-| Protocol/preregistration | Chưa có bằng chứng đã khóa hoặc đăng ký trước | K01–K13 vẫn là quyết định cần ghi theo giai đoạn; PLAN không thay thế protocol đã khóa |
-| Huấn luyện, calibration, SHAP, stability | Chưa có mã hoặc artifacts trong thư mục | Chưa có bằng chứng fit model, batch seeds, kết quả hay tests ML |
+| Dữ liệu và data audit | Đã audit bytes gốc UCI ở worktree chuẩn bị | Manifest/checksum, dictionary 25 cột, aggregate audit và inputs Table 3/4; raw ignored |
+| Protocol/preregistration | Candidate v0.1 proposed, chưa khóa/đăng ký | EXPERIMENTAL_DESIGN điền K01–K13 để owner review trước stage 6 |
+| Huấn luyện, calibration, SHAP, stability | Có pipeline và pilot CPU giới hạn | Hai resample train nhỏ × ba model × ba variants; final test không score; không phải batch chính |
 | Repo GitHub mới | Đã tạo private và push bộ tài liệu | `nguyentrann0703/credit-default-reliability`, nhánh `main`; GitHub xác nhận commit/tree gồm đúng sáu file |
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị tài liệu
@@ -37,7 +37,45 @@ Thông tin từ trao đổi được phân biệt với bằng chứng file tạ
 
 **Push và kiểm tra:** đã commit và push bộ sáu file lên `origin/main`; GitHub API xác nhận commit và root tree khớp, không có PDF. Trước commit đã kiểm tra index đúng allowlist, PDF được ignore, các liên kết Markdown local hợp lệ, hash PDF/HTML và nội dung PLAN/PROPOSAL không đổi. Bằng chứng kiểm tra được lưu ngoài dự án tại `../reports/DSAI-github-2026-12-13/`; cập nhật nhật ký này sẽ được commit và push tiếp theo.
 
-## Mẫu ghi nhận tiếp theo
+## Ghi nhận 13/12/2026 — Chuẩn bị nghiên cứu giai đoạn 1–5
+
+**Task trong PLAN:** Task 1/3 chuẩn bị hồ sơ và audit; Task 4–9 dựng interfaces và kiểm nhỏ;
+Task 10A pilot tích hợp. Không đánh dấu 12 task nghiên cứu đã hoàn thành. Related Work
+Task 2, main batch, Tables/Figures khoa học, bản thảo và khóa protocol vẫn chưa làm.
+
+**Output:** [audit](docs/data_audit_report.md), dictionary, Tables 3/4 input CSV;
+[candidate design](EXPERIMENTAL_DESIGN.md) v0.1 với K01–K13 cụ thể nhưng proposed;
+schema/config/synthetic examples; [handoff](docs/handoff.md) cho vai trò chưa biết tên,
+chưa gửi phân công; code load/audit/preprocess/split/train/calibrate/evaluate/explain/
+stability/report, môi trường local có requirements.lock và tests.
+
+**Audit:** 30.000 × 25, 23 predictors; 6.636 default (22,12%); không missing/trùng ID.
+Có 56 predictor duplicate extra rows, 35 predictor+label extra rows và 21 profile groups
+có cả hai nhãn. Giá trị âm/0/cực trị và mã chưa rõ nghĩa giữ nguyên; cross-role profile
+overlap được báo cáo, không tự xóa. Hash XLS khớp `30c6be3a…700933`.
+
+**Pilot:** config `configs/pilot.json`; train 1200, calibration 800, dev_eval 240;
+hai training resample seeds 1101/1102; B=8, E=16 cố định; một permutation SHAP;
+LR/tree/XGB với raw/Platt/isotonic. Final test 6000 khách hàng chỉ dùng cho audit/
+stratification, không predict/tune/SHAP. Chỉ số pilot là diagnostics, không chọn winner.
+Run và verification thực tế được ghi trong `results/evidence/` và report ngoài repo.
+
+**Check/giới hạn:** suite `.venv/bin/python -m pytest -q`: 13 tests pass. Run cuối
+`pilot-20261213-03` chạy từ code commit sạch `56dd3d0`, 2,576 giây, peak process RSS
+359.514.112 bytes, 0 warnings; 4.320 predictions development, 18 metric rows,
+2.208 signed phi rows, 138 importance rows và 3 stability pairs. Artifact/schema/hash/
+ID/metric/SHAP/strict-JSON checks pass; [evidence](results/evidence/pilot-20261213-03/report.md).
+Lỗi metadata XGBoost `NaN` ở pilot trước được test tái hiện rồi sửa thành strict JSON;
+ba lần chạy pilot kỹ thuật đều nhỏ, không phải batch chính. Python 3.11.15/macOS arm64
+đã chạy; không hứa hỗ trợ OS/Python chưa test.
+Main mode bị CLI chặn; pilot ≤2 seeds và ≤4 CPU threads. SHAP cộng tính không chứng
+minh hội tụ thứ hạng; calibration nhỏ, PAY numeric spacing và repeated profiles cần
+owner review. Không tạo PREREGISTRATION locked, không liên hệ thành viên, không cloud.
+
+**Next:** review độc lập PR chuẩn bị; owner review/amend K01–K13 trước stage 6.
+Không lấy điểm pilot hoặc final test để đổi RQ/model/dataset hay viết kết luận khoa học.
+
+## Mẫu ghi nhận tiếp theo (mẫu trống)
 
 Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc blocker, không chuyển dự định thành kết quả.
 

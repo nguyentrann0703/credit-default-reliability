@@ -1,0 +1,26 @@
+uci_code,column,role,dtype,units,meaning,codes,source,proposed_handling
+ID,ID,row_id,integer,,Original customer identifier; never a predictor,,UCI dataset 350 variable information,exclude
+X1,LIMIT_BAL,predictor,integer,NTD,Granted credit including supplementary family credit,,UCI dataset 350 variable information,retain unchanged in raw
+X2,SEX,predictor,integer,,SEX,1 male; 2 female,UCI dataset 350 variable information,retain unchanged in raw
+X3,EDUCATION,predictor,integer,,EDUCATION,1 graduate school; 2 university; 3 high school; 4 others; observed 0/5/6 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X4,MARRIAGE,predictor,integer,,MARRIAGE,1 married; 2 single; 3 others; observed 0 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X5,AGE,predictor,integer,years,Age,,UCI dataset 350 variable information,retain unchanged in raw
+X6,PAY_0,predictor,integer,,Repayment status September 2005,-1 duly paid; 1..8 months delay; 9 at least nine; observed -2/0 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X7,PAY_2,predictor,integer,,Repayment status August 2005,-1 duly paid; 1..8 months delay; 9 at least nine; observed -2/0 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X8,PAY_3,predictor,integer,,Repayment status July 2005,-1 duly paid; 1..8 months delay; 9 at least nine; observed -2/0 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X9,PAY_4,predictor,integer,,Repayment status June 2005,-1 duly paid; 1..8 months delay; 9 at least nine; observed -2/0 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X10,PAY_5,predictor,integer,,Repayment status May 2005,-1 duly paid; 1..8 months delay; 9 at least nine; observed -2/0 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X11,PAY_6,predictor,integer,,Repayment status April 2005,-1 duly paid; 1..8 months delay; 9 at least nine; observed -2/0 undocumented,UCI dataset 350 variable information,retain unchanged in raw
+X12,BILL_AMT1,predictor,integer,NTD,Bill statement September 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X13,BILL_AMT2,predictor,integer,NTD,Bill statement August 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X14,BILL_AMT3,predictor,integer,NTD,Bill statement July 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X15,BILL_AMT4,predictor,integer,NTD,Bill statement June 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X16,BILL_AMT5,predictor,integer,NTD,Bill statement May 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X17,BILL_AMT6,predictor,integer,NTD,Bill statement April 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X18,PAY_AMT1,predictor,integer,NTD,Previous payment September 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X19,PAY_AMT2,predictor,integer,NTD,Previous payment August 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X20,PAY_AMT3,predictor,integer,NTD,Previous payment July 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X21,PAY_AMT4,predictor,integer,NTD,Previous payment June 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X22,PAY_AMT5,predictor,integer,NTD,Previous payment May 2005,,UCI dataset 350 variable information,retain unchanged in raw
+X23,PAY_AMT6,predictor,integer,NTD,Previous payment April 2005,,UCI dataset 350 variable information,retain unchanged in raw
+Y,default payment next month,target,integer,,Next-month default,0 non-default; 1 default,UCI dataset 350 variable information,retain unchanged in raw

@@ -1,0 +1,12 @@
+{
+  "data_kind": "SYNTHETIC_SCHEMA_EXAMPLE_NOT_RESULTS",
+  "schema_version": "1.0",
+  "description": "Illustrative values only, do not put these in report results. run IDs and customers are fictional.",
+  "split": {"run_id":"example-s11","seed":11,"row_id":900001,"partition":"train_draw","draw_index":0},
+  "prediction": {"run_id":"example-s11","model":"lr","seed":11,"variant":"raw","row_id":900002,"partition":"dev_eval","class_id":1,"y_true":1,"p_default":0.7},
+  "metrics": {"run_id":"example-s11","model":"lr","seed":11,"variant":"raw","partition":"dev_eval","class_id":1,"n":2,"roc_auc":1.0,"average_precision":1.0,"brier":0.065,"ece":0.25},
+  "shap_value": {"run_id":"example-s11","model":"lr","seed":11,"variant":"raw","class_id":1,"row_id":900002,"feature":"AGE","phi":0.01,"base_value":0.2,"output_space":"probability"},
+  "importance": {"run_id":"example-s11","model":"lr","seed":11,"variant":"raw","class_id":1,"output_space":"probability","feature":"AGE","mean_abs_shap":0.01,"rank":3.5},
+  "stability": {"model":"lr","run_a":"example-s11","run_b":"example-s12","variant":"raw","class_id":1,"output_space":"probability","spearman":null,"na_reason":"constant_importance","rank_tie_count_a":22,"rank_tie_count_b":22,"zero_count_a":23,"zero_count_b":23,"jaccard_5":1.0,"jaccard_10":1.0},
+  "manifest_shape": {"mode":"smoke","protocol_status":"proposed","test_scored":false,"reference_ids":[900002],"background_ids":[900003],"artifact_sha256":{"predictions.csv":"example-placeholder-not-a-real-hash"}}
+}

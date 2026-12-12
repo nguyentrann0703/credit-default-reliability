@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "checks": {
+    "artifact_hashes": true,
+    "strict_json_metadata": true,
+    "schema_headers_and_unique_keys": true,
+    "predictions_probabilities_and_recomputed_metrics": true,
+    "sealed_test_disjoint_calibration_fixed_panels_changed_train": true,
+    "shap_probability_additivity_importance_ranks": true,
+    "cpu_warnings_clean_commit_and_code_hash": true,
+    "raw_pdf_html_hashes_unchanged": true,
+    "rqs_links_diff_check": true,
+    "pytest": "13 passed in 4.01s"
+  },
+  "run": "results/runs/pilot-20261213-03",
+  "source_commit": "56dd3d0040539933ad651dfee20ff2d22e84d4a7",
+  "code_sha256": "30a94f6098e44f9c874333e1e89377b203c93e5302400aefe0b0ea5428a42f88",
+  "artifact_rows": {
+    "predictions": 4320,
+    "metrics": 18,
+    "shap_values": 2208,
+    "importance": 138,
+    "stability": 3
+  },
+  "limits": {
+    "resamples": 2,
+    "models": 3,
+    "variants": 3,
+    "train": 1200,
+    "calibration": 800,
+    "dev_eval": 240,
+    "background": 8,
+    "reference": 16,
+    "permutations": 1,
+    "threads": 4
+  },
+  "test_customers_unscored": 6000,
+  "elapsed_seconds": 2.5760960420011543,
+  "max_rss_bytes": 359514112,
+  "warnings_count": 0
+}

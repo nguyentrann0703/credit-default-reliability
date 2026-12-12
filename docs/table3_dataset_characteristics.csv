@@ -1,0 +1,13 @@
+characteristic,value,status
+rows,30000.0,measured-original-raw
+columns,25.0,measured-original-raw
+predictors,23.0,measured-original-raw
+missing_cells,0.0,measured-original-raw
+id_duplicate_extra_rows,0.0,measured-original-raw
+full_row_duplicate_extra_rows,0.0,measured-original-raw
+predictor_duplicate_extra_rows,56.0,measured-original-raw
+predictor_label_duplicate_extra_rows,35.0,measured-original-raw
+conflicting_profile_groups,21.0,measured-original-raw
+default_rate,0.2212,measured-original-raw
+class_0_count,23364.0,measured-original-raw
+class_1_count,6636.0,measured-original-raw

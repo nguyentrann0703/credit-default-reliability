@@ -8,3 +8,14 @@ __pycache__/
 .venv/
 .env
 !.env.example
+
+# Original dataset bytes and customer-level artifacts remain local.
+/data/raw/*.xls
+/data/raw/*.zip
+/data/processed/
+/results/runs/
+/.pytest_cache/
+/.ruff_cache/
+*.joblib
+*.ubj
+*.pkl
