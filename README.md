@@ -21,6 +21,7 @@ Ba câu hỏi nghiên cứu:
 | [Audit dữ liệu](./docs/data_audit_report.md) | Thống kê đo từ bytes gốc; dictionary và input Table 3/4 |
 | [Hướng dẫn pipeline](./docs/pipeline_guide.md) | Môi trường thực chạy, tests, lệnh pilot và artifacts |
 | [Bàn giao](./docs/handoff.md) | Vai trò đề xuất cho coordinator và hai thành viên; chưa gửi phân công |
+| [Bằng chứng pilot CPU](./results/evidence/pilot-20261213-03/report.md) | Aggregate feasibility diagnostics, không phải kết quả thực nghiệm chính |
 | [DSAI-concepts.html](./DSAI-concepts.html) | Trang học khái niệm có số liệu giả lập; mở file bằng trình duyệt |
 | [.gitignore](./.gitignore) | Giữ PDF gốc và các file môi trường local ngoài phiên bản Git |
 

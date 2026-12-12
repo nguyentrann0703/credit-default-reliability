@@ -1,0 +1,4 @@
+model,run_a,run_b,variant,class_id,output_space,spearman,na_reason,rank_tie_count_a,rank_tie_count_b,zero_count_a,zero_count_b,jaccard_5,jaccard_10
+lr,pilot-20261213-03-s1101,pilot-20261213-03-s1102,raw,1,probability,0.25395256916996045,,0,0,0,0,0.1111111111111111,0.3333333333333333
+tree,pilot-20261213-03-s1101,pilot-20261213-03-s1102,raw,1,probability,-0.018211920529801324,,16,16,17,17,0.1111111111111111,0.42857142857142855
+xgb,pilot-20261213-03-s1101,pilot-20261213-03-s1102,raw,1,probability,0.3693385666577362,,10,3,11,4,0.25,0.5384615384615384

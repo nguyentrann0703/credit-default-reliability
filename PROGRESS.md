@@ -60,8 +60,14 @@ LR/tree/XGB với raw/Platt/isotonic. Final test 6000 khách hàng chỉ dùng c
 stratification, không predict/tune/SHAP. Chỉ số pilot là diagnostics, không chọn winner.
 Run và verification thực tế được ghi trong `results/evidence/` và report ngoài repo.
 
-**Check/giới hạn:** suite `.venv/bin/python -m pytest -q`; xem evidence cho số test và
-run cuối. Python 3.11.15/macOS arm64 đã chạy; không hứa hỗ trợ OS/Python chưa test.
+**Check/giới hạn:** suite `.venv/bin/python -m pytest -q`: 13 tests pass. Run cuối
+`pilot-20261213-03` chạy từ code commit sạch `56dd3d0`, 2,576 giây, peak process RSS
+359.514.112 bytes, 0 warnings; 4.320 predictions development, 18 metric rows,
+2.208 signed phi rows, 138 importance rows và 3 stability pairs. Artifact/schema/hash/
+ID/metric/SHAP/strict-JSON checks pass; [evidence](results/evidence/pilot-20261213-03/report.md).
+Lỗi metadata XGBoost `NaN` ở pilot trước được test tái hiện rồi sửa thành strict JSON;
+ba lần chạy pilot kỹ thuật đều nhỏ, không phải batch chính. Python 3.11.15/macOS arm64
+đã chạy; không hứa hỗ trợ OS/Python chưa test.
 Main mode bị CLI chặn; pilot ≤2 seeds và ≤4 CPU threads. SHAP cộng tính không chứng
 minh hội tụ thứ hạng; calibration nhỏ, PAY numeric spacing và repeated profiles cần
 owner review. Không tạo PREREGISTRATION locked, không liên hệ thành viên, không cloud.
