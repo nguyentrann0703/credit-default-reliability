@@ -1,0 +1,10 @@
+# Đề cương gốc chỉ giữ local
+/02_Mo_ta.pdf
+
+# File hệ điều hành và môi trường phát triển local
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+!.env.example
