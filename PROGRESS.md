@@ -13,9 +13,9 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 giữ I1–I5 resolved ở mức đặc tả, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic nhóm đã chạy30 fits ngày14/12, chờ review; preregistration/main/test chưa mở |
+| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 đã có implementation/dev evidence, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic30 đã review/merge qua PR8; PR9 implementation chờ review; preregistration/main/test chưa mở |
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline v0.4, CV570 và kiểm dev full sizes; PR9 chờ review | 42 tests; dev1101/1102/B128/E512/10 permutations và verifier độc lập; main10/test cuối chưa chạy; không phải kết quả RQ |
-| Kho mã GitHub mới | Kho riêng tư; hiện có thêm đầu ra chuẩn bị và PR8 đang rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
+| Kho mã GitHub mới | Kho riêng tư; PR8 đã merge, PR9 pipeline/dev đang chờ rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
 ## Ghi nhận 14/12/2026 — Pipeline v0.4 và evidence nghiệm thu dev
 
