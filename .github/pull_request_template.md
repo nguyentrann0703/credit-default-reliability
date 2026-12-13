@@ -10,13 +10,13 @@
 
 ## Thay đổi chính
 
-<!-- File/đầu ra quan trọng, hướng dẫn reviewer đọc; giải thích nếu PR dài hơn khoảng 400 dòng. -->
+<!-- Tệp/đầu ra quan trọng, hướng dẫn người rà soát đọc; giải thích nếu PR dài hơn khoảng 400 dòng. -->
 
 ## Đầu vào, đầu ra và bằng chứng
 
-<!-- Docs-only: nêu tài liệu liên quan, không cần dataset hoặc run ID.
-Nếu có dữ liệu/thực nghiệm: nguồn/checksum, config/seeds, run IDs, artifact/mapping và phiên bản môi trường để tái lập.
-Ghi rõ synthetic/giả lập, pilot hay thực nghiệm chính; không coi job chạy xong là kết quả đã kiểm. -->
+<!-- Chỉ tài liệu: nêu tài liệu liên quan, không cần bộ dữ liệu hoặc mã lần chạy.
+Nếu có dữ liệu/thực nghiệm: nguồn/checksum, cấu hình/seeds, mã lần chạy, sản phẩm lưu/ánh xạ và phiên bản môi trường để tái lập.
+Ghi rõ giả lập, pilot hay thực nghiệm chính; không coi tác vụ chạy xong là kết quả đã kiểm. -->
 
 ## Kiểm tra đã thực hiện
 
@@ -28,17 +28,17 @@ Ghi rõ synthetic/giả lập, pilot hay thực nghiệm chính; không coi job 
 
 ## Ảnh hưởng khoa học
 
-<!-- Có đổi split/protocol, mô hình, metric, calibration, SHAP hoặc cách diễn giải RQ không?
+<!-- Có đổi chia dữ liệu/quy trình thực nghiệm, mô hình, chỉ số, hiệu chuẩn, SHAP hoặc cách diễn giải RQ không?
 Nếu có: lý do, quyết định liên quan và phần phải chạy lại; thay đổi phạm vi đã duyệt cần trao đổi theo PLAN.
-Docs-only không ảnh hưởng phương pháp: ghi rõ không áp dụng. -->
+Chỉ tài liệu không ảnh hưởng phương pháp: ghi rõ không áp dụng. -->
 
-## Checklist trước khi xin review
+## Danh sách kiểm tra trước khi xin rà soát
 
 - [ ] Đầu ra và phạm vi khớp issue/mục tiêu; đã nêu phần chưa hoàn thành.
 - [ ] Đã ghi bằng chứng kiểm thực tế và giới hạn ở trên.
-- [ ] Code ML mới có test logic quan trọng, hoặc đã giải thích không áp dụng (ví dụ docs-only).
-- [ ] Tài liệu/bàn giao và PROGRESS được cập nhật khi có milestone, hoặc đã nêu không áp dụng.
-- [ ] Không đưa secrets, `.env`, PDF gốc, dataset lớn hoặc weights vào commit.
+- [ ] Mã nguồn ML mới có kiểm thử logic quan trọng, hoặc đã giải thích không áp dụng (ví dụ chỉ tài liệu).
+- [ ] Tài liệu/bàn giao và PROGRESS được cập nhật khi có mốc hoàn thành, hoặc đã nêu không áp dụng.
+- [ ] Không đưa thông tin bí mật, `.env`, PDF gốc, bộ dữ liệu lớn hoặc trọng số vào commit.
 - [ ] Đã nêu ảnh hưởng khoa học; phân biệt số giả lập/pilot với kết quả chính nếu liên quan.
 
-<!-- Nhờ ít nhất một reviewer khác người viết. Chờ review và merge bởi người có quyền theo CONTRIBUTING; checklist này không thay approval. -->
+<!-- Nhờ ít nhất một người rà soát khác người viết. Chờ rà soát và merge bởi người có quyền theo CONTRIBUTING; danh sách kiểm tra này không thay phê duyệt. -->

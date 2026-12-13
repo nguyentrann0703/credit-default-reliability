@@ -2,98 +2,115 @@
 
 **Cập nhật đến:** 13/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
 
-Thông tin từ trao đổi được phân biệt với bằng chứng file tại thời điểm kiểm kê. Không suy ra việc đã làm ngoài thư mục chỉ vì có ghi trong kế hoạch.
+Thông tin từ trao đổi được phân biệt với bằng chứng tệp tại thời điểm kiểm kê. Không suy ra việc đã làm ngoài thư mục chỉ vì có ghi trong kế hoạch.
 
 | Hạng mục | Trạng thái có thể xác nhận | Bằng chứng/phạm vi |
 |---|---|---|
-| Đọc/review đề cương | Đã thực hiện theo trao đổi trước; lần chuẩn bị này đối chiếu bản trích xuất đủ 12 trang | Dàn ý, RQ, chỉ số, seeds, Table/Figure được dùng làm nguồn tài liệu |
-| PLAN hiện hành | Đã có trước lần cập nhật này | PLAN lập ngày 12/12/2026, giữ 12 task và K01–K13 |
-| Trang khái niệm | Đã có | DSAI-concepts.html dùng số liệu giả lập; không phải results |
-| Học workflow FaceTrace | Đã xem theo thông tin trao đổi | Chỉ học cách tổ chức; không đồng nghĩa đã áp dụng pipeline hoặc license vào DSAI |
+| Đọc/rà soát đề cương | Đã thực hiện theo trao đổi trước; lần chuẩn bị này đối chiếu bản trích xuất đủ 12 trang | Dàn ý, RQ, chỉ số, seeds, Table/Figure được dùng làm nguồn tài liệu |
+| PLAN hiện hành | Đã có trước lần cập nhật này | PLAN lập ngày 12/12/2026, giữ 12 đầu việc và K01–K13 |
+| Trang khái niệm | Đã có | DSAI-concepts.html dùng số liệu giả lập; không phải kết quả |
+| Học quy trình làm việc FaceTrace | Đã xem theo thông tin trao đổi | Chỉ học cách tổ chức; không đồng nghĩa đã áp dụng pipeline hoặc giấy phép vào DSAI |
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
-| Related Work | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
-| Dữ liệu và data audit | Đã audit bytes gốc UCI ở worktree chuẩn bị | Manifest/checksum, dictionary 25 cột, aggregate audit và inputs Table 3/4; raw ignored |
-| Protocol/preregistration | Candidate v0.1 proposed, chưa khóa/đăng ký | EXPERIMENTAL_DESIGN điền K01–K13 để owner review trước stage 6 |
-| Huấn luyện, calibration, SHAP, stability | Có pipeline và pilot CPU giới hạn | Hai resample train nhỏ × ba model × ba variants; final test không score; không phải batch chính |
-| Repo GitHub mới | Đã tạo private và push bộ tài liệu | `nguyentrann0703/credit-default-reliability`, nhánh `main`; GitHub xác nhận commit/tree gồm đúng sáu file |
+| Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
+| Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
+| Quy trình thực nghiệm/preregistration | Phương án v0.1 được đề xuất, chưa khóa/đăng ký | EXPERIMENTAL_DESIGN điền K01–K13 để chủ sở hữu xem xét trước giai đoạn 6 |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Hai mẫu huấn luyện lấy lại nhỏ × ba mô hình × ba biến thể; tập kiểm tra cuối không chấm điểm; không phải lô chạy chính |
+| Kho mã GitHub mới | Đã tạo riêng tư và push bộ tài liệu | `nguyentrann0703/credit-default-reliability`, nhánh `main`; GitHub xác nhận commit/tree gồm đúng sáu tệp |
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị tài liệu
 
-**Đầu vào:** PDF gốc, PLAN hiện hành, HTML khái niệm và bản trích xuất nội dung đề cương đã có. Kiểm kê ban đầu chỉ thấy ba file PDF/PLAN/HTML. Trong quá trình làm, đường dẫn folder DSAI không còn tồn tại; tìm thấy cùng ba file ở folder `credit-default-reliability` với cả ba SHA256 khớp trước khi tiếp tục. Không thay tên folder hoặc metadata dự án trong lần chuẩn bị tài liệu này; việc folder đổi tên không chứng minh đã tạo repo GitHub.
+**Đầu vào:** PDF gốc, PLAN hiện hành, HTML khái niệm và bản trích xuất nội dung đề cương đã có. Kiểm kê ban đầu chỉ thấy ba tệp PDF/PLAN/HTML. Trong quá trình làm, đường dẫn thư mục DSAI không còn tồn tại; tìm thấy cùng ba tệp ở thư mục `credit-default-reliability` với cả ba SHA256 khớp trước khi tiếp tục. Không thay tên thư mục hoặc thông tin mô tả dự án trong lần chuẩn bị tài liệu này; việc thư mục đổi tên không chứng minh đã tạo kho mã GitHub.
 
-**Đầu ra:** PROPOSAL tiếng Việt đọc độc lập, README làm điểm vào, nhật ký này, PLAN cập nhật Spec/liên kết/trạng thái và .gitignore giữ riêng PDF local. PLAN vẫn giữ nguyên 12 task, phân biệt yêu cầu dàn ý/cách tổ chức/chi tiết còn mở. Chưa đánh dấu hoàn thành các task thực nghiệm.
+**Đầu ra:** PROPOSAL tiếng Việt đọc độc lập, README làm điểm vào, nhật ký này, PLAN cập nhật đặc tả/liên kết/trạng thái và .gitignore giữ riêng PDF cục bộ. PLAN vẫn giữ nguyên 12 đầu việc, phân biệt yêu cầu dàn ý/cách tổ chức/chi tiết còn mở. Chưa đánh dấu hoàn thành các đầu việc thực nghiệm.
 
-**Kiểm tra:** đối chiếu nguyên văn ba RQ với nguồn, kiểm các mô hình/metrics/seeds và Table 1–8/Figure 1–5; kiểm liên kết local, quy tắc ignore và hash PDF/HTML. Đây là kiểm tài liệu, không phải kiểm chứng pipeline hay kết quả ML. Chi tiết verification lưu ngoài thư mục dự án để không lẫn với artifacts nghiên cứu.
+**Kiểm tra:** đối chiếu nguyên văn ba RQ với nguồn, kiểm các mô hình/chỉ số/seeds và Table 1–8/Figure 1–5; kiểm liên kết cục bộ, quy tắc ignore và mã băm PDF/HTML. Đây là kiểm tài liệu, không phải kiểm chứng pipeline hay kết quả ML. Chi tiết kiểm chứng lưu ngoài thư mục dự án để không lẫn với sản phẩm lưu nghiên cứu.
 
-**Giới hạn/blocker:** chưa có kết quả khoa học để báo cáo; metadata references chưa audit đủ. Không có timeline, người phụ trách hoặc ngày giảng viên duyệt chính xác được cung cấp để ghi thêm.
+**Giới hạn/trở ngại:** chưa có kết quả khoa học để báo cáo; thông tin mô tả tài liệu tham khảo chưa audit đủ. Không có lịch trình, người phụ trách hoặc ngày giảng viên duyệt chính xác được cung cấp để ghi thêm.
 
 **Tiếp theo:** bắt đầu Task 1 và Task 3 trong PLAN: lập hồ sơ yêu cầu/đầu ra, ghi các quyết định khi đủ căn cứ, rồi tải nguồn UCI và audit dữ liệu. Đồng thời phát triển Task 2 từ danh mục tham khảo thành bảng tổng hợp các bài đã đọc. Lần cập nhật này chưa thực hiện các bước đó.
 
 ## Ghi nhận 13/12/2026 — Thiết lập GitHub
 
-**Đã thực hiện:** theo yêu cầu chủ sở hữu, khởi tạo Git tại thư mục `credit-default-reliability`, tạo repo private [nguyentrann0703/credit-default-reliability](https://github.com/nguyentrann0703/credit-default-reliability) và nối `origin`; nhánh local là `main`. Bản ghi chuẩn bị tài liệu phía trên là lịch sử trước khi có Git.
+**Đã thực hiện:** theo yêu cầu chủ sở hữu, khởi tạo Git tại thư mục `credit-default-reliability`, tạo kho mã riêng tư [nguyentrann0703/credit-default-reliability](https://github.com/nguyentrann0703/credit-default-reliability) và nối `origin`; nhánh cục bộ là `main`. Bản ghi chuẩn bị tài liệu phía trên là lịch sử trước khi có Git.
 
-**Phạm vi:** chỉ đưa README.md, PROPOSAL.md, PLAN.md, PROGRESS.md, .gitignore và DSAI-concepts.html vào phiên bản. PDF gốc được ignore và giữ nguyên local; không tải dữ liệu hoặc chạy thực nghiệm ML.
+**Phạm vi:** chỉ đưa README.md, PROPOSAL.md, PLAN.md, PROGRESS.md, .gitignore và DSAI-concepts.html vào phiên bản. PDF gốc được ignore và giữ nguyên cục bộ; không tải dữ liệu hoặc chạy thực nghiệm ML.
 
-**Push và kiểm tra:** đã commit và push bộ sáu file lên `origin/main`; GitHub API xác nhận commit và root tree khớp, không có PDF. Trước commit đã kiểm tra index đúng allowlist, PDF được ignore, các liên kết Markdown local hợp lệ, hash PDF/HTML và nội dung PLAN/PROPOSAL không đổi. Bằng chứng kiểm tra được lưu ngoài dự án tại `../reports/DSAI-github-2026-12-13/`; cập nhật nhật ký này sẽ được commit và push tiếp theo.
+**Push và kiểm tra:** đã commit và push bộ sáu tệp lên `origin/main`; GitHub API xác nhận commit và cây thư mục gốc khớp, không có PDF. Trước commit đã kiểm tra index đúng danh sách cho phép, PDF được ignore, các liên kết Markdown cục bộ hợp lệ, mã băm PDF/HTML và nội dung PLAN/PROPOSAL không đổi. Bằng chứng kiểm tra được lưu ngoài dự án tại `../reports/DSAI-github-2026-12-13/`; cập nhật nhật ký này sẽ được commit và push tiếp theo.
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị nghiên cứu giai đoạn 1–5
 
-**Task trong PLAN:** Task 1/3 chuẩn bị hồ sơ và audit; Task 4–9 dựng interfaces và kiểm nhỏ;
-Task 10A pilot tích hợp. Không đánh dấu 12 task nghiên cứu đã hoàn thành. Related Work
-Task 2, main batch, Tables/Figures khoa học, bản thảo và khóa protocol vẫn chưa làm.
+**Task trong PLAN:** Task 1/3 chuẩn bị hồ sơ và audit; Task 4–9 dựng giao diện và kiểm nhỏ;
+Task 10A pilot tích hợp. Không đánh dấu 12 đầu việc nghiên cứu đã hoàn thành. Tổng quan nghiên cứu liên quan
+Task 2, lô chạy chính, Tables/Figures khoa học, bản thảo và khóa quy trình thực nghiệm vẫn chưa làm.
 
-**Output:** [audit](docs/data_audit_report.md), dictionary, Tables 3/4 input CSV;
-[candidate design](EXPERIMENTAL_DESIGN.md) v0.1 với K01–K13 cụ thể nhưng proposed;
-schema/config/synthetic examples; [handoff](docs/handoff.md) cho vai trò chưa biết tên,
-chưa gửi phân công; code load/audit/preprocess/split/train/calibrate/evaluate/explain/
-stability/report, môi trường local có requirements.lock và tests.
+**Đầu ra:** [audit](docs/data_audit_report.md), từ điển dữ liệu, Tables 3/4 CSV đầu vào;
+[thiết kế đề xuất](EXPERIMENTAL_DESIGN.md) v0.1 với K01–K13 cụ thể nhưng đề xuất;
+cấu trúc dữ liệu (schema)/cấu hình/ví dụ giả lập; [bàn giao](docs/handoff.md) cho vai trò chưa biết tên,
+chưa gửi phân công; mã nguồn nạp/kiểm tra dữ liệu/tiền xử lý/chia dữ liệu/huấn luyện/hiệu chuẩn/đánh giá/giải thích/
+độ ổn định/báo cáo, môi trường cục bộ có requirements.lock và kiểm thử.
 
-**Audit:** 30.000 × 25, 23 predictors; 6.636 default (22,12%); không missing/trùng ID.
-Có 56 predictor duplicate extra rows, 35 predictor+label extra rows và 21 profile groups
-có cả hai nhãn. Giá trị âm/0/cực trị và mã chưa rõ nghĩa giữ nguyên; cross-role profile
-overlap được báo cáo, không tự xóa. Hash XLS khớp `30c6be3a…700933`.
+**Audit:** 30.000 × 25, 23 biến dự báo; 6.636 vỡ nợ (22,12%); không thiếu dữ liệu/trùng ID.
+Có 56 hàng thừa trùng biến dự báo, 35 hàng thừa trùng biến dự báo+nhãn và 21 nhóm hồ sơ
+có cả hai nhãn. Giá trị âm/0/cực trị và mã chưa rõ nghĩa giữ nguyên; trùng hồ sơ giữa các vai trò dữ liệu được báo cáo, không tự xóa. Hash XLS khớp `30c6be3a…700933`.
 
-**Pilot:** config `configs/pilot.json`; train 1200, calibration 800, dev_eval 240;
-hai training resample seeds 1101/1102; B=8, E=16 cố định; một permutation SHAP;
-LR/tree/XGB với raw/Platt/isotonic. Final test 6000 khách hàng chỉ dùng cho audit/
-stratification, không predict/tune/SHAP. Chỉ số pilot là diagnostics, không chọn winner.
-Run và verification thực tế được ghi trong `results/evidence/` và report ngoài repo.
+**Pilot:** cấu hình `configs/pilot.json`; tập huấn luyện 1200, hiệu chuẩn 800, dev_eval 240;
+hai seeds lấy lại mẫu huấn luyện 1101/1102; B=8, E=16 cố định; một lượt hoán vị SHAP;
+LR/cây/XGB với gốc (raw)/Platt/isotonic. Tập kiểm tra cuối 6000 khách hàng chỉ dùng cho audit/
+phân tầng, không dự báo/dò siêu tham số/SHAP. Chỉ số pilot là chẩn đoán, không chọn mô hình thắng.
+Lần chạy và kiểm chứng thực tế được ghi trong `results/evidence/` và báo cáo ngoài kho mã.
 
-**Check/giới hạn:** suite `.venv/bin/python -m pytest -q`: 13 tests pass. Run cuối
-`pilot-20261213-03` chạy từ code commit sạch `56dd3d0`, 2,576 giây, peak process RSS
-359.514.112 bytes, 0 warnings; 4.320 predictions development, 18 metric rows,
-2.208 signed phi rows, 138 importance rows và 3 stability pairs. Artifact/schema/hash/
-ID/metric/SHAP/strict-JSON checks pass; [evidence](results/evidence/pilot-20261213-03/report.md).
-Lỗi metadata XGBoost `NaN` ở pilot trước được test tái hiện rồi sửa thành strict JSON;
-ba lần chạy pilot kỹ thuật đều nhỏ, không phải batch chính. Python 3.11.15/macOS arm64
-đã chạy; không hứa hỗ trợ OS/Python chưa test.
-Main mode bị CLI chặn; pilot ≤2 seeds và ≤4 CPU threads. SHAP cộng tính không chứng
-minh hội tụ thứ hạng; calibration nhỏ, PAY numeric spacing và repeated profiles cần
-owner review. Không tạo PREREGISTRATION locked, không liên hệ thành viên, không cloud.
+**Kiểm tra/giới hạn:** bộ kiểm thử `.venv/bin/python -m pytest -q`: 13 kiểm thử đạt. Lần chạy cuối
+`pilot-20261213-03` chạy từ commit mã nguồn sạch `56dd3d0`, 2,576 giây, RSS đỉnh tiến trình
+359.514.112 bytes, 0 cảnh báo; 4.320 dự báo phát triển, 18 hàng chỉ số,
+2.208 hàng phi có dấu, 138 hàng mức quan trọng và 3 cặp độ ổn định. Sản phẩm lưu/cấu trúc dữ liệu (schema)/mã băm/
+ID/chỉ số/SHAP/strict-JSON được kiểm đạt; [bằng chứng](results/evidence/pilot-20261213-03/report.md).
+Lỗi thông tin mô tả XGBoost `NaN` ở pilot trước được kiểm thử tái hiện rồi sửa thành strict JSON;
+ba lần chạy pilot kỹ thuật đều nhỏ, không phải lô chạy chính. Python 3.11.15/macOS arm64
+đã chạy; không hứa hỗ trợ OS/Python chưa kiểm thử.
+Chế độ chạy chính bị CLI chặn; pilot ≤2 seeds và ≤4 luồng CPU. SHAP cộng tính không chứng
+minh hội tụ thứ hạng; hiệu chuẩn nhỏ, khoảng cách số học giữa các mã PAY và hồ sơ lặp cần
+chủ sở hữu xem xét. Không tạo PREREGISTRATION đã khóa, không liên hệ thành viên, không dùng tài nguyên đám mây.
 
-**Next:** review độc lập PR chuẩn bị; owner review/amend K01–K13 trước stage 6.
-Không lấy điểm pilot hoặc final test để đổi RQ/model/dataset hay viết kết luận khoa học.
+**Tiếp theo:** rà soát độc lập PR chuẩn bị; chủ sở hữu xem xét/điều chỉnh K01–K13 trước giai đoạn 6.
+Không lấy điểm pilot hoặc tập kiểm tra cuối để đổi RQ/mô hình/bộ dữ liệu hay viết kết luận khoa học.
 
 ## Ghi nhận 13/12/2026 — Việt hóa thiết kế thực nghiệm
 
-**Output:** chuyển [EXPERIMENTAL_DESIGN.md](EXPERIMENTAL_DESIGN.md) sang tiếng Việt theo
+**Đầu ra:** chuyển [EXPERIMENTAL_DESIGN.md](EXPERIMENTAL_DESIGN.md) sang tiếng Việt theo
 yêu cầu chủ sở hữu; diễn giải ba RQ và giữ liên kết tới nguyên văn trong PROPOSAL.
 Giữ các lựa chọn K01–K13, thông số và giới hạn pilot; thiết kế vẫn là đề xuất v0.1,
 chưa khóa hoặc phê duyệt. Đây là thay đổi tài liệu, không chạy lại ML hoặc mở giai đoạn 6.
 
-**Check:** kiểm đủ 13 mã K theo thứ tự, cấu trúc bảng, liên kết local, các thông số chính
-và `git diff --check`. Kiểm hiển thị Markdown và review tương đương nội dung được ghi trong PR.
+**Kiểm tra:** kiểm đủ 13 mã K theo thứ tự, cấu trúc bảng, liên kết cục bộ, các thông số chính
+và `git diff --check`. Kiểm hiển thị Markdown và rà soát tương đương nội dung được ghi trong PR.
+
+## Ghi nhận 13/12/2026 — Việt hóa các tài liệu Markdown còn lại
+
+**Đầu ra:** rà soát đủ 16 tệp Markdown được Git theo dõi, kể cả mẫu PR ẩn và báo cáo
+bằng chứng pilot; Việt hóa phần diễn giải còn lại. README, PROPOSAL và PLAN dùng bản
+dịch RQ, liên kết tới ba câu tiếng Anh nguyên văn trong PROPOSAL. Giữ nguyên
+CLAUDE và EXPERIMENTAL_DESIGN; không thay lựa chọn nghiên cứu, số liệu hoặc trạng thái
+phê duyệt, không chạy lại pilot.
+
+**Kiểm tra:** đối chiếu diff với bản nguồn, mã Task/K, trạng thái ô đánh dấu, số liệu,
+mã băm, định danh lần chạy, tài liệu tham khảo và lệnh; kiểm liên kết gồm neo mục,
+cấu trúc và bản hiển thị bảng Markdown, cùng `git diff --check`. Bằng chứng kiểm tra
+lưu ngoài kho mã tại `/Users/nguyentran0703/Downloads/reports/DSAI-markdown-vi-2026-12-13/`.
+Kiểm thử ML không áp dụng cho thay đổi chỉ gồm tài liệu.
+
+**Giới hạn và tiếp theo:** đây chỉ là bản dịch; các ghi nhận trước giữ ý nghĩa lịch sử.
+PR dịch cần người khác rà soát độc lập trước khi người có quyền merge; không đánh dấu
+thêm đầu việc nghiên cứu hoàn tất.
 
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
-Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc blocker, không chuyển dự định thành kết quả.
+Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.
 
 ```text
 Ngày:
 Task trong PLAN:
-Output (file/artifact thực có):
-Check (cách kiểm, kết quả và giới hạn):
-Blocker:
-Next:
+Đầu ra (tệp/sản phẩm lưu thực có):
+Kiểm tra (cách kiểm, kết quả và giới hạn):
+Trở ngại:
+Tiếp theo:
 ```
