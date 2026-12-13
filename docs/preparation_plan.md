@@ -9,24 +9,28 @@ CV checkpoint từng fold và driver dev dùng winner đã lưu. Không framewor
 **Tech stack:** Python/sklearn/XGBoost/SHAP pinned, joblib, matplotlib cho hình thật.
 Kế hoạch được tự thực hiện theo yêu cầu owner; review cuối do coordinator bố trí.
 
-- [ ] Config/split/preprocessing/calibration: `config.py`, `split.py`, `preprocessing.py`,
+- [x] Config/split/preprocessing/calibration: `config.py`, `split.py`, `preprocessing.py`,
   `models.py`, `calibration.py`, `schema.py`; config typed xác nhận grid114/570,
   nested B/E hashes; bootstrap draw_index; fit weights cả ba; hybrid flags không scale;
   serializable callable giữ API pilot. Tests fixture nhỏ và source gốc chỉ đọc.
-- [ ] CV: `tuning.py`; `candidates(spec)`, `select(rows)`, `run_cv(pool,config,out)`;
+- [x] CV: `tuning.py`; `candidates(spec)`, `select(rows)`, `run_cv(pool,config,out)`;
   cùng 5 folds, checkpoint atomic theo fit ID gắn config/source/code/data hash,
   5 scores đầy đủ trước selection; retry convergence có lý do, không bỏ candidates.
   Regression tests tie-break, resume và không fit fold-validation.
-- [ ] Stability/uncertainty: `stability.py`, `uncertainty.py`, `evaluation.py`;
+- [x] Stability/uncertainty: `stability.py`, `uncertainty.py`, `evaluation.py`;
   exact-zero flags, positive sets, leave-one-seed jackknife và paired customer bootstrap;
   tests constant/ties/2 và10 seeds, float64 và empty/bad inputs.
-- [ ] Integration/export: `research.py`, `reporting.py`, schema v2;
+- [x] Integration/export: `research.py`, `reporting.py`, schema v2;
   train/cal/dev only; saved winners, ba full-pool debug refits riêng, hai shared draws
   1101/1102, model+calibrator hashes/reload, B128/E512/10 permutations, Table5–8/Figure2–5.
   Main/test bị gate; export ghi development-only và actual seed counts.
 - [ ] Chạy suite; freeze source commit sạch; CV570 train_pool17872 một lần;
   dev full sizes; verifier độc lập từ artifacts; inspect hình; tài liệu/handoff/evidence,
   commit/push/PR để reviewer kiểm. Không merge hoặc khóa preregistration.
+
+Suite/CV/dev/verifier/hình và tài liệu đã kiểm; bước push/PR/reviewer đang hoàn tất.
+Chi tiết [evidence](../results/evidence/pipeline-v04-20261214/report.md). Reviewer/owner
+nghiệm thu là bước riêng, không đánh dấu các Task nghiên cứu đã hoàn tất.
 
 Review focus: incomplete/corrupt checkpoints phải từ chối; class order/float64;
 unknown PAY từng tháng; ties/constant missing uncertainty; artifact order/source hashes.

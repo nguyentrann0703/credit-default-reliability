@@ -159,8 +159,8 @@ def main():
     uncertainty=strict(args.dev/'conditional-dev-bootstrap.json')
     check(uncertainty['n']==1000 and uncertainty['seed']==271835 and uncertainty['seed_units']==[1101,1102],'uncertainty recipe')
     rng=np.random.default_rng(271835);labels=dev[target].to_numpy();classes=[np.flatnonzero(labels==c) for c in [0,1]]
-    # Independently verify three actual saved draws for every model/variant/branch.
-    for b in range(3):
+    # Independently verify every shared draw and per-seed statistic, including ties.
+    for b in range(1000):
         sampled=np.r_[tuple(g[rng.integers(len(g),size=len(g))] for g in classes)]
         for key,seed_panels in panels.items():
             value=np.mean([original_metrics(labels[sampled],seed_panels[s][sampled]) for s in [1101,1102]],axis=0)
@@ -184,7 +184,7 @@ def main():
         dev_predictions=len(prediction),main_seed_count=0,development_seed_count=2,
         maximum_metric_error=maximum_error,maximum_shap_additivity_residual=maximum_additivity,
         test_scored=False,source_commit=manifest['provenance']['git_commit'],
-        verifier_sha256=sha(__file__),limits='bootstrap independent metric verified on first3 draws plus all1000 percentile inputs; model reload verified by driver and regression tests; no main/test evaluation')
+        verifier_sha256=sha(__file__),limits='all1000 customer draws independently verified; model reload verified by driver and regression tests; no main/test evaluation')
     sys.setprofile(None)
     args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n')

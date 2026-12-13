@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "status": "complete",
+  "mode": "development_only",
+  "protocol_status": "owner_methods_approved_not_locked",
+  "run_id": "dev-v04-20261214-r2",
+  "config_id": "1d9dc91c165f6daba17c325c4e0126b41e4917fcaa79c3edbecd8ca939139ac9",
+  "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "B_sha256": "163273b5e1c902739464310794d973c6ecf202cc840c7178bc92f23219092d9b",
+  "E_sha256": "02aa7230f0ddaf367a4258a9e47e91c111fc148b6e5a0b35dff03e2ab31e70a9",
+  "pool_sha256": "fde48d31f21a25a202d9b608169aebaff3c53a953228124cab54f8747acda632",
+  "selection_source_compatibility": {
+    "src/credit_reliability/research.py": {
+      "cv_sha256": "c46a7f5b703b6307dec9042927c23d15abfc20f56f9f849c43b9f9fd84b78bd9",
+      "dev_sha256": "b41a20ebbfa145c993cc4f2ea7c1123403c02113c76392663e86f89c7554a6b7"
+    }
+  },
+  "partition_counts": {
+    "train": 18000,
+    "calibration": 3000,
+    "dev_eval": 3000,
+    "test": 6000
+  },
+  "train_pool_n": 17872,
+  "seed_count": 2,
+  "seeds": [
+    1101,
+    1102
+  ],
+  "main_base_fits": 6,
+  "uniform_additional_base_fits": 4,
+  "post_cv_debug_refits": 3,
+  "calibrator_fits": 20,
+  "shap_runs": 6,
+  "test_scored": false,
+  "test_predict_calls": 0,
+  "elapsed_seconds": 135.46702312503476,
+  "provenance": {
+    "git_commit": "f2728514217a368ff903d6ab45ce99460aeaf47a",
+    "git_dirty": false,
+    "source_files": {
+      "src/credit_reliability/__init__.py": "4549599355e85a4510222825e7854db663b69aff423c48023bbbbf0460d0de6e",
+      "src/credit_reliability/artifacts.py": "a212fe9fc3f5d7164730e81b9fe8340b8182c82a4a397481e9887bb8832d72ce",
+      "src/credit_reliability/audit_cli.py": "60eeb6f24fc2529a18e15bb6680f1b66c36bad37e639faade3266a714bdea093",
+      "src/credit_reliability/calibration.py": "4f2fa4f90d9d69d09159274c9bc8d588e6507a53d56ce69c30cee3cf52acecb5",
+      "src/credit_reliability/config.py": "eae44da940297d1d53b57efba75962054a90f9b5b80f33cff20968cde6c477e5",
+      "src/credit_reliability/data.py": "a0f1c914a00bbd59bb19728827b1ed48e1ee9ac99a204616ec58de2218d857b4",
+      "src/credit_reliability/diagnostic.py": "5344c4e6381e7de7a5a9c082ff717c9fef39f814bce6f5f23c936ef81742d9aa",
+      "src/credit_reliability/evaluation.py": "e255b520fcb78db27d27f80456ee3340fe791566876c631b21820ae4da4f0fd8",
+      "src/credit_reliability/explainability.py": "79439893ae424cefebf5bdb3a096282d8a832c2ba1417094bb8b4a8a29b15c85",
+      "src/credit_reliability/models.py": "412314a676f7bf852932774f3ff99e51578f3a27a1f2d7c351bf4bc49c807b46",
+      "src/credit_reliability/pipeline.py": "afcbaec016fac5202e8bebaee4d6a953858e0883054990deed513f9650e19485",
+      "src/credit_reliability/preprocessing.py": "e1dc7a1c0577e7d3261cab7abc351dc11c094ff6cc4da66b54e12b9613032424",
+      "src/credit_reliability/reporting.py": "0aa4f25488186f803b683bc8b9d5f35f31e39912796c9ca2d92979cd66a6e93b",
+      "src/credit_reliability/research.py": "b41a20ebbfa145c993cc4f2ea7c1123403c02113c76392663e86f89c7554a6b7",
+      "src/credit_reliability/schema.py": "3709cb1f4abf524ea93878ae16baf5b5cefb387d7f125bc0b353d60685be271d",
+      "src/credit_reliability/split.py": "84f1fbfc48b4e6e768cc736d04041ab4ed4f752a4abec99d65740991ac45058b",
+      "src/credit_reliability/stability.py": "0c59d624741152e7e3f5e7a397de3720ee6c4160ca0a515a649a1a685de6a35c",
+      "src/credit_reliability/tuning.py": "fe652c03915af63eab678461d00e9f6a2a1db3a67e6a0e113bff286f4c293cea",
+      "src/credit_reliability/uncertainty.py": "b1d0d156f77ba52874ceeb2e8f5cbf25561d0b5f0e8ba57cba670b2a92ec7869",
+      "requirements.lock": "4a13b50496b6fdab8e0a7d5815ce2aabd31b120777ec62f27df5cc9639dc705f",
+      "pyproject.toml": "0e71b420afb1b4190b4e44b5d3be23454cee1226006221cba62dafd8a0abef03"
+    },
+    "code_sha256": "f28f1e5b4ada4627fa0a7e4685c651b7361976f3cef659484991dfd6c851ca4e",
+    "python": "3.11.15",
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "xgboost": "3.1.2",
+      "shap": "0.49.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0",
+      "xlrd": "2.0.2",
+      "matplotlib": "3.10.8"
+    }
+  },
+  "threadpools": [
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 4,
+      "prefix": "libomp",
+      "filepath": "/Users/nguyentran0703/orca/workspaces/credit-default-reliability/pipeline-v04-dev/.venv/lib/python3.11/site-packages/sklearn/.dylibs/libomp.dylib",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 4,
+      "prefix": "libomp",
+      "filepath": "/opt/homebrew/Cellar/libomp/23.1.3/lib/libomp.dylib",
+      "version": null
+    }
+  ],
+  "max_reload_error": 0.0,
+  "max_shap_residual": 6.931151486089249e-11,
+  "CV_source_commit": "1da491c2226c5a5f52ec52ebf947bb7e792e4278",
+  "CV_fit_seconds": 37.48959862533957,
+  "CV_fits": 570,
+  "CV_warnings": 0,
+  "aborted_run": {
+    "run_id": "dev-v04-20261214",
+    "reason": "duplicate seed keyword when assembling driver metadata",
+    "debug_refits": 3,
+    "selected_base_fits": 1,
+    "calibrator_fits": 2,
+    "shap_runs": 1,
+    "status": "aborted_not_scientific",
+    "source_commit": "1da491c2226c5a5f52ec52ebf947bb7e792e4278"
+  },
+  "local_customer_artifacts": "results/runs/dev-v04-20261214-r2",
+  "artifact_hashes": "artifact-hashes.json"
+}

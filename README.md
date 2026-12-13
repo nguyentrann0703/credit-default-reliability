@@ -2,7 +2,7 @@
 
 Nghiên cứu dự kiến đánh giá đồng thời khả năng phân biệt, chất lượng xác suất và độ ổn định của giải thích SHAP trong dự báo vỡ nợ tín dụng. Phạm vi là một bộ dữ liệu UCI Default of Credit Card Clients và ba mô hình: Logistic Regression, Shallow Decision Tree, XGBoost.
 
-**Trạng thái ngày 13/12/2026:** đã chuẩn bị audit dữ liệu gốc, phương pháp K01–K13 đã được chủ sở hữu duyệt, cấu trúc dữ liệu (schema)/cấu hình, bàn giao và pipeline CPU có pilot nhỏ. Thiết kế v0.4 đã xử lý review I1–I5 ở mức đặc tả, chưa triển khai main. B128/E512/10 lượt hoán vị đều đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration chưa khóa; chưa chạy thực nghiệm chính hoặc chấm điểm tập kiểm tra cuối. Trang HTML học khái niệm dùng số liệu giả lập, không phải kết quả nghiên cứu.
+**Trạng thái ngày 14/12/2026:** đã triển khai pipeline v0.4 có gate dev, CV train-only đủ 570 fits và kiểm tích hợp dev theo ủy quyền; xem [hướng dẫn](docs/pipeline_guide.md) và [nhật ký](PROGRESS.md) để biết kiểm chứng thực chạy. Diagnostic hồ sơ trùng đã chạy/review riêng; entrypoint mới đối chiếu split bằng 0 fit. B128/E512/10 lượt hoán vị đã owner duyệt. Preregistration chưa khóa; main 2101–2110 và test cuối chưa chạy. Trang HTML học khái niệm dùng số liệu giả lập, không phải kết quả nghiên cứu.
 
 Ba câu hỏi nghiên cứu (bản dịch tiếng Việt; [nguyên văn tiếng Anh](./PROPOSAL.md#rq-original-english) để đối chiếu, không phải cách đặt câu hỏi mới được phê duyệt):
 
@@ -55,6 +55,6 @@ PDF là nguồn gốc dàn ý được chủ sở hữu xác nhận đã duyệt
 
 Các thư mục ở trên đã có đầu ra chuẩn bị; notebook và bản thảo `report/` vẫn là công việc tương lai. Dữ liệu gốc và môi trường `.venv` chỉ có cục bộ, không nằm trong Git.
 
-Bước tiếp theo là rà soát độc lập delta v0.4, rồi triển khai/kiểm main trên dev trước khi chủ sở hữu cho phép giai đoạn 6. Phê duyệt kỹ thuật của owner khác với phê duyệt phạm vi đề cương của giảng viên. Task 2 xây Tổng quan nghiên cứu liên quan khoảng 15–25 bài vẫn chưa hoàn tất; ghi chú nguồn hiện chỉ là đọc phương pháp có giới hạn. Dò siêu tham số/CV chính, lô chạy ≥5 seeds, tập kiểm tra cuối và kết luận RQ chưa chạy.
+Bước tiếp theo là rà soát độc lập implementation và evidence dev, rồi owner nghiệm thu trước quyết định riêng về preregistration/main/test. Phê duyệt kỹ thuật của owner khác với phê duyệt phạm vi đề cương của giảng viên. Task 2 (15–25 bài và Table 2), lô đánh giá ≥5 seeds, test cuối và kết luận RQ chưa hoàn tất. CV train-only đã chạy; điểm CV dùng lựa chọn, không thay cho hiệu năng test.
 
 Kho mã GitHub: [nguyentrann0703/credit-default-reliability](https://github.com/nguyentrann0703/credit-default-reliability), chế độ hiển thị **riêng tư**. Dữ liệu/mô hình/venv và PDF gốc chỉ giữ cục bộ. Chưa thêm giấy phép phần mềm hoặc triển khai GitHub Pages.

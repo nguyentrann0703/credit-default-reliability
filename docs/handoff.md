@@ -3,6 +3,25 @@
 Chưa được cung cấp tên thành viên. Các phân vai này là đề xuất để điều phối viên
 xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai thành viên.
 
+**Cập nhật implementation14/12/2026:** pipeline v0.4 đã có driver dev và CV570,
+schema [v2](../schemas/artifacts-v2.json), lệnh/giới hạn tại [hướng dẫn](pipeline_guide.md).
+Nội dung mô tả “cần triển khai” bên dưới là checklist bàn giao trước main, nay có
+code/tests/evidence phát triển; không là xác nhận main/test đã chạy. Trạng thái thực
+của run xem PROGRESS và manifest, không lấy status lịch sử trong spec làm kết quả.
+Coordinator sẽ bố trí reviewer khác implementer, nhận báo cáo và trình owner nghiệm thu;
+không tự gửi phân công, approve hoặc merge.
+
+| Người nhận | Nhận hiện vật nào | Kiểm trước khi dùng |
+|---|---|---|
+| Thành viên A | CV selection/candidates/fold records; fits/model.joblib và calibrators.joblib; arrays.npz/dev predictions; draws.csv | Dùng đúng candidate_id/source/config, không CV lại mỗi resample; raw/Platt/isotonic cùng dev IDs; branch selected và uniform tách biệt; chỉ nạp trusted local joblib đúng SHA256/môi trường |
+| Thành viên B | model đã fit, B/E IDs+hashes, arrays.npz phi/base/residuals, importance/stability/flags; Figure4 diagnostic1101 | Không fit lại hoặc thay B/E; raw class1/23cột gốc; additivity≤1e-5; seed thực2 chỉ mô tả1cặp/mô hình, jackknife NA; Table7 tổng hợp từng seed |
+| Coordinator/owner | Báo cáo tổng hợp, verifier saved-artifact0fit, Table5–8/Figure2–5 dev, source commits và limits | Review kỹ thuật trước nghiệm thu; preregistration/main10/testfinal là quyết định riêng; không dùng số dev để trả lời RQ |
+
+Sản phẩm có ID/prediction/phi chỉ local ở `results/runs/`; bản external report ở
+`/Users/nguyentran0703/Downloads/reports/DSAI-pipeline-v04-20261214/`.
+Nhánh tên `main` trong CSV là pipeline winner selected, **không** phải experiment main.
+Version1 pilot được giữ, version2 thêm branch/flags/NA và mapping rõ, không rename run cũ.
+
 | Vai trò | Đối chiếu PLAN | Đầu vào / phụ thuộc | Đầu ra / nghiệm thu |
 |---|---|---|---|
 | Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; giữ B128/E512/10 permutations đã duyệt; triển khai/kiểm diagnostic nhóm hồ sơ trùng theo thiết kế v0.4, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |

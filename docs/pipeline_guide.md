@@ -54,12 +54,70 @@ khoa học cho Tables 5–8 cuối cùng. Thông tin gốc Table 3 và đầu v�
 Table 4 có CSV riêng đã commit. Không sửa dàn ý/PDF được bảo toàn hoặc HTML khái niệm
 giả lập, cũng không điền điểm pilot thật vào chúng.
 
-## Ranh giới triển khai main v0.4
+## Pipeline v0.4 — triển khai và nghiệm thu dev
 
-Các lệnh và mô-đun phía trên mô tả công cụ **pilot hiện có**, không chứng minh
-đã triển khai các quy tắc main mới. Owner đã duyệt phương pháp K01–K13 và B128/E512/10 permutations;
-diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy; preregistration,
-CV chính, main và test chưa được mở. Không đưa experiment.json vào CLI pilot.
+Các lệnh pilot phía trên giữ tương thích. Driver mới `credit_reliability.research`
+dùng `configs/dev.json`, đọc đặc tả `experiment.json` qua `ResearchConfig` typed.
+`experiment.json` tiếp tục là đặc tả main chưa được phép chạy; các status lịch sử
+trong spec không là trạng thái đo của run. Manifest và evidence ghi trạng thái thực.
+Owner đã giao full CV570 và dev1101/1102. Preregistration/main/test vẫn đóng;
+CLI từ chối mode main, seeds2101–2110 và không có đường chấm final test.
+
+```sh
+uv venv --python 3.11.15 .venv
+uv pip install --python .venv/bin/python -r requirements.lock
+.venv/bin/python -m pytest -q
+PYTHONPATH=src .venv/bin/python -m credit_reliability.research cv \
+  --config configs/dev.json --data /path/to/uci_credit_default.xls \
+  --output results/runs/cv-v04-new
+PYTHONPATH=src .venv/bin/python -m credit_reliability.research dev \
+  --config configs/dev.json --data /path/to/uci_credit_default.xls \
+  --selection results/runs/cv-v04-new/selection.json \
+  --output results/runs/dev-v04-new
+.venv/bin/python scripts/verify_dev_v04.py \
+  --raw /path/to/uci_credit_default.xls --cv results/runs/cv-v04-new \
+  --dev results/runs/dev-v04-new --report /path/to/private-report/verification.json
+```
+
+Không chạy CV lại để xem điểm khác. Với run đang dở, dùng lại nguyên CLI/output
+và đúng frozen source/environment: completed folds được đọc từ checkpoint, không fit lại.
+Checkpoint gắn config ID, source/checksum, pool content/order, library versions,
+candidate ID/index và fold; mỗi record có SHA256 nội dung. Mismatch/corruption bị từ chối.
+`--retry-failed` chỉ archive checkpoint lỗi và thử lại folds lỗi, giữ folds hoàn tất.
+Fit lỗi được thử tối đa3 lần, ghi từng attempt; chỉ LR convergence mới tăng max_iter
+1000→5000→25000. Không đổi grid hoặc bỏ candidate. Cần xử lý lỗi chưa hồi phục trước selection.
+
+CV source sạch đầu tiên: `1da491c2226c5a5f52ec52ebf947bb7e792e4278`,
+570/570 fits, 0 retry, 0 warning. Dev driver đã vá lỗi metadata ở source sạch
+`f2728514217a368ff903d6ab45ce99460aeaf47a`; mọi CV fit/scoring dependencies bất biến.
+Selection consumer cho phép delta riêng research/reporting (không được tuning import),
+ghi old/new hashes trong manifest; đổi fit dependency/environment bị từ chối.
+CV resume đòi đúng package hash frozen ban đầu; dùng source đó khi cần resume CV cũ.
+Không sửa context hoặc đổi mã nguồn hiện vật lịch sử cho khớp source mới.
+
+`run_fit` lưu pipeline model và callable calibrators module-level bằng trusted local
+joblib; kiểm SHA256, class1 float64 và reload atol1e-12/rtol0 trên toàn dev3000.
+Uniform dùng lại LR winner, hoặc fit/calibrate riêng trên cùng draw. Driver lưu ba
+full-pool debug refits riêng và sáu bootstrap fits chính của **nhánh dev**, không là main10.
+SHAP chỉ nhánh selected/raw, B128/E512 lồng theo hashes cố định, 23 cột gốc, 10 permutations.
+Danh sách test chỉ có trong membership local để kiểm tách vai trò; không đưa vào predict/SHAP.
+
+Hợp đồng [v2](../schemas/artifacts-v2.json) bổ sung branch, full phi/base/residual,
+flags K12 và uncertainty; [v1](../schemas/artifacts.json) vẫn dành cho pilot cũ.
+`results/runs/` và joblib luôn ignored; chỉ commit tổng hợp không chứa ID/prediction/phi.
+`draws.csv` lưu ID theo occurrence và draw_index. CSV float64 xuất17 chữ số;
+đọc bằng `float_precision='round_trip'` khi cần so bit; JSON strict, NA hợp đồng là null,
+còn NaN/Inf bất ngờ trong số đo bị lỗi, không âm thầm thay bằng NA.
+
+`exports/` có Table5–8, Figure2–5, importance, PNG/SVG, CSV dữ liệu hình và
+`export-provenance.json`. Metric từng seed → mean/SD ddof1; bootstrap1000 khách dev
+ghép cặp qua mọi models/seeds/variants/branches, statistic từng seed rồi mean, percentile
+linear2.5/97.5. Đây là bất định dev có điều kiện trên mô hình cố định, không phải CI test.
+Table7 là mean_seed(mean_E(abs(phi)))±SD; Figure4 dev chọn trước1101. Figure5/Table8
+dùng tất cả seeds thực có, fixed/positive Top-k cùng flags/valid counts; R=2 jackknife NA.
+Hàm jackknife đã kiểm riêng trên10 seeds giả lập (45/36 pairs). Đường ROC giữ
+`drop_intermediate=False`, xử lý duplicate FPR=maxTPR, PR duplicate recall=maxprecision;
+lưới1001; reliability giữ khoảng rỗng và per-seed counts, không pool khách giả độc lập.
 
 Tiêu chí kiểm triển khai: tái tạo đúng ordered-ID hashes B/E theo K02/K10,
 train_pool17872; preprocessor unweighted, balanced sample_weight cùng công
@@ -69,13 +127,24 @@ uniform supplementary chọn từ CV có sẵn, tối đa 30 base fits thêm và
 riêng, không SHAP. Kiểm PAY hybrid/unknown categories, float64 p_default,
 zero/constant/undefined và S_k+ exact-zero, ddof1/bootstrap/jackknife, quy tắc
 Table/Figure và serialize/reload ở [thiết kế](../EXPERIMENTAL_DESIGN.md) và
-[handoff](handoff.md). Đây là danh sách nghiệm thu tương lai, chưa có code/tests
-main tương ứng. Hai ca biên pilot (`stability.csv` một seed và
-`validate_predictions`) được review cũ nêu vẫn cần xử lý trong đợt triển khai.
+[handoff](handoff.md). Đây là tiêu chí triển khai v0.4 được kiểm trong dev;
+nghiệm thu khoa học main/test vẫn chưa mở. Hai ca biên pilot (`stability.csv` một seed và
+`validate_predictions`) đã xử lý và có regression tests; không suy ra main/test đã chạy.
 
-## Diagnostic nhóm hồ sơ trùng v0.4 — chưa triển khai/chạy
+## Diagnostic nhóm hồ sơ trùng v0.4 — bằng chứng lịch sử và audit0fit
 
-Theo [thiết kế](../EXPERIMENTAL_DESIGN.md), A triển khai và người khác rà soát
+Theo [thiết kế](../EXPERIMENTAL_DESIGN.md), bằng chứng 30 fits đã chạy/review ở
+[báo cáo](../results/evidence/group-diagnostic-20261214/Reportvi.md). Không chạy lại30 fits
+trong đợt này. Entrypoint mới chỉ audit split và group tuple23, cùng config/split contract:
+
+```sh
+PYTHONPATH=src .venv/bin/python -m credit_reliability.diagnostic \
+  --config configs/dev.json --data /path/to/uci_credit_default.xls \
+  --output results/runs/diagnostic-audit-v04-new
+```
+
+Đã đối chiếu cả10 fold audit mới với historical evidence, khớp toàn bộ cột chung,
+0 fits/0 predictions mới. Phạm vi phương pháp lịch sử:
 row/group stratified5fold trên cùng train_pool17872 ngoài B128; tuple23 gốc bỏ
 ID/target, giữ mixed labels và mọi rows. Cấu hình benchmark cố định PAY numeric/
 uniform, seed57721 splits và31415 model; 30 base fits riêng, không SHAP/calibrator.

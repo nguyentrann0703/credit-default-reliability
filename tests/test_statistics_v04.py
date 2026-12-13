@@ -53,3 +53,26 @@ def test_curves_fixed_grid_ties_and_endpoints():
 @pytest.mark.parametrize('y,p',[(np.array([]),np.array([])),(np.array([[0,1]]),np.array([[.1,.9]])),(np.array([0,1]),np.array([np.nan,.9]))])
 def test_metrics_reject_invalid_shapes_and_nonfinite(y,p):
     with pytest.raises(ValueError): evaluation.metrics(y,p)
+
+
+def test_ten_seed_artificial_importance_arrays_all_pairs_and_flags():
+    from scipy.stats import rankdata
+    from credit_reliability.research import stability_tables
+    rng=np.random.default_rng(72)
+    rows=[];vectors={}
+    for seed in range(10):
+        values=np.abs(rng.normal(size=23));values[10:]=0
+        if seed==0: values[:]=0
+        vectors[seed]=values
+        rows.extend(dict(model='tree',seed=seed,feature=f'f{i:02}',mean_abs_shap=v) for i,v in enumerate(values))
+    pairs,summary=stability_tables(pd.DataFrame(rows))
+    assert len(pairs)==45 and pairs.spearman.isna().sum()==9
+    selected=pairs[(pairs.run_a==1)&(pairs.run_b==2)].iloc[0]
+    expected=np.corrcoef(rankdata(vectors[1]),rankdata(vectors[2]))[0,1]
+    assert selected.spearman==pytest.approx(expected)
+    positive=summary[summary.measure=='jaccard_positive_10'].iloc[0]
+    assert positive.valid_pairs==45 and positive.nominal_pairs==45
+    assert positive.leave_valid_pairs==[36]*10 and np.isfinite(positive.jackknife_se)
+    spearman=summary[summary.measure=='spearman'].iloc[0]
+    assert spearman.valid_pairs==36 and spearman.leave_valid_pairs[0]==36
+    assert spearman.leave_valid_pairs[1:]==[28]*9
