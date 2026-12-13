@@ -1,5 +1,37 @@
 # Kế hoạch triển khai chuẩn bị giai đoạn 1–5
 
+## Đợt triển khai v0.4 — 14/12/2026
+
+**Goal:** triển khai K01–K13 và kiểm tích hợp dev theo ủy quyền, không mở main/test.
+**Architecture:** giữ CLI pilot, tái sử dụng các module hiện có; thêm config typed,
+CV checkpoint từng fold và driver dev dùng winner đã lưu. Không framework đa nhánh.
+**Spec:** EXPERIMENTAL_DESIGN v0.4 và configs/experiment.json; base dc456ec.
+**Tech stack:** Python/sklearn/XGBoost/SHAP pinned, joblib, matplotlib cho hình thật.
+Kế hoạch được tự thực hiện theo yêu cầu owner; review cuối do coordinator bố trí.
+
+- [ ] Config/split/preprocessing/calibration: `config.py`, `split.py`, `preprocessing.py`,
+  `models.py`, `calibration.py`, `schema.py`; config typed xác nhận grid114/570,
+  nested B/E hashes; bootstrap draw_index; fit weights cả ba; hybrid flags không scale;
+  serializable callable giữ API pilot. Tests fixture nhỏ và source gốc chỉ đọc.
+- [ ] CV: `tuning.py`; `candidates(spec)`, `select(rows)`, `run_cv(pool,config,out)`;
+  cùng 5 folds, checkpoint atomic theo fit ID gắn config/source/code/data hash,
+  5 scores đầy đủ trước selection; retry convergence có lý do, không bỏ candidates.
+  Regression tests tie-break, resume và không fit fold-validation.
+- [ ] Stability/uncertainty: `stability.py`, `uncertainty.py`, `evaluation.py`;
+  exact-zero flags, positive sets, leave-one-seed jackknife và paired customer bootstrap;
+  tests constant/ties/2 và10 seeds, float64 và empty/bad inputs.
+- [ ] Integration/export: `research.py`, `reporting.py`, schema v2;
+  train/cal/dev only; saved winners, ba full-pool debug refits riêng, hai shared draws
+  1101/1102, model+calibrator hashes/reload, B128/E512/10 permutations, Table5–8/Figure2–5.
+  Main/test bị gate; export ghi development-only và actual seed counts.
+- [ ] Chạy suite; freeze source commit sạch; CV570 train_pool17872 một lần;
+  dev full sizes; verifier độc lập từ artifacts; inspect hình; tài liệu/handoff/evidence,
+  commit/push/PR để reviewer kiểm. Không merge hoặc khóa preregistration.
+
+Review focus: incomplete/corrupt checkpoints phải từ chối; class order/float64;
+unknown PAY từng tháng; ties/constant missing uncertainty; artifact order/source hashes.
+Mỗi nhóm thực hiện tests đỏ → implementation → tests xanh; dùng suite pilot cũ chống hồi quy.
+
 Phạm vi: chỉ chuẩn bị theo ủy quyền; PROPOSAL và PLAN vẫn là nguồn về nội dung khoa học.
 Dùng Python trong .venv riêng của worktree, giao diện CSV có quy định kiểu và pipeline CLI nhỏ.
 Danh sách giai đoạn 1–5 dưới đây là lịch sử chuẩn bị. Hiện owner đã duyệt phương pháp K01–K13; thiết kế v0.4 và configs là đặc tả main chưa thực thi. B128/E512/10 permutations đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration/main/test chưa mở.

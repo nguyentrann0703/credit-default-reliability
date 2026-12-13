@@ -104,6 +104,10 @@ def run(frame, config, output, source_hash):
     tables = dict(predictions=pred_frame,metrics=pd.DataFrame(scores),reliability=pd.DataFrame(bins),
         shap_values=pd.DataFrame(phis),importance=pd.DataFrame(importance),stability=pd.DataFrame(pairs),
         timings=pd.DataFrame(timings),splits=pd.DataFrame(memberships))
+    if not pairs:
+        template=dict(model='',run_a='',run_b='',variant='raw',class_id=1,output_space='probability',
+                      **compare(dict(zip(FEATURES,[0.]*23)),dict(zip(FEATURES,[0.]*23))))
+        tables['stability']=pd.DataFrame(columns=list(template))
     for name,table in tables.items():
         table.to_csv(output/f'{name}.csv',index=False)
     (output/'warnings.json').write_text(json.dumps(warning_rows,indent=2)+'\n')
