@@ -8,7 +8,9 @@ không CV, không khóa quy trình, không chạy lô chính hoặc đánh giá 
 **Đồng hồ ngoài đo 60,177 giây**, trong đó import đầu tiên 54,464 giây.
 Tổng phần việc của ba mô hình 4,868 giây; nạp/chia dữ liệu/bootstrap 0,509 giây;
 ghi artifacts và băm cuối 0,044 giây. Tổng ngoài còn gồm khởi động/thoát Python,
-metadata và serialization. Tạo venv/cài gói từ cache khoảng 0,64 giây, đo riêng.
+metadata và serialization. Cài gói từ cache ghi nhận real 0,53 s trong setup.log.
+Chưa có log timer thô cho bước tạo venv nên không xác nhận tổng thời gian setup;
+setup được đo tách khỏi benchmark.
 Không bao gồm thời gian viết harness/kiểm chứng/tài liệu.
 
 | Mô hình | Khớp + tiền xử lý (s) | Hiệu chuẩn (s) | Dự báo + chỉ số (s) | SHAP (s) | Tổng (s) |

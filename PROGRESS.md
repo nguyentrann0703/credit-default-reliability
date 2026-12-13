@@ -114,7 +114,8 @@ Cấu hình chưa tuning: LR C=1; cây depth=4/leaf=20; XGB depth=2/rate=.05/**2
 Apple M3 Pro, tối đa bốn luồng mỗi pool, chạy tuần tự: LR **2,846 s**, cây **0,848 s**,
 XGB **1,174 s** gồm fit/hiệu chuẩn/dự báo/chỉ số/SHAP. Đồng hồ tiến trình ngoài **60,177 s**,
 trong đó import đầu tiên **54,464 s**; RSS đỉnh **410.337.280 bytes (391,33 MiB)**.
-Tạo venv/cài lockfile từ cache khoảng 0,64 s, đo riêng. CPU khả thi trong cấu hình vừa đo.
+Cài gói từ cache ghi nhận real 0,53 s trong setup.log. Chưa có log timer thô cho bước tạo venv
+nên không xác nhận tổng thời gian setup; setup được đo tách khỏi benchmark. CPU khả thi trong cấu hình vừa đo.
 
 **Đầu ra/kiểm:** [bằng chứng tổng hợp](results/evidence/benchmark-cpu-20261213-s2101/report.md);
 harness/config/timings/verification ngoài kho tại
