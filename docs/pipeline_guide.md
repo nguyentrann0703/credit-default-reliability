@@ -1,9 +1,9 @@
-# Run preparation tools locally
+# Chạy công cụ chuẩn bị tại máy cục bộ
 
-Tested on macOS arm64 with Python **3.11.15**, worktree-local `.venv`. No other Python/OS
-combination has been tested. `pyproject.toml` declares minimum Python 3.11; this is not
-a claim that every newer version is verified. `requirements.lock` freezes the actual
-environment, including transitive dependencies. No global install is needed.
+Đã kiểm trên macOS arm64 với Python **3.11.15**, `.venv` riêng của worktree. Chưa kiểm
+tổ hợp Python/OS khác. `pyproject.toml` khai báo Python tối thiểu 3.11; điều này không
+khẳng định mọi phiên bản mới hơn đã được kiểm. `requirements.lock` cố định môi trường
+thực chạy, gồm cả phụ thuộc gián tiếp. Không cần cài toàn cục.
 
 ```sh
 uv venv --python 3.11.15 .venv
@@ -13,42 +13,43 @@ PYTHONPATH=src .venv/bin/python -m credit_reliability.audit_cli
 PYTHONPATH=src .venv/bin/python -m credit_reliability.pipeline --config configs/pilot.json --output results/runs/pilot-unique-name
 ```
 
-Obtain the official XLS using the URL in [data manifest](../data/manifest.json), extract
-the named member and place it at `data/raw/uci_credit_default.xls`. Loader requires the
-recorded SHA256. Do not add the XLS/archive or `.venv` to Git. This preparation reused
-verified local bytes; it did not redownload. Raw bytes are never modified by these tools.
+Lấy XLS chính thức theo URL trong [bản kê dữ liệu](../data/manifest.json), giải nén tệp
+được chỉ định và đặt tại `data/raw/uci_credit_default.xls`. Bộ nạp yêu cầu SHA256 đã ghi.
+Không đưa XLS/tệp nén hoặc `.venv` vào Git. Lần chuẩn bị này dùng lại bytes cục bộ đã kiểm,
+không tải lại. Các công cụ này không bao giờ sửa bytes gốc.
 
-The pilot CLI enforces small preparation caps and rejects main mode. A fresh output
-directory is required (existing paths fail); output files never silently overwrite a run.
-`configs/experiment.json` is a machine-readable **proposed main** specification, not an
-executable batch. Use no config containing a host-specific absolute path in Git.
-The data argument can reference an external local cache when needed.
+CLI pilot áp đặt giới hạn nhỏ cho chuẩn bị và từ chối chế độ chạy chính. Cần thư mục đầu ra
+mới (đường dẫn đã có sẽ bị từ chối); tệp đầu ra không bao giờ âm thầm ghi đè lần chạy.
+`configs/experiment.json` là đặc tả **đề xuất chạy chính** dạng máy đọc, không phải lô có
+thể thực thi. Không đưa cấu hình chứa đường dẫn tuyệt đối riêng của máy vào Git.
+Đối số dữ liệu có thể tham chiếu bộ nhớ đệm cục bộ bên ngoài khi cần.
 
-Modules separate loading/audit, preprocessing, splitting, baseline training, calibration,
-metrics, explanation, stability and reporting. Per-model sklearn pipelines learn numeric
-scales/category vocabulary only during model.fit on a train draw. Platt and isotonic use
-only frozen-model predictions on calibration. SHAP masks original columns before the
-fitted transformation, so encoded feature groups remain a single explanation unit.
-All families use `p_default`, a common independent background and fixed reference panel.
+Các module tách nạp/audit, tiền xử lý, chia dữ liệu, huấn luyện cơ sở, hiệu chuẩn, chỉ số,
+giải thích, độ ổn định và báo cáo. Pipeline sklearn của từng mô hình chỉ học thang đo số/
+danh mục trong model.fit trên một mẫu huấn luyện. Platt và isotonic chỉ dùng dự báo của
+mô hình đã cố định trên tập hiệu chuẩn. SHAP che cột gốc trước phép biến đổi đã khớp,
+nên các nhóm đặc trưng đã mã hóa vẫn là một đơn vị giải thích.
+Mọi họ mô hình dùng `p_default`, cùng tập nền độc lập và tập tham chiếu cố định.
 
-Artifacts: customer predictions, bootstrap memberships and signed SHAP CSVs remain in
-ignored `results/runs/<run>/`; aggregate metrics, reliability bins, importance/ranks,
-stability, fit metadata, timing, warnings and manifest are generated alongside them.
-The local manifest stores config/code/source/artifact hashes, exact versions, Git commit
-plus dirty state, roles and panel IDs, timings and process peak RSS. RSS is process-level
-high-water memory, not a per-model allocation measurement. Threadpoolctl limits CPU pools
-to ≤4; XGB also has n_jobs≤4 and CPU hist/device parameters. SHAP stays sequential.
-Nonfinite estimator configuration sentinels (XGBoost's default missing=`nan`) are encoded
-as strings in strict JSON metadata; prediction/SHAP nonfinite values fail validation.
+Sản phẩm lưu: dự báo khách hàng, danh sách lượt lấy mẫu bootstrap và CSV SHAP có dấu nằm trong
+`results/runs/<run>/` được ignore; các chỉ số tổng hợp, khoảng xác suất của biểu đồ độ tin cậy (reliability bins),
+mức quan trọng/thứ hạng, độ ổn định, thông tin mô tả khớp mô hình, thời gian, cảnh báo và bản kê được tạo cùng nơi.
+Bản kê cục bộ lưu mã băm cấu hình/mã nguồn/nguồn/artifacts, phiên bản chính xác, commit Git
+và trạng thái thay đổi chưa commit, vai trò dữ liệu và ID tập mẫu, thời gian và RSS đỉnh tiến trình.
+RSS là mức bộ nhớ cao nhất của tiến trình, không đo cấp phát riêng từng mô hình.
+Threadpoolctl giới hạn nhóm luồng CPU ở ≤4; XGB cũng có n_jobs≤4 và tham số hist/device CPU.
+SHAP chạy tuần tự. Giá trị đánh dấu không hữu hạn trong cấu hình estimator (missing=`nan`
+mặc định của XGBoost) được mã hóa thành chuỗi trong thông tin mô tả JSON nghiêm ngặt; giá trị
+không hữu hạn trong dự báo/SHAP bị từ chối khi kiểm tra.
 
-The manifest's paths are relative to its run directory. Its hash map intentionally covers
-CSV/config/fit/warnings files; report and manifest are generated last and are not recursive
-hash inputs. A separate sanitized evidence summary can commit hashes and aggregate counts
-without customer IDs. Recreate the human-readable run report from the CSVs and manifest
-with `credit_reliability.reporting.write_report`; no notebook/server/dashboard is required.
+Đường dẫn của bản kê tương đối với thư mục lần chạy. Bảng mã băm chủ ý bao phủ các tệp
+CSV/cấu hình/thông tin khớp/cảnh báo; báo cáo và bản kê được tạo cuối, không là đầu vào
+băm đệ quy. Một bản tóm tắt bằng chứng đã lược thông tin nhạy cảm riêng có thể commit mã băm
+và số đếm tổng hợp mà không có ID khách hàng. Tái tạo báo cáo lần chạy cho người đọc từ CSV
+và bản kê bằng `credit_reliability.reporting.write_report`; không cần notebook/máy chủ/dashboard.
 
-Interpretation and remaining work: [candidate design](../EXPERIMENTAL_DESIGN.md),
-[audit](data_audit_report.md), [handoff](handoff.md). Pilot values cannot populate final
-Tables 5–8 as scientific results. Table 3 raw facts and Table 4 proposed preprocessing
-inputs have separate committed CSVs. The protected outline/PDF and simulated concept HTML
-are never edited or populated with real pilot scores.
+Diễn giải và việc còn lại: [thiết kế đề xuất](../EXPERIMENTAL_DESIGN.md),
+[audit](data_audit_report.md), [bàn giao](handoff.md). Không dùng giá trị pilot làm kết quả
+khoa học cho Tables 5–8 cuối cùng. Thông tin gốc Table 3 và đầu vào tiền xử lý đề xuất
+Table 4 có CSV riêng đã commit. Không sửa dàn ý/PDF được bảo toàn hoặc HTML khái niệm
+giả lập, cũng không điền điểm pilot thật vào chúng.

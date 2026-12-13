@@ -1,70 +1,71 @@
-# Original-byte audit — 2026-12-13
+# Kiểm tra dữ liệu từ bytes gốc — 2026-12-13
 
-This is a measured dataset audit, not evidence of model performance or a causal analysis.
-Reproduce with `PYTHONPATH=src .venv/bin/python -m credit_reliability.audit_cli`.
+Đây là kiểm tra dữ liệu (audit) dựa trên số đo thực tế, không phải bằng chứng về hiệu quả
+mô hình hoặc phân tích nhân quả. Tái lập bằng `PYTHONPATH=src .venv/bin/python -m credit_reliability.audit_cli`.
 
-## Provenance and schema
+## Nguồn gốc và cấu trúc dữ liệu
 
-Official UCI 350 XLS bytes were reused from the coordinator's download, copied to ignored
-`data/raw/uci_credit_default.xls`, not downloaded again. SHA256
+Bytes XLS chính thức của UCI 350 được dùng lại từ bản tải của điều phối viên, sao chép vào
+`data/raw/uci_credit_default.xls` đã được ignore, không tải lại. SHA256
 `30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933`, 5,539,328 bytes.
-Loader independently verifies SHA256 before reading sheet `Data`, `header=1` with xlrd.
-Exactly 30,000 rows × 25 columns: ID, 23 predictors, `default payment next month`.
-All fields numeric integer in the original file; target 1 means default. ID is never X.
-Original source/attribution/license: [data manifest](../data/manifest.json),
+Bộ nạp kiểm SHA256 độc lập trước khi đọc trang tính `Data`, `header=1` bằng xlrd.
+Đúng 30,000 hàng × 25 cột: ID, 23 biến dự báo, `default payment next month`.
+Mọi trường trong tệp gốc đều là số nguyên; nhãn đích 1 nghĩa là vỡ nợ. ID không bao giờ thuộc X.
+Nguồn gốc/ghi công/giấy phép dữ liệu: [bản kê dữ liệu](../data/manifest.json),
 [UCI](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients).
-The source lists CC BY 4.0; code licensing is a separate question, not changed here.
+Nguồn ghi CC BY 4.0; giấy phép mã nguồn là vấn đề riêng, không thay đổi ở đây.
 
-## Measured aggregates
+## Thống kê tổng hợp thực đo
 
-| Check | Result |
+| Nội dung kiểm tra | Kết quả |
 |---|---:|
-| Missing cells | 0 |
-| Duplicate ID rows beyond first | 0 |
-| Duplicate complete rows including ID | 0 |
-| Duplicate predictor rows beyond first, ignoring ID and target | 56 |
-| Duplicate predictor+target rows beyond first, ignoring ID | 35 |
-| Predictor profile groups with both labels | 21 |
-| Non-default | 23,364 |
-| Default | 6,636 (22.12%) |
-| AGE min / median / max | 21 / 34 / 79 |
-| LIMIT_BAL min / median / max (NTD) | 10,000 / 140,000 / 1,000,000 |
+| Ô thiếu dữ liệu | 0 |
+| Hàng trùng ID ngoài lần xuất hiện đầu | 0 |
+| Hàng trùng toàn bộ, kể cả ID | 0 |
+| Hàng trùng biến dự báo ngoài lần đầu, bỏ qua ID và nhãn đích | 56 |
+| Hàng trùng biến dự báo+nhãn đích ngoài lần đầu, bỏ qua ID | 35 |
+| Nhóm hồ sơ biến dự báo chứa cả hai nhãn | 21 |
+| Không vỡ nợ | 23,364 |
+| Vỡ nợ | 6,636 (22.12%) |
+| AGE nhỏ nhất / trung vị / lớn nhất | 21 / 34 / 79 |
+| LIMIT_BAL nhỏ nhất / trung vị / lớn nhất (NTD) | 10,000 / 140,000 / 1,000,000 |
 
-Counts use pandas duplicated with keep-first; they are extra rows, not counts of groups.
-Identical predictors need not imply the same person; unique original IDs are preserved.
-For candidate split seed 271828, 15 exact predictor profiles occur in both train and test;
-8 in train/calibration and 5 in train/dev_eval. See [profile overlap audit](profile_overlap_audit.csv).
-This diagnostic sees no test predictions or performance. Retaining profiles limits evaluation
-independence; a group-based sensitivity is proposed for owner decision before main.
+Số đếm dùng pandas duplicated với quy tắc giữ lần đầu; đây là số hàng thừa, không phải số nhóm.
+Biến dự báo giống nhau không nhất thiết thuộc cùng một người; ID gốc duy nhất được giữ nguyên.
+Với seed chia dữ liệu đề xuất 271828, có 15 hồ sơ biến dự báo giống hệt xuất hiện ở cả train và test;
+8 ở train/calibration và 5 ở train/dev_eval. Xem [kiểm tra trùng hồ sơ](profile_overlap_audit.csv).
+Chẩn đoán này không xem dự báo hoặc hiệu quả trên test. Giữ các hồ sơ làm hạn chế tính độc lập
+của đánh giá; đề xuất chủ sở hữu quyết định kiểm độ nhạy theo nhóm trước khi chạy chính.
 
-SEX has codes 1 (11,888) and 2 (18,112). EDUCATION includes 0 (14), 5 (280), 6 (51),
-outside source-described 1–4. MARRIAGE includes 0 (54), outside source-described 1–3.
-All six PAY status columns include -2 and 0, whose meanings are not specified by the
-official variable description read here; do not silently label them paid/no consumption.
-Observed PAY range is -2 through 8; not every integer appears in every month.
-Detailed counts are in [data_audit.json](data_audit.json) and field definitions in
-[data_dictionary.csv](data_dictionary.csv). No unsupported code is relabeled or dropped.
+SEX có mã 1 (11,888) và 2 (18,112). EDUCATION có 0 (14), 5 (280), 6 (51),
+ngoài các mã 1–4 được nguồn mô tả. MARRIAGE có 0 (54), ngoài các mã 1–3 được nguồn mô tả.
+Cả sáu cột trạng thái PAY đều có -2 và 0, chưa được giải nghĩa trong mô tả biến chính thức
+đã đọc ở đây; không âm thầm gắn nhãn đã thanh toán/không tiêu dùng cho chúng.
+Khoảng PAY quan sát được là -2 đến 8; không phải tháng nào cũng có mọi số nguyên trong khoảng.
+Số đếm chi tiết nằm trong [data_audit.json](data_audit.json), định nghĩa trường nằm trong
+[data_dictionary.csv](data_dictionary.csv). Không đổi nhãn hoặc loại mã khi chưa có căn cứ.
 
-Negative bill entries occur in every month (590–688 per column); the minimum across
-bill columns is -339,603 NTD. Largest bill is 1,664,089 NTD (BILL_AMT3), and largest
-previous payment is 1,684,259 NTD (PAY_AMT2). Previous payments contain no negatives;
-zero payments range from 5,249 to 7,173 customers per month. Bill zeros range from
-2,008 to 4,020. These values flag distributional tails and accounting questions, not
-proven data errors. No clipping/deletion is applied. Per-column min/1st/25th/median/
-75th/99th/max, mean/SD, negative and zero counts: [numeric audit](numeric_audit.csv).
-Quantiles use pandas' default linear interpolation; nominal-code means are not interpreted.
+Mọi tháng đều có hóa đơn âm (590–688 mỗi cột); giá trị nhỏ nhất trên các cột hóa đơn là
+-339,603 NTD. Hóa đơn lớn nhất là 1,664,089 NTD (BILL_AMT3), khoản thanh toán trước đó
+lớn nhất là 1,684,259 NTD (PAY_AMT2). Thanh toán trước đó không có giá trị âm;
+số khách hàng thanh toán bằng 0 dao động từ 5,249 đến 7,173 mỗi tháng. Số hóa đơn bằng 0
+dao động từ 2,008 đến 4,020. Các giá trị này chỉ ra đuôi phân phối và câu hỏi về kế toán,
+chưa chứng minh lỗi dữ liệu. Không chặn hoặc xóa giá trị. Các thống kê theo cột gồm
+nhỏ nhất/phân vị 1/25/trung vị/75/99/lớn nhất, trung bình/SD, số âm và số 0:
+[kiểm tra biến số](numeric_audit.csv). Phân vị dùng nội suy tuyến tính mặc định của pandas;
+không diễn giải trung bình của mã định danh nhóm.
 
-## Candidate preprocessing and limitations
+## Tiền xử lý đề xuất và giới hạn
 
-[Table 3 input](table3_dataset_characteristics.csv) contains raw measured characteristics;
-[Table 4 input](table4_preprocessing_summary.csv) lists **proposed**, not approved,
-transformations. The pilot standardizes numeric fields and one-hot encodes three nominal
-columns inside each training pipeline. PAY codes remain numerical as a transparent baseline
-with questionable spacing; stage 6 should review an encoding sensitivity before main.
-Unexpected nonfinite data fail validation rather than silently imputing new evidence.
+[Đầu vào Table 3](table3_dataset_characteristics.csv) chứa đặc điểm thực đo của dữ liệu gốc;
+[đầu vào Table 4](table4_preprocessing_summary.csv) liệt kê các phép biến đổi **đề xuất**,
+chưa được duyệt. Pilot chuẩn hóa các trường số và mã hóa one-hot ba cột định danh nhóm
+trong pipeline huấn luyện tương ứng. Mã PAY vẫn là số trong phương án cơ sở minh bạch,
+nhưng khoảng cách giữa các mã còn đáng nghi; giai đoạn 6 cần xem xét kiểm độ nhạy mã hóa trước khi chạy chính.
+Dữ liệu không hữu hạn ngoài dự kiến sẽ bị từ chối khi kiểm tra, thay vì âm thầm điền giá trị tạo bằng chứng mới.
 
-This historical Taiwanese customer dataset supports a bounded predictive comparison.
-The audit cannot establish representative contemporary lending performance, fairness,
-temporal validity or causes of default. Repeated profiles and correlated monthly variables
-are explicit limitations for random-split evaluation and independent-mask SHAP.
-Only aggregate reports are committed; no customer-level row examples are published.
+Bộ dữ liệu lịch sử về khách hàng Đài Loan này hỗ trợ so sánh dự báo trong phạm vi giới hạn.
+Audit không thể xác lập hiệu quả đại diện cho cho vay hiện nay, tính công bằng, tính hợp lệ
+theo thời gian hoặc nguyên nhân vỡ nợ. Hồ sơ lặp và các biến theo tháng tương quan là giới hạn
+được nêu rõ của đánh giá chia ngẫu nhiên và SHAP dùng phép che độc lập.
+Chỉ báo cáo tổng hợp được commit; không công bố ví dụ từng hàng khách hàng.

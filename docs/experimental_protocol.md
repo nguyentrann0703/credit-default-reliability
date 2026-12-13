@@ -1,8 +1,8 @@
-# Protocol entry point
+# Điểm vào hồ sơ thực nghiệm
 
-The single maintained candidate protocol is [EXPERIMENTAL_DESIGN.md](../EXPERIMENTAL_DESIGN.md),
-version 0.1, **proposed and pending owner review**. This pointer preserves the file location
-anticipated by PLAN without maintaining a divergent copy. It is not a locked preregistration.
+Thiết kế đề xuất duy nhất được duy trì là [EXPERIMENTAL_DESIGN.md](../EXPERIMENTAL_DESIGN.md),
+phiên bản 0.1, **đề xuất và chờ chủ sở hữu xem xét**. Tệp dẫn này giữ vị trí mà PLAN
+dự kiến, tránh duy trì một bản sao sai khác. Đây không phải bản đăng ký trước đã khóa.
 
-Machine-readable candidates: [experiment.json](../configs/experiment.json).
-Bounded executable pilot: [pilot.json](../configs/pilot.json).
+Phương án đề xuất ở định dạng máy đọc: [experiment.json](../configs/experiment.json).
+Pilot có thể thực thi trong giới hạn: [pilot.json](../configs/pilot.json).

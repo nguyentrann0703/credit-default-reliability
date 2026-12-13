@@ -1,19 +1,20 @@
-# Targeted source notes
+# Ghi chú nguồn theo trọng tâm
 
-Accessed 2026-12-13. These are bounded method checks, not completed systematic Related Work.
-Versioned package behavior is tested locally; latest online pages can differ from installed
-versions, especially calibration score defaults. No unverified PDF bibliography is labeled verified.
+Truy cập ngày 2026-12-13. Đây là kiểm tra phương pháp có giới hạn, chưa phải phần tổng quan
+nghiên cứu liên quan có hệ thống đã hoàn tất. Hành vi của phiên bản thư viện được kiểm cục bộ;
+trang trực tuyến mới nhất có thể khác phiên bản đã cài, nhất là mặc định điểm số hiệu chuẩn.
+Không gọi danh mục PDF chưa xác minh là đã xác minh.
 
-| ID | Source and scope read | Use / limit |
+| ID | Nguồn và phạm vi đã đọc | Cách dùng / giới hạn |
 |---|---|---|
-| S1 | [Official UCI dataset 350](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients): variables, code descriptions, attribution and license | Provenance/dictionary. Codes absent from the source keep undocumented status. |
-| S2 | [scikit-learn calibration guide](https://scikit-learn.org/stable/modules/calibration.html): calibration fitting, disjoint data, sigmoid/isotonic and ranking discussion | Calibration isolation and caveats; implementation uses explicit custom score, not assumed latest sklearn behavior. |
-| S3 | [scikit-learn common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html): preprocessing leakage and pipelines | Fold-safe preprocessing. |
-| S4 | [SHAP PermutationExplainer API](https://shap.readthedocs.io/en/latest/generated/shap.PermutationExplainer.html): callable, masker, seed, permutation explanation | Common probability callable; approximate computation, not proof of rank convergence. |
-| S5 | [XGBoost Python API](https://xgboost.readthedocs.io/en/stable/python/python_api.html): sklearn estimator, CPU threads, early stopping monitoring | CPU control and explicit disabled early stopping; installed 3.1.2 tested. |
-| S6 | [Guo et al. 2017, PMLR 70:1321–1330](https://proceedings.mlr.press/v70/guo17a.html): abstract and bibliographic record | Calibration context; neural-network findings are not evidence of an effect on this tabular dataset. ECE here is explicitly binary event calibration. |
-| S7 | [Lundberg and Lee 2017, arXiv:1705.07874](https://arxiv.org/abs/1705.07874): abstract and bibliographic record | SHAP additive-attribution context; no claim to have reproduced theoretical results or read full paper. |
+| S1 | [Dữ liệu chính thức UCI 350](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients): biến, mô tả mã, ghi công và giấy phép | Nguồn gốc/từ điển dữ liệu. Mã không có trong nguồn vẫn được ghi là chưa có tài liệu. |
+| S2 | [Hướng dẫn hiệu chuẩn scikit-learn](https://scikit-learn.org/stable/modules/calibration.html): khớp hàm hiệu chuẩn, dữ liệu tách biệt, sigmoid/isotonic và thảo luận thứ hạng | Tách biệt hiệu chuẩn và lưu ý; triển khai dùng điểm số tự định nghĩa rõ, không giả định hành vi sklearn mới nhất. |
+| S3 | [Các lỗi thường gặp của scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html): rò rỉ tiền xử lý và pipeline | Tiền xử lý chỉ học trên phần huấn luyện của từng phần CV. |
+| S4 | [API SHAP PermutationExplainer](https://shap.readthedocs.io/en/latest/generated/shap.PermutationExplainer.html): hàm gọi, bộ che, seed, giải thích bằng hoán vị | Hàm xác suất chung; tính toán xấp xỉ, không chứng minh hội tụ thứ hạng. |
+| S5 | [API Python XGBoost](https://xgboost.readthedocs.io/en/stable/python/python_api.html): estimator sklearn, luồng CPU, theo dõi dừng sớm | Kiểm soát CPU và tắt dừng sớm rõ ràng; đã kiểm phiên bản cài 3.1.2. |
+| S6 | [Guo et al. 2017, PMLR 70:1321–1330](https://proceedings.mlr.press/v70/guo17a.html): tóm tắt và thông tin thư mục | Bối cảnh hiệu chuẩn; kết quả về mạng nơ-ron không chứng minh tác động trên bộ dữ liệu dạng bảng này. ECE ở đây được định nghĩa rõ là hiệu chuẩn biến cố nhị phân. |
+| S7 | [Lundberg and Lee 2017, arXiv:1705.07874](https://arxiv.org/abs/1705.07874): tóm tắt và thông tin thư mục | Bối cảnh phân bổ đóng góp có tính cộng của SHAP; không tuyên bố tái lập kết quả lý thuyết hoặc đã đọc toàn văn. |
 
-Dataset attribution: Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine
+Ghi công dữ liệu: Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine
 Learning Repository. DOI [10.24432/C55S3H](https://doi.org/10.24432/C55S3H), CC BY 4.0.
-Dataset license does not assign a software license to this repository.
+Giấy phép dữ liệu không cấp giấy phép phần mềm cho kho mã này.
