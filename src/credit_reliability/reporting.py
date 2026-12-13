@@ -16,6 +16,39 @@ def curve_grids(y,p):
         fpr=fpr,tpr=tpr,recall=recall,precision=precision)
 
 
+def make_figure2(prediction, seed_count):
+    """Build ROC/PR from saved probabilities without fitting or exporting other outputs."""
+    import matplotlib.pyplot as plt
+    import pandas as pd
+    label=f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính'
+    colors={'lr':'#0072B2','tree':'#D55E00','xgb':'#009E73'}
+    styles={'lr':'-','tree':'--','xgb':'-.'}
+    curve_rows=[]
+    with plt.rc_context({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False}):
+        fig,axes=plt.subplots(2,2,figsize=(12,10),layout='constrained')
+        for row,branch in enumerate(['main','uniform']):
+            for model in ['lr','tree','xgb']:
+                curves=[]
+                g=prediction[prediction.branch.eq(branch)&prediction.model.eq(model)&prediction.variant.eq('raw')]
+                for seed,part in g.groupby('seed',sort=True):
+                    curve=curve_grids(part.y_true.to_numpy(),part.p_default.to_numpy())
+                    curves.append(curve)
+                    axes[row,0].plot(curve['fpr'],curve['tpr'],color=colors[model],alpha=.22,lw=.9)
+                    axes[row,1].step(curve['recall'],curve['precision'],where='post',color=colors[model],alpha=.22,lw=.9)
+                    curve_rows.extend(dict(branch=branch,model=model,seed=int(seed),grid=float(x),roc=float(y),pr=float(z))
+                        for x,y,z in zip(curve['grid'],curve['mean_roc'],curve['mean_pr']))
+                axes[row,0].plot(curves[0]['grid'],np.mean([c['mean_roc'] for c in curves],axis=0),
+                    color=colors[model],ls=styles[model],label=f'{model.upper()} (n={len(curves)})')
+                axes[row,1].step(curves[0]['grid'],np.mean([c['mean_pr'] for c in curves],axis=0),where='pre',
+                    color=colors[model],ls=styles[model],label=f'{model.upper()} (n={len(curves)})')
+            axes[row,0].plot([0,1],[0,1],':',color='.5',lw=.7)
+            axes[row,0].set(xlabel='Tỷ lệ dương giả',ylabel='Tỷ lệ dương thật',title=f'{branch}: ROC gốc')
+            axes[row,1].set(xlabel='Độ bao phủ (Recall)',ylabel='Độ chính xác (Precision)',title=f'{branch}: PR gốc')
+            for ax in axes[row]: ax.set_xlim(0,1);ax.set_ylim(0,1.02);ax.legend(loc='lower right')
+        fig.suptitle('Figure 2 — '+label+'\nNét mờ: từng seed; nét đậm: lưới cố định 1001 điểm; AUC/AP chính ở Table 5')
+    return fig,pd.DataFrame(curve_rows)
+
+
 def export_research(output,tables,config):
     """Reusable K13 exports, always labeled with actual source/run and seed quantity."""
     import matplotlib
@@ -30,7 +63,6 @@ def export_research(output,tables,config):
     seed_count=len(config.seeds)
     label=f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính'
     colors={'lr':'#0072B2','tree':'#D55E00','xgb':'#009E73'}
-    styles={'lr':'-','tree':'--','xgb':'-.'}
     metrics=tables['metrics']
     measures=['roc_auc','average_precision','brier','ece']
     table56=metrics.groupby(['branch','model','variant'],sort=False)[measures].agg(['mean','std','count'])
@@ -50,36 +82,14 @@ def export_research(output,tables,config):
     tables['importance'].drop_duplicates(['model','seed']).drop(columns=['feature','mean_abs_shap','rank']).to_csv(destination/'stability-flags.csv',index=False)
     tables['reliability'].to_csv(destination/'per-seed-reliability.csv',index=False,float_format='%.17g')
     tables['metrics'].to_csv(destination/'per-seed-metrics.csv',index=False,float_format='%.17g')
-    curve_rows=[]
     def save(fig,name):
         fig.savefig(destination/f'{name}.png',dpi=160,facecolor='white')
         fig.savefig(destination/f'{name}.svg',facecolor='white')
         plt.close(fig)
     with plt.rc_context({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False}):
-        fig,axes=plt.subplots(2,2,figsize=(12,10),layout='constrained')
-        for row,branch in enumerate(['main','uniform']):
-            for model in ['lr','tree','xgb']:
-                curves=[]
-                prediction=tables['predictions']
-                g=prediction[prediction.branch.eq(branch)&prediction.model.eq(model)&prediction.variant.eq('raw')]
-                for seed,part in g.groupby('seed',sort=True):
-                    curve=curve_grids(part.y_true.to_numpy(),part.p_default.to_numpy())
-                    curves.append(curve)
-                    axes[row,0].plot(curve['fpr'],curve['tpr'],color=colors[model],alpha=.22,lw=.9)
-                    axes[row,1].step(curve['recall'],curve['precision'],where='pre',color=colors[model],alpha=.22,lw=.9)
-                    curve_rows.extend(dict(branch=branch,model=model,seed=int(seed),grid=float(x),roc=float(y),pr=float(z))
-                        for x,y,z in zip(curve['grid'],curve['mean_roc'],curve['mean_pr']))
-                axes[row,0].plot(curves[0]['grid'],np.mean([c['mean_roc'] for c in curves],axis=0),
-                    color=colors[model],ls=styles[model],label=f'{model.upper()} (n={len(curves)})')
-                axes[row,1].step(curves[0]['grid'],np.mean([c['mean_pr'] for c in curves],axis=0),where='pre',
-                    color=colors[model],ls=styles[model],label=f'{model.upper()} (n={len(curves)})')
-            axes[row,0].plot([0,1],[0,1],':',color='.5',lw=.7)
-            axes[row,0].set(xlabel='Tỷ lệ dương giả',ylabel='Tỷ lệ dương thật',title=f'{branch}: ROC gốc')
-            axes[row,1].set(xlabel='Độ bao phủ (Recall)',ylabel='Độ chính xác (Precision)',title=f'{branch}: PR gốc')
-            for ax in axes[row]: ax.set_xlim(0,1);ax.set_ylim(0,1.02);ax.legend(loc='lower right')
-        fig.suptitle('Figure 2 — '+label+'\nNét mờ: từng seed; nét đậm: lưới cố định 1001 điểm; AUC/AP chính ở Table 5')
+        fig,curve_rows=make_figure2(tables['predictions'],seed_count)
         save(fig,'figure2')
-        pd.DataFrame(curve_rows).to_csv(destination/'curve-grids.csv',index=False,float_format='%.17g')
+        curve_rows.to_csv(destination/'curve-grids.csv',index=False,float_format='%.17g')
         fig,axes=plt.subplots(2,3,figsize=(16,10),layout='constrained')
         for row,branch in enumerate(['main','uniform']):
             for col,variant in enumerate(['raw','platt','isotonic']):

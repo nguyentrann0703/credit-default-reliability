@@ -8,7 +8,15 @@ from credit_reliability.reporting import export_research
 from credit_reliability.stability import importance_flags
 
 
-def test_synthetic_export_tables_and_all_actual_plot_files(tmp_path):
+def test_synthetic_export_tables_and_all_actual_plot_files(tmp_path,monkeypatch):
+    from matplotlib.figure import Figure
+    plotted=[]
+    original_save=Figure.savefig
+    def capture(figure,path,*args,**kwargs):
+        if str(path).endswith('figure2.png'):
+            plotted.extend([[line for line in ax.lines] for ax in figure.axes])
+        return original_save(figure,path,*args,**kwargs)
+    monkeypatch.setattr(Figure,'savefig',capture)
     cfg=ResearchConfig.read('configs/dev.json')
     rng=np.random.default_rng(30)
     preds=[];scores=[];bins=[];imps=[]
@@ -22,7 +30,8 @@ def test_synthetic_export_tables_and_all_actual_plot_files(tmp_path):
             imps.extend(dict(model=model,seed=seed,feature=f,mean_abs_shap=v,rank=i+1,**flags) for i,(f,v) in enumerate(zip(FEATURES,importance)))
             for branch in ['main','uniform']:
                 for variant in ['raw','platt','isotonic']:
-                    y=np.arange(12)%2;p=np.linspace(.1,.9,12)
+                    y=np.array([0,1,0,1,0,0])
+                    p=np.array([.1,.4,.4,.9,.4,.1] if seed==1101 else [.1,.3,.3,.8,.1,.3])
                     context=dict(model=model,seed=seed,branch=branch,variant=variant)
                     preds.extend(dict(**context,row_id=i,y_true=int(a),p_default=b) for i,(a,b) in enumerate(zip(y,p)))
                     scores.append(dict(**context,**metrics(y,p)))
@@ -39,3 +48,29 @@ def test_synthetic_export_tables_and_all_actual_plot_files(tmp_path):
     for name in ['figure2','figure3','figure4-lr','figure4-tree','figure4-xgb','figure5','importance']:
         image=Image.open(tmp_path/'exports'/f'{name}.png')
         assert image.width>=1000 and image.height>=1000
+    # Inspect actual Line2D step vertices, not the drawstyle string.
+    from credit_reliability.reporting import curve_grids
+    for lines in (plotted[1],plotted[3]):
+        for start in (0,3,6):
+            expected=[]
+            for offset,seed in enumerate(cfg.seeds):
+                part=pd.DataFrame(preds)
+                part=part[(part.branch=='main')&(part.model=='lr')&(part.variant=='raw')&(part.seed==seed)]
+                curve=curve_grids(part.y_true.to_numpy(),part.p_default.to_numpy())
+                expected.append(curve['mean_pr'])
+                vertices=lines[start+offset].get_path().vertices
+                for i,g in enumerate(curve['grid'][1:-1],start=1):
+                    if np.any(np.isclose(g,curve['recall'],rtol=0,atol=1e-14)): continue
+                    segments=[a[1] for a,b in zip(vertices[:-1],vertices[1:])
+                              if a[1]==b[1] and min(a[0],b[0])<g<max(a[0],b[0])]
+                    assert segments and np.allclose(segments,curve['mean_pr'][i],rtol=0,atol=1e-12)
+            mean=lines[start+2]
+            np.testing.assert_array_equal(mean.get_xdata(),curve['grid'])
+            np.testing.assert_allclose(mean.get_ydata(),np.mean(expected,axis=0),rtol=0,atol=1e-12)
+            assert np.all(mean.get_ydata()>=np.min(expected,axis=0)-1e-12)
+            assert np.all(mean.get_ydata()<=np.max(expected,axis=0)+1e-12)
+            vertices=mean.get_path().vertices
+            a,b=vertices[:-1],vertices[1:]
+            horizontal=(a[:,0]!=b[:,0])&(a[:,1]==b[:,1])
+            # Ascending pre-step intervals must use the ordinate at the right grid point.
+            np.testing.assert_allclose(a[horizontal,1],np.mean(expected,axis=0)[1:],rtol=0,atol=1e-12)
