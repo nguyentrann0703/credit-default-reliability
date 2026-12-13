@@ -149,6 +149,9 @@ LR mỗi nhóm thay một biến. Đã kiểm lại 21 phép so và 414 giá tr�
 [Báo cáo và dữ liệu tổng hợp](results/evidence/shap-dev-s2101/report.md) ghi phương pháp,
 thời gian, giới hạn và cấu hình đề xuất chờ chủ sở hữu duyệt. Tập test cuối vẫn được giữ kín.
 
+Chủ sở hữu đã chốt B=128 sau khi đọc kết quả kiểm trên dev_eval. E=512 và 10 lượt hoán vị
+đang chờ xác nhận cuối. Đang tổ chức review toàn bộ kế hoạch và K01–K13 bằng Antigravity Carbon medium.
+
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
 Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.

@@ -1,6 +1,6 @@
 # Thiết kế thực nghiệm — phiên bản 0.2
 
-**Ngày 13/12/2026, chủ sở hữu đã duyệt phương pháp K01–K13.** Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Số lượt hoán vị SHAP và cỡ mẫu B/E cuối cùng sẽ được xác định qua kiểm tra trên tập phát triển. Việc khóa preregistration và cho phép chạy thí nghiệm chính là các bước riêng.
+**Ngày 13/12/2026, chủ sở hữu đã duyệt phương pháp K01–K13.** Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Chủ sở hữu đã chốt B = 128 khách nền sau phép kiểm trên dev_eval. Cỡ E và số lượt hoán vị cuối cùng đang chờ xác nhận dựa trên báo cáo kiểm. Việc khóa preregistration và cho phép chạy thí nghiệm chính là các bước riêng.
 
 ## Phạm vi và câu hỏi nghiên cứu
 
@@ -106,7 +106,7 @@ Lấy B phân tầng từ train và E từ dev_eval. Nhãn chỉ hỗ trợ ch�
 | Quy mô nhóm được giải thích | B = 32 | E từ 128 lên 512, giữ 128 khách ban đầu |
 | Quy mô nhóm nền | E = 512 | B từ 32 lên 128, giữ 32 khách nền ban đầu |
 
-Trong phép so sánh, giữ nguyên mô hình, số lượt hoán vị và seed. Để toàn bộ khách nền ứng viên nằm ngoài dữ liệu học, dành riêng danh sách B lớn nhất trước khi tạo fold hoặc fit mô hình dùng cho phép kiểm. Ghi rõ ID dành riêng và tập train thực dùng khi bàn giao. So thứ hạng và thành phần Top-5/Top-10. Ghi kết quả để chủ sở hữu xem xét nếu thứ hạng còn thay đổi nhiều. **Cỡ B/E cuối cùng còn mở.** Sau khi chọn, lưu ID theo thứ tự và mã băm, dùng cùng B/E cho cả ba mô hình và 10 seed. Kaggle là môi trường có thể sử dụng khi thực hiện các phép kiểm phát triển.
+Trong phép so sánh, giữ nguyên mô hình, số lượt hoán vị và seed. Để toàn bộ khách nền ứng viên nằm ngoài dữ liệu học, dành riêng danh sách B lớn nhất trước khi tạo fold hoặc fit mô hình dùng cho phép kiểm. Ghi rõ ID dành riêng và tập train thực dùng khi bàn giao. So thứ hạng và thành phần Top-5/Top-10. Ghi kết quả để chủ sở hữu xem xét nếu thứ hạng còn thay đổi nhiều. **Chủ sở hữu đã chốt B = 128.** Tập train còn 17.872 khách sau khi dành riêng B. Cỡ E = 512 và 10 lượt hoán vị là đề xuất sau kiểm tra, đang chờ xác nhận cuối. Xem [báo cáo kiểm độ nhạy](results/evidence/shap-dev-s2101/report.md). Sau khi chọn, lưu ID theo thứ tự và mã băm, dùng cùng B/E cho cả ba mô hình và 10 seed. Kaggle là môi trường có thể sử dụng khi thực hiện các phép kiểm phát triển.
 
 ### K11 — Tạo 10 mẫu huấn luyện
 
