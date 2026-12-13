@@ -63,6 +63,7 @@ def export_research(output,tables,config):
     seed_count=len(config.seeds)
     label=f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính'
     colors={'lr':'#0072B2','tree':'#D55E00','xgb':'#009E73'}
+    styles={'lr':'-','tree':'--','xgb':'-.'}
     metrics=tables['metrics']
     measures=['roc_auc','average_precision','brier','ece']
     table56=metrics.groupby(['branch','model','variant'],sort=False)[measures].agg(['mean','std','count'])
