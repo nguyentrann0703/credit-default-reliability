@@ -102,6 +102,35 @@ Kiểm thử ML không áp dụng cho thay đổi chỉ gồm tài liệu.
 PR dịch cần người khác rà soát độc lập trước khi người có quyền merge; không đánh dấu
 thêm đầu việc nghiên cứu hoàn tất.
 
+## Ghi nhận 13/12/2026 — Đo CPU một seed với ngân sách SHAP đề xuất
+
+**Phạm vi được giao:** thử đúng một seed trên CPU để đo chi phí, vượt kích thước pilot cũ;
+không CV, không khóa thiết kế, không chạy lô chính hoặc dự báo/chấm điểm/giải thích final test.
+Đây là bằng chứng chi phí hỗ trợ Task 10A, chưa hoàn tất Tasks 6–9.
+
+**Thực đo:** seed bootstrap 2101, ba fit gốc dùng chung 17.968 lượt train;
+calibration/dev_eval đầy đủ 3.000/3.000; B=32/E=128, năm lượt SHAP trên xác suất thô lớp 1.
+Cấu hình chưa tuning: LR C=1; cây depth=4/leaf=20; XGB depth=2/rate=.05/**200 cây**.
+Apple M3 Pro, tối đa bốn luồng mỗi pool, chạy tuần tự: LR **2,846 s**, cây **0,848 s**,
+XGB **1,174 s** gồm fit/hiệu chuẩn/dự báo/chỉ số/SHAP. Đồng hồ tiến trình ngoài **60,177 s**,
+trong đó import đầu tiên **54,464 s**; RSS đỉnh **410.337.280 bytes (391,33 MiB)**.
+Tạo venv/cài lockfile từ cache khoảng 0,64 s, đo riêng. CPU khả thi trong cấu hình vừa đo.
+
+**Đầu ra/kiểm:** [bằng chứng tổng hợp](results/evidence/benchmark-cpu-20261213-s2101/report.md);
+harness/config/timings/verification ngoài kho tại
+`/Users/nguyentran0703/Downloads/reports/DSAI-cpu-benchmark-2026-12-13/`;
+artifacts theo hàng chỉ ở `results/runs/benchmark-cpu-20261213-s2101/` được ignore.
+Kiểm đọc outputs đạt 21/21: đúng một seed/ba mô hình, tham số thực, ID/lớp/đặc trưng,
+27.000 dự báo/9 hàng chỉ số/8.832 SHAP, không có final-test ID trong phần dùng/dự báo/SHAP,
+strict JSON/hashes, pool≤4; sai số cộng tính từ CSV tối đa 9,86×10⁻¹⁶; 0 cảnh báo.
+Source sạch `e1a9bcf`; giữ nguyên source/config/schema/data/PDF/HTML và chặn pipeline.
+
+**Giới hạn/tiếp theo:** chưa đo liên tục CPU occupancy hoặc tách JIT; không lặp làm nóng,
+không CI/độ ổn định/hội tụ SHAP từ một seed. Ngoại suy 10 seeds cùng cấu hình khoảng 48,68 s
+phần mô hình (~1,7 phút nếu một tiến trình), hoặc 10,03 phút nếu trả overhead tiến trình mười lần;
+loại trừ 33 fit CV, ba refit, CI, hội tụ/độ nhạy và cấu hình được chọn khác.
+Người nhận tiếp là coordinator để rà soát; chủ sở hữu vẫn cần xem K01–K13 trước giai đoạn 6.
+
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
 Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.
