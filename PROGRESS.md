@@ -13,8 +13,8 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.3 xử lý I1–I5 ở mức đặc tả, chưa khóa/đăng ký | B128 đã chốt; E512/10 permutations và sensitivity hồ sơ trùng còn chờ; preregistration/main/test chưa mở |
-| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Pilot hai mẫu nhỏ và dev-SHAP một seed có bằng chứng; chưa triển khai/kiểm main v0.3; test không chấm điểm; không phải lô chính |
+| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 giữ I1–I5 resolved ở mức đặc tả, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic nhóm đã giao bổ sung, chưa chạy; preregistration/main/test chưa mở |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Pilot hai mẫu nhỏ và dev-SHAP một seed có bằng chứng; chưa triển khai/kiểm main v0.4; test không chấm điểm; không phải lô chính |
 | Kho mã GitHub mới | Kho riêng tư; hiện có thêm đầu ra chuẩn bị và PR8 đang rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị tài liệu
@@ -152,19 +152,6 @@ thời gian, giới hạn và cấu hình đề xuất chờ chủ sở hữu du
 Chủ sở hữu đã chốt B=128 sau khi đọc kết quả kiểm trên dev_eval. E=512 và 10 lượt hoán vị
 đang chờ xác nhận cuối. Đang tổ chức review toàn bộ kế hoạch và K01–K13 bằng Antigravity Carbon medium.
 
-## Mẫu ghi nhận tiếp theo (mẫu trống)
-
-Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.
-
-```text
-Ngày:
-Task trong PLAN:
-Đầu ra (tệp/sản phẩm lưu thực có):
-Kiểm tra (cách kiểm, kết quả và giới hạn):
-Trở ngại:
-Tiếp theo:
-```
-
 ## Ghi nhận 13/12/2026 — Sửa review thiết kế I1–I5, PR8
 
 **Đã làm:** thiết kế v0.3 và config declarative đồng bộ recipe nested B/E cùng
@@ -192,3 +179,37 @@ lô chính. Không đánh dấu Task nghiên cứu hoàn tất từ lần sửa 
 
 **Tiếp theo:** coordinator tổ chức review độc lập PR8; owner chốt các mục còn
 mở, rồi giao triển khai/kiểm main theo v0.3 trước ủy quyền chạy chính/test.
+
+## Ghi nhận 13/12/2026 — Duyệt SHAP cuối và thiết kế diagnostic hồ sơ trùng
+
+**Quyết định:** owner đã duyệt B128 trước đó, E512/10 lượt hoán vị ngày
+13/12/2026 và giao bổ sung diagnostic nhóm. Thiết kế/config/docs v0.4 ghi đủ
+row-stratified vs StratifiedGroupKFold5 trên cùng pool17872, tuple23 gốc, giữ
+mixed labels; coordinator chọn fixed benchmark configs trước CV, matched giữa
+modes, 30 base fits riêng. Giữ I1–I5 đã review resolved; chốt minor RNG bootstrap,
+boundary ties, ROC và biểu đồ importance. Các ghi nhận pending của
+v0.3/bằng chứng cũ là lịch sử; không còn là quyết định SHAP đang chờ hiện hành.
+
+**Kiểm/giới hạn:** JSON strict, grid570 giữ nguyên và diagnostic30 riêng;
+kiểm policy/status, Markdown render/bảng/liên kết, CSV và git diff --check;
+báo cáo lệnh/kết quả ở `/Users/nguyentran0703/Downloads/reports/DSAI-group-design-20261213/report.md`.
+Không sửa code/pilot/evidence/PDF/raw/HTML. Diagnostic chưa triển khai/chạy,
+không fit/predict/test; preregistration chưa locked, main chưa triển khai/chạy.
+Audit15 groups train/test không xác định số khách, limitation vẫn còn.
+
+**Tiếp theo/người nhận:** coordinator tổ chức review delta PR8 rồi giao A/B triển
+khai/kiểm dev theo v0.4; không merge hoặc mở main/test trong lần sửa này.
+Không có kết quả chính cần chạy lại; không đánh dấu Task nghiên cứu hoàn tất.
+
+## Mẫu ghi nhận tiếp theo (mẫu trống)
+
+Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.
+
+```text
+Ngày:
+Task trong PLAN:
+Đầu ra (tệp/sản phẩm lưu thực có):
+Kiểm tra (cách kiểm, kết quả và giới hạn):
+Trở ngại:
+Tiếp theo:
+```

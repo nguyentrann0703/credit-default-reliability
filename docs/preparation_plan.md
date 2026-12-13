@@ -2,7 +2,7 @@
 
 Phạm vi: chỉ chuẩn bị theo ủy quyền; PROPOSAL và PLAN vẫn là nguồn về nội dung khoa học.
 Dùng Python trong .venv riêng của worktree, giao diện CSV có quy định kiểu và pipeline CLI nhỏ.
-Danh sách giai đoạn 1–5 dưới đây là lịch sử chuẩn bị. Hiện owner đã duyệt phương pháp K01–K13; thiết kế v0.3 và configs là đặc tả main chưa thực thi. B128 đã chốt; E512/10 permutations và sensitivity hồ sơ trùng còn chờ. Preregistration/main/test chưa mở.
+Danh sách giai đoạn 1–5 dưới đây là lịch sử chuẩn bị. Hiện owner đã duyệt phương pháp K01–K13; thiết kế v0.4 và configs là đặc tả main chưa thực thi. B128/E512/10 permutations đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration/main/test chưa mở.
 
 - [x] Giai đoạn 1: kiểm mã băm XLS gốc; bộ nạp và audit tổng hợp; từ điển dữ liệu và đầu vào Tables 3/4.
 - [x] Giai đoạn 2: điền K01–K13 đề xuất, giữ RQ và mô hình/chỉ số bắt buộc; ghi chú nguồn và các điểm chủ sở hữu cần xem xét.
@@ -29,5 +29,20 @@ người thực hiện này không tạo người rà soát hoặc merge trướ
 main hoặc các cờ stability mới. PR8 đang chuẩn bị rà soát độc lập lại, chưa merge.
 Trước chạy chính phải triển khai/kiểm recipe nested B/E, sample_weight chung,
 CV570 và uniform supplementary, diagnostics, zero/NA và jackknife/export theo
-[thiết kế v0.3](../EXPERIMENTAL_DESIGN.md). Chạy kiểm tích hợp dev cần ủy quyền
+[thiết kế v0.4](../EXPERIMENTAL_DESIGN.md). Chạy kiểm tích hợp dev cần ủy quyền
 phù hợp; không dùng lần sửa tài liệu này làm bằng chứng tests main đạt.
+
+## Diagnostic nhóm hồ sơ trùng v0.4 — chưa triển khai/chạy
+
+Theo [thiết kế](../EXPERIMENTAL_DESIGN.md), A triển khai và người khác rà soát
+row/group stratified5fold trên cùng train_pool17872 ngoài B128; tuple23 gốc bỏ
+ID/target, giữ mixed labels và mọi rows. Cấu hình benchmark cố định PAY numeric/
+uniform, seed57721 splits và31415 model; 30 base fits riêng, không SHAP/calibrator.
+Chỉ fit/validation trong pool, không calibration/dev_eval/test/B/E. Kiểm
+group-disjoint, row overlap counts, fit-fold-only, invariant ID/y, same pool/config,
+mỗi ID một OOF/mode/model; lưu ordered assignments/group hash local. Báo fold
+metrics mean/SD ddof1 và aggregate OOF riêng, mean gap group−row mô tả, không
+paired fold-test/t-CI/significance; báo bất kể điểm. Không chọn main winner bằng
+diagnostic, không đổi K01 hoặc coi cross-role train/test overlap đã được loại bỏ.
+Audit15 là số nhóm train/test, chưa phải số khách bị ảnh hưởng. B128/E512/10
+permutations đã duyệt; preregistration/main/test vẫn chưa mở.

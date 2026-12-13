@@ -1,6 +1,6 @@
-# Thiết kế thực nghiệm — phiên bản 0.3
+# Thiết kế thực nghiệm — phiên bản 0.4
 
-**Ngày 13/12/2026, chủ sở hữu đã duyệt phương pháp K01–K13.** Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Chủ sở hữu đã chốt B = 128 khách nền sau phép kiểm trên dev_eval. Cỡ E và số lượt hoán vị cuối cùng đang chờ xác nhận dựa trên báo cáo kiểm. Việc khóa preregistration và cho phép chạy thí nghiệm chính là các bước riêng.
+**Ngày 13/12/2026, chủ sở hữu đã duyệt phương pháp K01–K13.** Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Chủ sở hữu đã chốt B = 128 khách nền trước đó, duyệt E = 512 và 10 lượt hoán vị ngày 13/12/2026, đồng thời giao bổ sung diagnostic nhóm hồ sơ trùng. Đặc tả v0.4 giữ các sửa I1–I5 đã được review đạt ở v0.3; main và diagnostic mới chưa triển khai/chạy, test chưa chấm. Việc khóa preregistration và cho phép chạy thí nghiệm chính là các bước riêng.
 
 ## Phạm vi và câu hỏi nghiên cứu
 
@@ -59,7 +59,7 @@ int64 (`<i8`), C order**, không băm văn bản JSON/CSV:
 | Mẫu | SHA256 ordered IDs |
 |---|---|
 | B128 | `163273b5e1c902739464310794d973c6ecf202cc840c7178bc92f23219092d9b` |
-| E512 đề xuất | `02aa7230f0ddaf367a4258a9e47e91c111fc148b6e5a0b35dff03e2ab31e70a9` |
+| E512 đã duyệt | `02aa7230f0ddaf367a4258a9e47e91c111fc148b6e5a0b35dff03e2ab31e70a9` |
 
 Danh sách ID giữ local. Trước CV/bootstrap phải tái tạo đúng B128 này và loại
 toàn bộ 128 ID khỏi train18000, thu được **train_pool17872**; lấy trực tiếp
@@ -168,12 +168,12 @@ Lấy B phân tầng từ train và E từ dev_eval. Nhãn chỉ hỗ trợ ch�
 | Quy mô nhóm được giải thích | B = 32 | E từ 128 lên 512, giữ 128 khách ban đầu |
 | Quy mô nhóm nền | E = 512 | B từ 32 lên 128, giữ 32 khách nền ban đầu |
 
-Trong phép so sánh, giữ nguyên mô hình, số lượt hoán vị và seed. Để toàn bộ khách nền ứng viên nằm ngoài dữ liệu học, dành riêng danh sách B lớn nhất trước khi tạo fold hoặc fit mô hình dùng cho phép kiểm. Ghi rõ ID dành riêng và tập train thực dùng khi bàn giao. So thứ hạng và thành phần Top-5/Top-10. Ghi kết quả để chủ sở hữu xem xét nếu thứ hạng còn thay đổi nhiều. **Chủ sở hữu đã chốt B = 128.** Tập train còn 17.872 khách sau khi dành riêng B. Cỡ E = 512 và 10 lượt hoán vị là đề xuất sau kiểm tra, đang chờ xác nhận cuối. Xem [báo cáo kiểm độ nhạy](results/evidence/shap-dev-s2101/report.md). Sau khi chọn, lưu ID theo thứ tự và mã băm, dùng cùng B/E cho cả ba mô hình và 10 seed. Kaggle là môi trường có thể sử dụng khi thực hiện các phép kiểm phát triển.
+Trong phép so sánh, giữ nguyên mô hình, số lượt hoán vị và seed. Để toàn bộ khách nền ứng viên nằm ngoài dữ liệu học, dành riêng danh sách B lớn nhất trước khi tạo fold hoặc fit mô hình dùng cho phép kiểm. Ghi rõ ID dành riêng và tập train thực dùng khi bàn giao. So thứ hạng và thành phần Top-5/Top-10. Ghi kết quả để chủ sở hữu xem xét nếu thứ hạng còn thay đổi nhiều. **Chủ sở hữu đã chốt B = 128.** Tập train còn 17.872 khách sau khi dành riêng B. Cỡ E = 512 và 10 lượt hoán vị đã được owner duyệt ngày 13/12/2026 sau kiểm phát triển. Xem [báo cáo kiểm độ nhạy](results/evidence/shap-dev-s2101/report.md). Sau khi chọn, lưu ID theo thứ tự và mã băm, dùng cùng B/E cho cả ba mô hình và 10 seed. Kaggle là môi trường có thể sử dụng khi thực hiện các phép kiểm phát triển.
 
 K02 là recipe có thẩm quyền cho đúng B/E đã dùng trong bằng chứng; B32/E128
 là prefix tương ứng của B128/E512. Không thay bằng phép chọn subset đơn lẻ.
 Triển khai phải kiểm checksum B/E, kích thước và loại B khỏi pool trước mọi CV
-hoặc bootstrap, cùng tính tách biệt vai trò. E512 chưa được owner chốt riêng.
+hoặc bootstrap, cùng tính tách biệt vai trò. E512 đã được owner chốt ngày 13/12/2026.
 
 ### K11 — Tạo 10 mẫu huấn luyện
 
@@ -191,7 +191,8 @@ So từng cặp seed của cùng họ mô hình bằng Spearman trên cả 23 h�
 
 Giữ Jaccard fixed Top-5/10 là chỉ số chính. Mỗi model/seed lưu `n_nonzero`,
 `vector_constant`, `spearman_undefined` và lý do; mỗi k lưu `top_k_has_zero`,
-`top_k_zero_count`, số bằng hạng tại biên. Mỗi cặp lưu cờ/lý do của hai đầu.
+`top_k_zero_count`, `boundary_tie_count`: chỉ khác 0 nếu importance hạng k bằng hạng k+1;
+nếu có hòa cắt biên, đếm toàn bộ biến bằng giá trị tại biên (trong và ngoài Top-k). Mỗi cặp lưu cờ/lý do của hai đầu.
 Phân tích phụ dùng `S_k+={f thuộc Top-k: importance(f)>0}` với threshold
 **exact 0**, không tự đặt epsilon. Jaccard tích cực bằng giao/hợp: cả hai rỗng
 thì NA (`both_positive_sets_empty`), chỉ một rỗng thì 0. Đồng hạng nonzero vẫn
@@ -206,6 +207,9 @@ chưa có các cột/cờ mới trong code hoặc tests pilot.
 2. **RQ1 và RQ2.** Sau khi được phép chấm test cuối, giữ cố định các mô hình và dự đoán. Tạo 1.000 mẫu bootstrap khách test có hoàn lại, phân tầng theo nhãn và giữ số lượt từng lớp. Trong mỗi mẫu, mọi mô hình, seed và phiên bản xác suất dùng cùng lượt rút ID. Tính ROC-AUC, AP, Brier và ECE riêng từng seed rồi lấy trung bình qua seed. Tính chênh lệch ghép cặp trong cùng mẫu. Dùng các phân vị 2,5% và 97,5% cho khoảng tin cậy 95% của điểm và chênh lệch. Quy trình này đo bất định theo mẫu khách test với các mô hình đã fit.
 3. **RQ3.** Báo cáo độ ổn định trung bình trên 45 cặp của 10 seed trong từng họ. Jackknife lần lượt bỏ từng seed, mỗi lần tính lại trung bình trên 36 cặp còn lại. Ước lượng độ bất định này mang tính thăm dò và phụ thuộc vào B/E cố định. Các cặp dùng chung seed nên không thể coi 45 cặp là 45 quan sát độc lập.
 
+Bootstrap test dùng một stream `numpy.random.default_rng(271835)` khởi tạo một lần,
+loop 1.000 lượt; trong mỗi lượt rút lớp0 rồi lớp1 theo thứ tự ID test gốc,
+concat lớp0 rồi lớp1, giữ số lượt mỗi lớp; không reset RNG trong loop.
 Bootstrap test dùng seed **271835**, phân vị 2,5/97,5 theo linear interpolation
 (NumPy `method='linear'`). Jackknife với R=10 và U_leave_i là trung bình cặp
 khi bỏ seed i: `SE=sqrt((R-1)/R * sum((U_leave_i-mean_leave)^2))`.
@@ -220,7 +224,7 @@ cặp hợp lệ khác 45/36 danh định.
 - **Table 5/6:** metric mean/SD từ 10 điểm seed theo K13, tách main và uniform
   supplementary. Figure không thay thế AUC/AP chính.
 - **Figure 2:** mỗi seed là đường ROC/PR mờ. Mean curve trên grid cố định
-  `linspace(0,1,1001)` của FPR (ROC) hoặc recall (PR). ROC: sort FPR tăng,
+  `linspace(0,1,1001)` của FPR (ROC) hoặc recall (PR). Gọi `roc_curve(..., drop_intermediate=False)`. ROC: sort FPR tăng,
   gộp FPR trùng bằng max TPR, nội suy tuyến tính. PR: đảo/sort recall tăng,
   gộp recall trùng bằng max precision, nội suy bậc thang lấy giá trị tại recall
   nhỏ nhất >= grid (left search). Seed traces giữ endpoints do metric trả về;
@@ -234,6 +238,8 @@ cặp hợp lệ khác 45/36 danh định.
   mean bins thay cho mean ECE.
 - **Table 7:** mỗi biến `mean_seed(mean_E(abs(phi)))`, SD giữa seed ddof=1,
   rank theo mean giảm dần, hòa theo tên gốc. Giữ bảng từng seed để truy vết.
+  Biểu đồ mức quan trọng SHAP không đánh số ở §3.6 dùng đúng mean của Table 7
+  và thanh sai số ±1 SD giữa seed (ddof=1).
 - **Figure 4:** beeswarm từng model dùng **seed2101 chọn trước**, cùng E, phi
   có dấu trên probability lớp1. Ghi rõ seed đại diện preselected, không chọn
   best seed. Figure 5/Table 8 bổ sung stability trên đủ 10 seed theo K12/K13.
@@ -242,15 +248,75 @@ cặp hợp lệ khác 45/36 danh định.
 
 - **Pilot kiểm tra pipeline** dùng hai seed 1101/1102, các tập train/calibration/dev_eval cỡ 1.200/800/240, B/E = 8/16 và một lượt hoán vị. Sáu lần huấn luyện dùng cấu hình cố định: LR C = 1, cây sâu 3 với ít nhất 20 khách mỗi lá, XGBoost sâu 2 với tốc độ học 0,1 và 30 cây. Ba phiên bản xác suất đã chạy trên dữ liệu phát triển.
 - **Benchmark một seed trên CPU** dùng B/E = 32/128 và năm lượt hoán vị. Bài đo này cung cấp thời gian chạy cho một cấu hình; chọn ngân sách SHAP và B/E vẫn cần kết quả kiểm độ nhạy ở K09–K10. Xem [nhật ký và bằng chứng](PROGRESS.md).
-- **Hồ sơ trùng đặc trưng.** Phân tích chính dùng phân hoạch K01 và giữ các ID khác nhau. Phương án kiểm bổ sung bằng cách chia theo nhóm hồ sơ giống nhau vẫn chờ quyết định riêng trước khi khóa quy trình.
-- **Trước khi chạy chính**, ghi số lượt SHAP, danh sách B/E và bằng chứng đã dùng để chọn; ghi quyết định về kiểm hồ sơ trùng và đối chiếu cấu hình triển khai với bản thiết kế này. Các tệp pilot và các giới hạn của CLI pilot mô tả lần chạy thử. Việc khóa preregistration, chạy chính, đánh giá test cuối và tổng quan 15–25 bài cho Task 2 còn ở phía trước.
+- **Hồ sơ trùng đặc trưng.** Phân tích chính dùng phân hoạch K01 và giữ các ID khác nhau. Diagnostic chia nhóm trong train_pool đã được owner giao bổ sung; xem mục dưới. Audit đã thấy **15 nhóm hồ sơ** chung train/test, không phải số khách: chưa có căn cứ gọi đó là 15/6.000 khách hay 0,25% khách. Giới hạn cross-role vẫn còn, không chuyển khách test vào train hoặc dùng nhãn test để thiết kế.
+- **Trước khi chạy chính**, ghi số lượt SHAP, danh sách B/E và bằng chứng đã dùng để chọn; triển khai/kiểm diagnostic hồ sơ trùng đã đặc tả và đối chiếu cấu hình triển khai với bản thiết kế này. Các tệp pilot và các giới hạn của CLI pilot mô tả lần chạy thử. Việc khóa preregistration, chạy chính, đánh giá test cuối và tổng quan 15–25 bài cho Task 2 còn ở phía trước.
+
+## Diagnostic hồ sơ trùng trong phát triển — đặc tả v0.4, chưa chạy
+
+Owner đã giao bổ sung phép kiểm ngày 13/12/2026. Coordinator chọn chi tiết routine
+dưới đây trước CV để chẩn đoán ảnh hưởng profile overlap giữa train/held-out trong
+phát triển. Không thay K01: phân tích chính vẫn chia theo hàng và định lượng overlap.
+Không dùng kết quả diagnostic chọn mô hình tốt nhất, sửa main roles/grid hoặc tuyên bố
+thắng khoa học. Grouped CV này không chứng minh đã loại trùng cross-role với final test.
+
+**Pool và nhóm.** Dùng đúng train_pool17872 sau loại B128 theo K02, giữ thứ tự
+train_pool gốc. Chỉ fold-train/fold-validation tham gia; không dùng calibration,
+dev_eval, test, B hoặc E cho fit/chấm/chọn diagnostic. Group key là tuple đúng
+23 predictor gốc theo thứ tự cột từ điển dữ liệu, trước preprocessing; bỏ ID và
+target khỏi key. Factorize tuple với `sort=False` theo first appearance trong
+train_pool gốc; giữ mọi hàng, kể cả groups mixed labels, không dedup/lọc nhãn.
+Nhãn chỉ dùng stratify và eval; không dùng để định nghĩa group hoặc lọc hàng.
+
+**Hai split modes dùng chung cho ba mô hình.** Row baseline:
+`StratifiedKFold(n_splits=5, shuffle=True, random_state=57721)`; group:
+`StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=57721)`.
+Group stratification xấp xỉ vì group không chia nhỏ. Báo class counts và fold
+size actual cả fit/validation; assert group disjoint cho group mode. Row baseline
+báo overlap theo fold: số shared groups, số validation rows và fit rows thuộc
+shared groups; không đánh đồng số nhóm với số khách. Lưu local ordered row IDs,
+mode/fold/group code và group hash, bảng ánh xạ tuple→group, config/commit/run_id,
+nguồn/checksum và môi trường. Group hash: SHA256 bytes 23 giá trị nguyên của tuple
+theo thứ tự cột, `<i8` C-order; kiểm không collision giữa tuple khác nhau.
+Không commit ID/tuple khách, chỉ đưa số đếm tổng hợp và artifact checksums vào Git.
+
+**Cấu hình chẩn đoán cố định đã benchmark, không phải main CV winner.** LR C=1;
+tree max_depth=4/min_samples_leaf=20; XGB max_depth=2/learning_rate=.05/
+n_estimators=200. Cả ba dùng PAY numeric, weights uniform, model seed31415,
+no early stopping và cùng đầy đủ preprocessor K03, tạo mới mỗi fold, fit chỉ
+fold-train. Các tham số estimator còn lại theo `estimator_params_benchmark` trong config declarative
+(sao đúng tham số benchmark CPU đã lưu, source e1a9bcf, thư viện theo lock),
+resolve đầy đủ và ghi lại trước fit; row/group matched config cho mỗi họ,
+không tuning. **30 base fits = 3 models × 2 modes × 5 folds**, budget riêng:
+không SHAP, không calibrator fits, không cộng vào CV chính570, 30 bootstrap main
+hay tối đa30 fits uniform supplement. Lần sửa tài liệu này không thực hiện fit nào.
+
+**OOF và hai đại lượng báo cáo.** Chấm raw class1 probability float64 cho từng
+khách held-out; mỗi `(mode, model, row_id)` đúng một OOF, đủ17872 ID, không
+train prediction. Ghi AUC/AP/Brier/ECE10 bins theo K07 từng fold và mean/SD
+(`ddof=1`) của năm fold; **aggregate OOF metrics** tính một lần trên toàn bộ
+OOF là đại lượng riêng, gắn nhãn rõ, không thay cho mean fold metric.
+Mean gap = mean_fold(group) − mean_fold(row) mô tả: AUC/AP giảm bất lợi,
+Brier/ECE tăng bất lợi. Hai modes có fold members khác nhau: không paired-test
+fold scores, không t-CI theo fold. Có thể báo chênh lệch aggregate OOF trên
+matched IDs nhưng không tuyên bố significance. Báo kết quả bất kể chiều điểm,
+lỗi/cảnh báo và giới hạn phụ thuộc giữa folds, không chọn cách trình bày thuận lợi.
+
+**Acceptance cho triển khai sau.** Viết strict tests chứng minh group key bất
+biến khi đổi ID/y, mixed labels và mọi rows được giữ; group-disjoint thật;
+không leakage và preprocessor fit fold-train only; cùng pool/config giữa modes;
+đúng một OOF/ID/mode/model, đúng class1 và hữu hạn [0,1]; counts/OOF/metric
+aggregation đúng và outcome report bất kể điểm. Lưu assignments/checksums local
+để tái lập. Chưa có code/tests main hay kết quả diagnostic mới trong PR này.
 
 ## Lịch sử quyết định
+
+Các dòng v0.1–v0.3 giữ trạng thái tại thời điểm lịch sử; trạng thái hiện hành ở v0.4.
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | 0.1 | 13/12/2026 | Đề xuất ban đầu dựa trên audit và pilot giai đoạn 1–5 |
 | 0.2 | 13/12/2026 | Chủ sở hữu duyệt từng mục K01–K13 trong Item 108 của Orca. Cập nhật quyết định, lưới CV, phép kiểm SHAP và cách báo cáo độ bất định. |
 | 0.3 | 13/12/2026 | Xử lý review I1–I5 theo phương án owner đã đồng ý: recipe B/E; sample weights và uniform đối chiếu; zeros trong stability; thông số đơn trị và quy tắc xuất/handoff. Ordinal tie-break là quyết định routine của coordinator. B128 đã chốt; E512/10 permutations và sensitivity nhóm hồ sơ trùng còn chờ, preregistration/main/test chưa mở. Chưa chạy lại gì; cần triển khai/kiểm trên dev trước CV/lô chính. Bằng chứng pilot/dev cũ giữ nguyên. |
+| 0.4 | 13/12/2026 | Owner duyệt E512/10 permutations và bổ sung diagnostic hồ sơ trùng; B128 đã duyệt trước. Coordinator đặc tả row/group CV trên pool17872, fixed benchmark configs, 30 fits riêng, OOF và giới hạn diễn giải; chốt minor RNG/ties/ROC/importance plot từ review. Chỉ sửa docs/config, chưa chạy diagnostic/main/test; preregistration chưa khóa. Không có kết quả chính cần chạy lại; triển khai và kiểm dev là bước sau. |
 
 Mọi điều chỉnh tiếp theo cần ghi ngày, người quyết định, lý do, cấu hình bị ảnh hưởng và đầu ra cần chạy lại trước khi xem điểm test. Nguồn phương pháp S1–S7 nằm trong [ghi chú nguồn](docs/protocol_sources.md). Xem thêm [hướng dẫn pipeline](docs/pipeline_guide.md) và [hướng dẫn bàn giao](docs/handoff.md).

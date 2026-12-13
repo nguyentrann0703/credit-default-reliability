@@ -1,13 +1,13 @@
 component,raw_observation,candidate_handling,status
-ID,unique identifier,exclude predictors; retain local join key,specified v0.3 not main implemented
-target,binary 0/1,class1 default; exclude predictors,specified v0.3
-missing,none observed,fail fast nonfinite; amendment before imputation,specified v0.3
-SEX EDUCATION MARRIAGE,undocumented codes retained,train-fit onehot; unscaled; unknown all-zero with code/count/rate diagnostics,specified v0.3
+ID,unique identifier,exclude predictors; retain local join key,specified v0.4 not main implemented
+target,binary 0/1,class1 default; exclude predictors,specified v0.4
+missing,none observed,fail fast nonfinite; amendment before imputation,specified v0.4
+SEX EDUCATION MARRIAGE,undocumented codes retained,train-fit onehot; unscaled; unknown all-zero with code/count/rate diagnostics,specified v0.4
 six PAY numeric,codes -2 and 0 undocumented,raw numeric standardized without invented meaning,CV candidate specified not main implemented
 six PAY onehot,observed levels per month,train-fit onehot unscaled; unknown diagnostics include all six PAY,CV candidate specified not main implemented
 six PAY hybrid,positive delay and -2 -1 0 flags,"standardize only six max(PAY,0); eighteen flags stay 0/1 unscaled",CV candidate specified not main implemented
-other numeric fields,negative bills and extremes retained,standardize train-fit; no deletion clipping or SMOTE,specified v0.3
-weights all three models,uniform and balanced CV candidates,compute_sample_weight balanced on y_fit sum=N; estimator.fit once; no double class weights; preprocessing unweighted,specified v0.3 not main implemented
-all transforms,fold-train or bootstrap fit only,unweighted X fit; never calibration dev B E test fit; unknown diagnostics on validation B E cal dev; test only authorized,specified v0.3
-duplicate profiles,distinct IDs retained,cross-role audit; group sensitivity pending run-or-limitations decision,pending owner decision
-SHAP grouping,internal encoded dimensions,mask 23 original columns before transform; main CV winners only,specified v0.3 not main implemented
+other numeric fields,negative bills and extremes retained,standardize train-fit; no deletion clipping or SMOTE,specified v0.4
+weights all three models,uniform and balanced CV candidates,compute_sample_weight balanced on y_fit sum=N; estimator.fit once; no double class weights; preprocessing unweighted,specified v0.4 not main implemented
+all transforms,fold-train or bootstrap fit only,unweighted X fit; never calibration dev B E test fit; unknown diagnostics on validation B E cal dev; test only authorized,specified v0.4
+duplicate profiles,distinct IDs retained,retain all rows and mixed labels; train_pool row-vs-group 5fold diagnostic specified; cross-role overlap remains,specified v0.4 diagnostic not implemented or run
+SHAP grouping,internal encoded dimensions,mask 23 original columns before transform; main CV winners only,specified v0.4 not main implemented

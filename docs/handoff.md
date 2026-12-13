@@ -5,9 +5,9 @@ xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai t
 
 | Vai trò | Đối chiếu PLAN | Đầu vào / phụ thuộc | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; chốt E512/10 permutations và sensitivity hồ sơ trùng, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
-| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/không gian dò tham số theo thiết kế v0.3; pipeline + cấu trúc dữ liệu | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
-| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP v0.3 và các quyết định E/permutations còn chờ | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
+| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; giữ B128/E512/10 permutations đã duyệt; triển khai/kiểm diagnostic nhóm hồ sơ trùng theo thiết kế v0.4, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
+| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/không gian dò tham số theo thiết kế v0.4; pipeline + cấu trúc dữ liệu | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
+| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP v0.4 với B128/E512/10 permutations đã duyệt | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
 | Điều phối viên + hai thành viên | Task 10B–12, sau khi được cho phép chạy chính trong tương lai | Sản phẩm lưu từ A/B đã rà soát, 10 seeds chính theo thiết kế hiện hành, tài liệu nghiên cứu | Tái tạo bảng/hình và nguồn gốc lần chạy→khách hàng→chỉ số; rà soát nhận định khoa học và bất định. Không tuyên bố mô hình thắng từ pilot. |
 
 Giao diện nằm trong [artifacts.json](../schemas/artifacts.json), kèm
@@ -20,7 +20,7 @@ phân biệt các lượt lặp ID khách hàng. Bản kê cục bộ ghi tập 
 
 Pipeline thực thi cấu hình pilot cố định, không dò tham số cho phương án chạy chính.
 Thành viên A cần triển khai và kiểm CV/dò tham số/ghi kết quả test cuối được duyệt sau
-giai đoạn 6. Thành viên B cần triển khai quy tắc SHAP/stability v0.3 sau quyết định E/ngân sách;
+giai đoạn 6. Thành viên B cần triển khai quy tắc SHAP/stability v0.4 với B128/E512/10 permutations đã duyệt;
 SE jackknife chỉ thăm dò, chưa có thiết kế CI stability 95%. Giữ phiên bản cấu trúc dữ liệu hoặc chuyển đổi rõ các phần sử dụng nếu giao diện thay đổi.
 
 ## Hợp đồng local cần triển khai trước main
@@ -36,7 +36,7 @@ review; lần sửa này không gửi phân công hoặc tự phê duyệt/merge
 - Lưu ordered IDs theo role, B/E và bootstrap draw với draw_index, đúng thứ
   tự và ID gốc. B/E băm bytes `<i8` C-order theo K02; giữ ID khách local, chỉ
   đưa hash/số đếm tổng hợp vào Git. B128 phải cho pool17872 và hash đúng;
-  E512 vẫn pending. Kiểm đầu vào official XLS hash trước tái tạo.
+  E512/10 permutations đã owner duyệt ngày 13/12/2026. Kiểm đầu vào official XLS hash trước tái tạo.
 - Lưu strict-JSON cấu hình resolved local (không secrets), checksum bytes cấu
   hình, run_id, commit, dirty status, seed từng vai trò, nguồn/checksum dữ liệu,
   cảnh báo và bản kê artifact với đường dẫn tương đối. Không đổi config của
@@ -60,3 +60,18 @@ Figure2 mean curve dùng fixed grid theo thiết kế; Figure3 bins K07 và empt
 bins rõ; Table7 mean_seed(mean_E(abs(phi))) +SD/rank; Figure4 seed2101 chọn
 trước, cùng E, kèm Figure5/Table8 đủ 10 seed. Bootstrap test seed271835 chỉ sau
 ủy quyền; jackknife SE thăm dò đúng công thức K13, không tự gọi stability CI95%.
+
+## Diagnostic nhóm hồ sơ trùng v0.4 — chưa triển khai/chạy
+
+Theo [thiết kế](../EXPERIMENTAL_DESIGN.md), A triển khai và người khác rà soát
+row/group stratified5fold trên cùng train_pool17872 ngoài B128; tuple23 gốc bỏ
+ID/target, giữ mixed labels và mọi rows. Cấu hình benchmark cố định PAY numeric/
+uniform, seed57721 splits và31415 model; 30 base fits riêng, không SHAP/calibrator.
+Chỉ fit/validation trong pool, không calibration/dev_eval/test/B/E. Kiểm
+group-disjoint, row overlap counts, fit-fold-only, invariant ID/y, same pool/config,
+mỗi ID một OOF/mode/model; lưu ordered assignments/group hash local. Báo fold
+metrics mean/SD ddof1 và aggregate OOF riêng, mean gap group−row mô tả, không
+paired fold-test/t-CI/significance; báo bất kể điểm. Không chọn main winner bằng
+diagnostic, không đổi K01 hoặc coi cross-role train/test overlap đã được loại bỏ.
+Audit15 là số nhóm train/test, chưa phải số khách bị ảnh hưởng. B128/E512/10
+permutations đã duyệt; preregistration/main/test vẫn chưa mở.
