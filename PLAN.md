@@ -10,7 +10,7 @@
 
 **Đặc tả:** [PROPOSAL.md](./PROPOSAL.md), bản Markdown độc lập chuyển nội dung từ dàn ý PDF 12 trang. Chủ sở hữu xác nhận dàn ý PDF đã được chủ sở hữu và giảng viên chốt; xác nhận này không có nghĩa giảng viên đã duyệt riêng mọi diễn giải trong Markdown. PDF gốc `02_Mo_ta.pdf` chỉ giữ cục bộ làm nguồn đối chiếu, không cần có trên GitHub để đọc bộ tài liệu. Các tham chiếu mục/trang PDF dưới đây ghi nguồn gốc yêu cầu; số mục tương ứng được giữ trong PROPOSAL.
 
-**Ngày lập:** 12/12/2026. **Cập nhật tài liệu:** 13/12/2026. **Trạng thái:** đã chuẩn bị bộ tài liệu; chưa có mã hoặc sản phẩm lưu thực nghiệm trong thư mục. Xem [PROGRESS.md](./PROGRESS.md) để theo dõi bằng chứng tiến độ.
+**Ngày lập:** 12/12/2026. **Cập nhật tài liệu:** 13/12/2026. **Trạng thái:** đã có audit, pipeline/pilot và bằng chứng dev-SHAP; thiết kế v0.4 xử lý review I1–I5, chưa triển khai/chạy main hoặc chấm test. Xem [PROGRESS.md](./PROGRESS.md) để theo dõi bằng chứng tiến độ.
 
 ## 1. Cách hiểu và sử dụng bản kế hoạch mới
 
@@ -107,7 +107,7 @@ Số thứ tự Table/Figure được giữ theo mô tả gốc. Table 1 ở ph�
 
 ## 4. Các chi tiết kỹ thuật cần ghi rõ trước giai đoạn tương ứng
 
-**[CHI TIẾT CÒN MỞ]** Bảng này là danh sách quyết định phải hoàn tất khi triển khai §3.8, không phải danh sách thay đổi đề cương. Không phải trả lời hết trước khi tải và audit dữ liệu.
+**[HỒ SƠ QUYẾT ĐỊNH]** Bảng dưới giữ danh mục K gốc. Trạng thái hiện hành: owner đã duyệt phương pháp K01–K13 tại thiết kế v0.2; [v0.4](EXPERIMENTAL_DESIGN.md) bổ sung đặc tả I1–I5 theo phương án được giao. B128/E512/10 permutations đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration/main/test chưa mở; không coi ô công việc chưa đánh dấu là phủ nhận quyết định đã ghi.
 
 | Mã | Cần xác định | Mốc cần hoàn tất | Điều kiện lựa chọn bám PDF |
 |---|---|---|---|
@@ -131,7 +131,7 @@ Không bắt buộc một cách xử lý duy nhất cho những gì PDF để m�
 
 ## 5. Cấu trúc tệp đề xuất
 
-**[TỔ CHỨC THỰC HIỆN]** Chỉ là cách tổ chức để quản lý các đầu việc; không phải cấu trúc do giảng viên quy định. Hiện có README, PROPOSAL, PLAN, PROGRESS, .gitignore, HTML khái niệm và PDF cục bộ. Các thư mục và sản phẩm lưu thực nghiệm trong cây dưới đây là đề xuất tương lai, chưa được tạo.
+**[TỔ CHỨC THỰC HIỆN]** Chỉ là cách tổ chức để quản lý các đầu việc; không phải cấu trúc do giảng viên quy định. Hiện đã có audit, configs/schema, src/tests pilot và bằng chứng phát triển (xem README/PROGRESS). Cây dưới giữ định hướng tổ chức; notebook/bản thảo và đầu ra thực nghiệm chính vẫn chưa có.
 
 ```text
 credit-default-reliability/
@@ -455,4 +455,4 @@ Bản này được viết từ bản trích xuất đủ 12 trang của PDF đ�
 
 **Ghi chú lịch sử 12/12/2026:** lần lập kế hoạch chỉ tạo PLAN; không sửa PDF, tạo mô-đun, tải dữ liệu, cài môi trường hoặc chạy mô hình.
 
-**Cập nhật 13/12/2026:** bổ sung PROPOSAL, PROGRESS, README và ignore; cập nhật liên kết và trạng thái PLAN. PDF và HTML được giữ nguyên. Các mô-đun/cấu trúc thực nghiệm vẫn là đề xuất; những câu “kiểm tra”, “tính”, “vẽ”, “chạy” trong danh sách kiểm tra là công việc tương lai, không phải kết quả đã có.
+**Cập nhật 13/12/2026:** bổ sung PROPOSAL, PROGRESS, README và ignore; cập nhật liên kết và trạng thái PLAN. PDF và HTML được giữ nguyên. Đã có mô-đun và cấu trúc pilot; đặc tả main v0.4 cần triển khai/kiểm tiếp. Những câu “kiểm tra”, “tính”, “vẽ”, “chạy” trong danh sách kiểm tra là công việc tương lai, không phải kết quả đã có.

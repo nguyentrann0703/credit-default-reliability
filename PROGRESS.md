@@ -1,6 +1,6 @@
 # DSAI — Nhật ký tiến độ
 
-**Cập nhật đến:** 13/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
+**Cập nhật đến:** 14/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
 
 Thông tin từ trao đổi được phân biệt với bằng chứng tệp tại thời điểm kiểm kê. Không suy ra việc đã làm ngoài thư mục chỉ vì có ghi trong kế hoạch.
 
@@ -13,9 +13,9 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Phương án v0.1 được đề xuất, chưa khóa/đăng ký | EXPERIMENTAL_DESIGN điền K01–K13 để chủ sở hữu xem xét trước giai đoạn 6 |
-| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Hai mẫu huấn luyện lấy lại nhỏ × ba mô hình × ba biến thể; tập kiểm tra cuối không chấm điểm; không phải lô chạy chính |
-| Kho mã GitHub mới | Đã tạo riêng tư và push bộ tài liệu | `nguyentrann0703/credit-default-reliability`, nhánh `main`; GitHub xác nhận commit/tree gồm đúng sáu tệp |
+| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 giữ I1–I5 resolved ở mức đặc tả, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic nhóm đã chạy30 fits ngày14/12, chờ review; preregistration/main/test chưa mở |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Pilot hai mẫu nhỏ và dev-SHAP một seed có bằng chứng; chưa triển khai/kiểm main v0.4; test không chấm điểm; không phải lô chính |
+| Kho mã GitHub mới | Kho riêng tư; hiện có thêm đầu ra chuẩn bị và PR8 đang rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị tài liệu
 
@@ -139,6 +139,130 @@ ghi lại lưới 570 lần fit CV, quy trình 10 seed, cách đánh giá xác s
 Số lượt hoán vị, cỡ tập nền và tập giải thích cuối cùng cần kết quả kiểm trên dev_eval.
 Phép kiểm theo nhóm hồ sơ trùng còn mở. Cập nhật lần này chỉ ghi nhận phương pháp;
 chưa khóa preregistration, chạy lô chính hoặc chấm test cuối.
+
+## Kiểm độ nhạy SHAP trên dev_eval sau khi merge PR #7
+
+Trên commit `ae102fe`, đã kiểm K09–K10 bằng ba mô hình cố định và seed lấy mẫu 2101.
+Khi tăng từ 5 lên 10 lượt hoán vị, thành viên Top-5 và Top-10 giống nhau ở cả 9 phép so.
+Khi tăng E, Top-5 của cây nông thay một biến. Khi tăng B, Top-5 của XGBoost và Top-10 của
+LR mỗi nhóm thay một biến. Đã kiểm lại 21 phép so và 414 giá trị mức quan trọng từ mảng SHAP.
+[Báo cáo và dữ liệu tổng hợp](results/evidence/shap-dev-s2101/report.md) ghi phương pháp,
+thời gian, giới hạn và cấu hình đề xuất chờ chủ sở hữu duyệt. Tập test cuối vẫn được giữ kín.
+
+Chủ sở hữu đã chốt B=128 sau khi đọc kết quả kiểm trên dev_eval. E=512 và 10 lượt hoán vị
+đang chờ xác nhận cuối. Đang tổ chức review toàn bộ kế hoạch và K01–K13 bằng Antigravity Carbon medium.
+
+## Ghi nhận 13/12/2026 — Sửa review thiết kế I1–I5, PR8
+
+**Đã làm:** thiết kế v0.3 và config declarative đồng bộ recipe nested B/E cùng
+hash `<i8`, trọng số fit chung ba họ, RQ2 uniform đối chiếu không thêm CV, cờ
+zero/constant/undefined và Jaccard tích cực phụ, thông số CV/tie-break/SD/SE,
+quy tắc Figure2–5/Table5–8 và serialize/checksum local trong handoff. Cập nhật
+điểm vào, trạng thái PLAN/AGENTS/CONTRIBUTING và CSV mô tả. Giữ CLAUDE, PDF,
+HTML, raw, code/CLI và mọi bằng chứng/config pilot/dev cũ.
+
+**Kiểm:** tái tạo B128/E512 từ bytes XLS chính thức và recipe, đối chiếu hash và
+ordered IDs local, pool17872; JSON strict parse, CSV rectangular, grid
+19×3×2×5=570, đọc Markdown render và kiểm links/anchors, git diff --check.
+Chi tiết lệnh/kết quả và đối chiếu I1–I5 ở report ngoài repo
+`/Users/nguyentran0703/Downloads/reports/DSAI-review-fixes-20261213/report.md`.
+Đây là kiểm đặc tả/dữ liệu chỉ đọc; không train, không CV570, không dự báo/chấm
+test, không khẳng định code/tests main đã đạt.
+
+**Quyết định và giới hạn:** phương pháp K01–K13 đã owner duyệt, khác duyệt phạm
+vi đề cương của giảng viên. B128 chốt; E512/10 permutations và sensitivity nhóm
+hồ sơ trùng còn chờ. Ordinal tie-break là quyết định routine của coordinator;
+chi tiết xuất/serialization là đặc tả triển khai trong phạm vi được giao.
+Preregistration/main/test chưa mở. Không sửa thiết kế sau điểm test; không có
+đầu ra chính cần chạy lại vì chưa chạy; cần triển khai/kiểm main trên dev trước
+lô chính. Không đánh dấu Task nghiên cứu hoàn tất từ lần sửa này.
+
+**Tiếp theo:** coordinator tổ chức review độc lập PR8; owner chốt các mục còn
+mở, rồi giao triển khai/kiểm main theo v0.3 trước ủy quyền chạy chính/test.
+
+## Ghi nhận 13/12/2026 — Duyệt SHAP cuối và thiết kế diagnostic hồ sơ trùng
+
+**Quyết định:** owner đã duyệt B128 trước đó, E512/10 lượt hoán vị ngày
+13/12/2026 và giao bổ sung diagnostic nhóm. Thiết kế/config/docs v0.4 ghi đủ
+row-stratified vs StratifiedGroupKFold5 trên cùng pool17872, tuple23 gốc, giữ
+mixed labels; coordinator chọn fixed benchmark configs trước CV, matched giữa
+modes, 30 base fits riêng. Giữ I1–I5 đã review resolved; chốt minor RNG bootstrap,
+boundary ties, ROC và biểu đồ importance. Các ghi nhận pending của
+v0.3/bằng chứng cũ là lịch sử; không còn là quyết định SHAP đang chờ hiện hành.
+
+**Kiểm/giới hạn:** JSON strict, grid570 giữ nguyên và diagnostic30 riêng;
+kiểm policy/status, Markdown render/bảng/liên kết, CSV và git diff --check;
+báo cáo lệnh/kết quả ở `/Users/nguyentran0703/Downloads/reports/DSAI-group-design-20261213/report.md`.
+Không sửa code/pilot/evidence/PDF/raw/HTML. Diagnostic chưa triển khai/chạy,
+không fit/predict/test; preregistration chưa locked, main chưa triển khai/chạy.
+Audit15 groups train/test không xác định số khách, limitation vẫn còn.
+
+**Tiếp theo/người nhận:** coordinator tổ chức review delta PR8 rồi giao A/B triển
+khai/kiểm dev theo v0.4; không merge hoặc mở main/test trong lần sửa này.
+Không có kết quả chính cần chạy lại; không đánh dấu Task nghiên cứu hoàn tất.
+
+## Ghi nhận 14/12/2026 — Diagnostic hồ sơ trùng v0.4
+
+**Đã làm:** theo giao việc của owner, dùng nguồn frozen
+`6717e76157cba08014c8f0b5d4723f5e9f1b01ee`, nested B128 đúng hash,
+pool17872, tuple23 factorize first-appearance và group_code nguyên.
+Chạy tuần tự đúng30 base fits =3 mô hình×2 modes×5 folds, benchmark configs
+đã định trước, PAY numeric/uniform/seed31415, CPU≤4, không calibration/SHAP.
+Harness ngoài repo và bản sao an toàn, aggregate CSV/config/verification tại
+[bằng chứng diagnostic](results/evidence/group-diagnostic-20261214/Reportvi.md).
+ID/tuple/prediction chỉ local trong
+`/Users/nguyentran0703/Downloads/reports/DSAI-group-diagnostic-20261214/`.
+
+**Kết quả/kiểm:** 30/30 hoàn tất,0 lỗi/retry/cảnh báo;107232 OOF float64 lớp1,
+mỗi ID đúng một dự báo/mode/model. Pool có17850 nhóm,22 nhóm đôi,6 nhóm nhãn
+hỗn hợp; row mode shared groups từng fold5/7/9/5/8, group mode0 cả năm.
+Verifier logic riêng tái tạo từ XLS và artifacts qua490 assertions,
+sai số metric tối đa3,06×10⁻¹⁶; kiểm preprocessor fold-train-only, hashes,
+không ID ngoài pool/test, counts và strict JSON. Unit harness không fit3/3 đạt;
+không chạy suite pilot có fit vì ngân sách30. Fit+predict tổng1,586735s,
+runner sau import4,253554s, RSS đỉnh304726016 bytes, không đo tổng startup.
+
+**Diễn giải/giới hạn:** Δmean-fold AUC(group−row) LR−0,0003851270,
+cây+0,0001429824, XGB+0,0005170161; bảng đầy đủ AP/Brier/ECE và aggregate OOF
+tách riêng trong báo cáo. Thay đổi nhỏ và khác chiều, không kết luận “không
+ảnh hưởng”, significance hoặc nhân quả, không chọn lại mô hình/grid.
+Diagnostic chỉ train_pool/cấu hình cố định/một split seed, không giải quyết
+trùng cross-role train/test; main chưa triển khai/chạy, test vẫn niêm phong.
+Giữ nguyên source/config/schema/CLI cap và bằng chứng lịch sử; không có
+kết quả chính cần chạy lại, không đánh dấu toàn Task nghiên cứu hoàn tất.
+
+**Người nhận tiếp:** coordinator tổ chức review Carbon medium riêng trên
+PR8; chưa formal approval hoặc merge. Kiểm Markdown render/bảng/liên kết,
+CSV/JSON và git diff --check ghi cùng hồ sơ ngoài repo.
+
+## Ghi nhận 14/12/2026 — Sửa review diagnostic I1/I2, không fit
+
+**Đã sửa:** verifier nhận `--runner`; mặc định dùng runner trong OUT nếu có,
+nếu không dùng runner cạnh verifier. Manifest chỉ giữ 41 tệp khoa học được
+liệt kê rõ, bỏ `.DS_Store`, scripts và logs; fit-log vẫn được kiểm nội dung
+và ghi SHA256 riêng. Runner tương lai tự băm script đang chạy, không phụ thuộc
+vị trí OUT. Báo cáo và harness tạo báo cáo ghi đúng thứ tự cột gốc X1–X23
+theo FEATURES trong data.py, không dùng cụm có thể hiểu là sắp chữ cái.
+
+**Provenance/giới hạn:** giữ config.runner_sha256 của runner gốc đã thực chạy
+`4365f9f5454c336b0a084a6f7c33d7618427303fd4f77972c2d6385c66ab83b5`;
+runner/manifest/verification gốc từ Git `8de85b2` được giữ local trong
+`historical-8de85b2/`. Verifier mới kiểm lần chạy cũ bằng `--runner` trỏ đúng
+runner gốc, ghi hash scripts hiện tại và record sửa manifest riêng.
+Không coi runner đã vá là harness đã tạo số đo cũ; 0 fit/refit/predict mới.
+42/42 artifacts đo cũ giữ nguyên byte, gồm 107232 dự báo và log 30 fit;
+metrics/timings/assignments/config/source/schema/owner main không thay đổi.
+
+**Kiểm và bàn giao:** hồi quy không-fit trên bản sao artifacts trong OUT mới,
+script đặt nơi khác; runner explicit/fallback, metadata ẩn thay đổi/xóa,
+hash khoa học sai và mismatch runner được kiểm riêng, guard chặn fit/predict.
+Verifier mới kiểm lại toàn bộ chỉ số/overlap/no-test, đạt 488 assertions
+(thay kiểm metadata/scripts/log trong manifest bằng coverage và correction
+audit; log vẫn được kiểm riêng), sai số metric tối đa 3,06×10⁻¹⁶.
+[Báo cáo](results/evidence/group-diagnostic-20261214/Reportvi.md) ghi lệnh cũ/mới;
+hồ sơ sửa ngoài repo tại `DSAI-group-diagnostic-20261214/fix-report.md`.
+Coordinator nhận delta để Carbon tái kiểm, chưa formal approval/merge;
+không đánh dấu thêm Task nghiên cứu hoàn tất hoặc mở main/test.
 
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 

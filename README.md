@@ -2,7 +2,7 @@
 
 Nghiên cứu dự kiến đánh giá đồng thời khả năng phân biệt, chất lượng xác suất và độ ổn định của giải thích SHAP trong dự báo vỡ nợ tín dụng. Phạm vi là một bộ dữ liệu UCI Default of Credit Card Clients và ba mô hình: Logistic Regression, Shallow Decision Tree, XGBoost.
 
-**Trạng thái ngày 13/12/2026:** đã chuẩn bị audit dữ liệu gốc, quy trình thực nghiệm đề xuất K01–K13, cấu trúc dữ liệu (schema)/cấu hình, bàn giao và pipeline CPU có pilot nhỏ. Quy trình thực nghiệm vẫn **đề xuất**, chưa khóa; chưa chạy thực nghiệm chính hoặc chấm điểm tập kiểm tra cuối. Trang HTML học khái niệm dùng số liệu giả lập, không phải kết quả nghiên cứu.
+**Trạng thái ngày 13/12/2026:** đã chuẩn bị audit dữ liệu gốc, phương pháp K01–K13 đã được chủ sở hữu duyệt, cấu trúc dữ liệu (schema)/cấu hình, bàn giao và pipeline CPU có pilot nhỏ. Thiết kế v0.4 đã xử lý review I1–I5 ở mức đặc tả, chưa triển khai main. B128/E512/10 lượt hoán vị đều đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration chưa khóa; chưa chạy thực nghiệm chính hoặc chấm điểm tập kiểm tra cuối. Trang HTML học khái niệm dùng số liệu giả lập, không phải kết quả nghiên cứu.
 
 Ba câu hỏi nghiên cứu (bản dịch tiếng Việt; [nguyên văn tiếng Anh](./PROPOSAL.md#rq-original-english) để đối chiếu, không phải cách đặt câu hỏi mới được phê duyệt):
 
@@ -13,11 +13,11 @@ Ba câu hỏi nghiên cứu (bản dịch tiếng Việt; [nguyên văn tiếng 
 | Tài liệu | Vai trò |
 |---|---|
 | [PROPOSAL.md](./PROPOSAL.md) | Đề cương tiếng Việt độc lập, nguyên văn ba RQ, phạm vi và sản phẩm dự kiến |
-| [PLAN.md](./PLAN.md) | 12 đầu việc triển khai, yêu cầu cần giữ và K01–K13 còn mở |
+| [PLAN.md](./PLAN.md) | 12 đầu việc triển khai và yêu cầu cần giữ; trạng thái K xem thiết kế hiện hành |
 | [PROGRESS.md](./PROGRESS.md) | Nhật ký thực tế, bằng chứng tiến độ và bước tiếp theo |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Cách chia Task, làm nhánh, kiểm tra và rà soát PR trong nhóm |
 | [AGENTS.md](./AGENTS.md) / [CLAUDE.md](./CLAUDE.md) | Hướng dẫn agent theo phạm vi và trạng thái thực tế của dự án |
-| [EXPERIMENTAL_DESIGN.md](./EXPERIMENTAL_DESIGN.md) | Thiết kế đề xuất K01–K13 để chủ sở hữu xem xét trước giai đoạn 6 |
+| [EXPERIMENTAL_DESIGN.md](./EXPERIMENTAL_DESIGN.md) | Thiết kế v0.4, quyết định đã duyệt và các cổng còn mở trước giai đoạn 6 |
 | [Audit dữ liệu](./docs/data_audit_report.md) | Thống kê đo từ bytes gốc; từ điển dữ liệu và đầu vào Table 3/4 |
 | [Hướng dẫn pipeline](./docs/pipeline_guide.md) | Môi trường thực chạy, kiểm thử, lệnh pilot và sản phẩm lưu |
 | [Bàn giao](./docs/handoff.md) | Vai trò đề xuất cho điều phối viên và hai thành viên; chưa gửi phân công |
@@ -35,8 +35,8 @@ credit-default-reliability/
   PROPOSAL.md
   PLAN.md
   PROGRESS.md
-  EXPERIMENTAL_DESIGN.md # đề xuất, chưa khóa
-  configs/              # đề xuất chạy chính và pilot thực thi được
+  EXPERIMENTAL_DESIGN.md # v0.4, phương pháp đã duyệt; chưa khóa
+  configs/              # đặc tả main chưa thực thi và pilot thực thi được
   data/manifest.json    # XLS gốc được ignore, chỉ cục bộ
   docs/                 # audit, từ điển dữ liệu, hướng dẫn schema, bàn giao
   schemas/              # hợp đồng sản phẩm lưu
@@ -55,6 +55,6 @@ PDF là nguồn gốc dàn ý được chủ sở hữu xác nhận đã duyệt
 
 Các thư mục ở trên đã có đầu ra chuẩn bị; notebook và bản thảo `report/` vẫn là công việc tương lai. Dữ liệu gốc và môi trường `.venv` chỉ có cục bộ, không nằm trong Git.
 
-Bước tiếp theo là rà soát quy trình thực nghiệm đề xuất và pipeline trước khi chủ sở hữu quyết định giai đoạn 6. Task 2 xây Tổng quan nghiên cứu liên quan khoảng 15–25 bài vẫn chưa hoàn tất; ghi chú nguồn hiện chỉ là đọc phương pháp có giới hạn. Dò siêu tham số/CV chính, lô chạy ≥5 seeds, tập kiểm tra cuối và kết luận RQ chưa chạy.
+Bước tiếp theo là rà soát độc lập delta v0.4, rồi triển khai/kiểm main trên dev trước khi chủ sở hữu cho phép giai đoạn 6. Phê duyệt kỹ thuật của owner khác với phê duyệt phạm vi đề cương của giảng viên. Task 2 xây Tổng quan nghiên cứu liên quan khoảng 15–25 bài vẫn chưa hoàn tất; ghi chú nguồn hiện chỉ là đọc phương pháp có giới hạn. Dò siêu tham số/CV chính, lô chạy ≥5 seeds, tập kiểm tra cuối và kết luận RQ chưa chạy.
 
 Kho mã GitHub: [nguyentrann0703/credit-default-reliability](https://github.com/nguyentrann0703/credit-default-reliability), chế độ hiển thị **riêng tư**. Dữ liệu/mô hình/venv và PDF gốc chỉ giữ cục bộ. Chưa thêm giấy phép phần mềm hoặc triển khai GitHub Pages.

@@ -1,8 +1,13 @@
 # Điểm vào hồ sơ thực nghiệm
 
-Thiết kế đề xuất duy nhất được duy trì là [EXPERIMENTAL_DESIGN.md](../EXPERIMENTAL_DESIGN.md),
-phiên bản 0.1, **đề xuất và chờ chủ sở hữu xem xét**. Tệp dẫn này giữ vị trí mà PLAN
-dự kiến, tránh duy trì một bản sao sai khác. Đây không phải bản đăng ký trước đã khóa.
+Nguồn thiết kế duy nhất là [EXPERIMENTAL_DESIGN.md](../EXPERIMENTAL_DESIGN.md),
+**phiên bản 0.4** ngày 13/12/2026. Owner đã duyệt phương pháp K01–K13, B128/E512/10 permutations và bổ sung
+diagnostic chia nhóm hồ sơ trùng trong phát triển ngày 13/12/2026. Diagnostic
+30 base fits chưa triển khai/chạy; CV chính 570 fits giữ riêng. Preregistration chưa khóa, main/test chưa mở. Phê duyệt phạm vi đề
+cương của giảng viên không đồng nghĩa duyệt riêng các thông số kỹ thuật này.
 
-Phương án đề xuất ở định dạng máy đọc: [experiment.json](../configs/experiment.json).
-Pilot có thể thực thi trong giới hạn: [pilot.json](../configs/pilot.json).
+[experiment.json](../configs/experiment.json) là đặc tả declarative v0.4 chưa
+thực thi; không đưa vào CLI pilot. [pilot.json](../configs/pilot.json) và bằng
+chứng cũ giữ nguyên phiên bản của chính lần chạy đó.
+Xem lịch sử quyết định trong thiết kế, [PROGRESS](../PROGRESS.md),
+[bàn giao](handoff.md) và [hướng dẫn pipeline](pipeline_guide.md).
