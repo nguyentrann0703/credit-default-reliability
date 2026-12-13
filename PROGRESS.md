@@ -132,6 +132,14 @@ phần mô hình (~1,7 phút nếu một tiến trình), hoặc 10,03 phút nế
 loại trừ 33 fit CV, ba refit, CI, hội tụ/độ nhạy và cấu hình được chọn khác.
 Người nhận tiếp là coordinator để rà soát; chủ sở hữu vẫn cần xem K01–K13 trước giai đoạn 6.
 
+## Ghi nhận 13/12/2026 — Duyệt phương pháp K01–K13
+
+Chủ sở hữu đã duyệt đủ 13 quyết định cho Task 4. [Thiết kế thực nghiệm v0.2](EXPERIMENTAL_DESIGN.md)
+ghi lại lưới 570 lần fit CV, quy trình 10 seed, cách đánh giá xác suất và độ ổn định SHAP.
+Số lượt hoán vị, cỡ tập nền và tập giải thích cuối cùng cần kết quả kiểm trên dev_eval.
+Phép kiểm theo nhóm hồ sơ trùng còn mở. Cập nhật lần này chỉ ghi nhận phương pháp;
+chưa khóa preregistration, chạy lô chính hoặc chấm test cuối.
+
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
 Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.
