@@ -19,6 +19,19 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 
 ## Ghi nhận 14/12/2026 — Pipeline v0.4 và evidence nghiệm thu dev
 
+**Bản sửa I1 sau review PR9:** đã sửa hình học PR từng seed trên recall giảm dần
+(`post`), giữ mean curve trên grid tăng dần (`pre`). Regression test dùng dự báo rời rạc/
+đồng hạng và vertices Line2D thật, thất bại ở exporter frozen5936 rồi đạt với bản sửa;
+suite giả lập42 tests đạt. Tái xuất riêng Figure2 PNG/SVG từ saved predictions r2 với
+zero real-data fits/predictions/SHAP mới. Audit bảo toàn92 tệp dev và574 tệp CV; chỉ
+Figure2 PNG/SVG, manifest và correction sidecar mới thay đổi. Provenance measured CV1da491c/
+devf272851 giữ nguyên, exporter sửa có commit/hash riêng; xem
+[correction record](results/evidence/pipeline-v04-20261214/figure2-correction.json).
+M1–M4 được ghi để xử lý sau; chưa tự coi là resolved. CLI hiện chỉ cv/dev, chưa có
+stage main/test hoặc cơ chế dùng selection cũ khi đổi mode/seeds làm đổi config_id.
+Cần PR riêng sau owner lock/authorization; các thuật toán lõi10seed reusable không là
+xác nhận đã hoàn tất hoặc chạy main pipeline.
+
 **Ủy quyền:** owner giao merge PR8, implementation, kiểm dev và chuẩn bị nghiệm thu.
 Coordinator đã merge PR8/sync main sạch `dc456ec5327cdb26486571d8daa31bdaed850eb9`;
 đợt này làm trên nhánh/worktree riêng, không tự merge. Task 4–9/10A trong PLAN chỉ tiến

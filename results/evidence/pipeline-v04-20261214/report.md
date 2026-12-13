@@ -1,5 +1,13 @@
 # Pipeline v0.4 — bằng chứng phát triển 14/12/2026
 
+**Sau review I1:** Figure2 PR trace từng seed đã tái xuất từ saved predictions bằng
+exporter riêng, zero real-data fits/predictions/SHAP mới. [Correction](figure2-correction.json),
+[byte/hash audit](figure2-immutability.json), [suite42 tests](figure2-fix-tests.txt) và
+[verifier21487 assertions](figure2-fix-verification.json) lưu riêng; source CV/dev và
+các số đo/bảng/grids/models/phi cũ bất biến. Chỉ Figure2 PNG/SVG, manifest và correction sidecar thay đổi.
+CLI hiện chỉ cv/dev; stage main/test và reuse selection khi đổi mode/seeds cần PR riêng
+sau owner lock/authorization. Các hàm lõi10seed reusable không là pipeline main hoàn tất.
+
 Đã triển khai và kiểm tích hợp dev theo ủy quyền; đang chờ review độc lập và owner nghiệm thu.
 Preregistration chưa khóa, main 2101–2110/test cuối chưa chạy; không có kết luận RQ.
 

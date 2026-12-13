@@ -63,6 +63,17 @@ trong spec không là trạng thái đo của run. Manifest và evidence ghi tr�
 Owner đã giao full CV570 và dev1101/1102. Preregistration/main/test vẫn đóng;
 CLI từ chối mode main, seeds2101–2110 và không có đường chấm final test.
 
+Ranh giới triển khai: CLI hiện chỉ có `cv`/`dev`, chưa có stage `main`/final-test.
+Đổi mode/seeds sang main cũng đổi `config_id`, nên consumer hiện chưa tái sử dụng được
+selection CV cũ cho cấu hình main đó. Sau owner lock/authorization cần PR riêng tách
+identity spec/CV khỏi mode/seeds, thêm driver/validator partition test và nhãn/legend main;
+giữ E512 ở dev_eval. Các hàm lõi hỗ trợ10 seeds không có nghĩa toàn pipeline main đã hoàn tất.
+
+Figure2 I1 đã được sửa bằng export-only từ predictions dev đã lưu: recall giảm dần dùng
+`post` cho trace từng seed, grid tăng dần vẫn `pre`. `scripts/correct_figure2_v04.py` kiểm
+vertices thực, byte-identical curve grids, guard không fit/predict/SHAP, archive manifest/hình cũ
+và ghi correction sidecar/old-new exporter hashes. Không gọi lại driver dev để sửa hình.
+
 ```sh
 uv venv --python 3.11.15 .venv
 uv pip install --python .venv/bin/python -r requirements.lock

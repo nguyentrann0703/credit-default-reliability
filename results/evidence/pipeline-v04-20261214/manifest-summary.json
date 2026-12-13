@@ -113,5 +113,12 @@
   },
   "local_customer_artifacts": "results/runs/dev-v04-20261214-r2",
   "artifact_hashes": "artifact-hashes.json",
-  "post_measurement_fix": "Pilot v1 stability CSV kept at original14 columns; one/two-seed regression; no changes to measured CV/dev model artifacts; verifier checks source bytes from executed Git commit"
+  "post_measurement_fix": "Pilot v1 stability CSV kept at original14 columns; one/two-seed regression; no changes to measured CV/dev model artifacts; verifier checks source bytes from executed Git commit",
+  "export_corrections": [
+    {
+      "path": "corrections/figure2-I1.json",
+      "sha256": "26519c7d08aaddf9ded8906bcbe24af573e48eb9dbf806cea700234449106a7e"
+    }
+  ],
+  "figure2_correction_record": "figure2-correction.json"
 }
