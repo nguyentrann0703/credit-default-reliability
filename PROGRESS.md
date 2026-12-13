@@ -75,6 +75,16 @@ owner review. Không tạo PREREGISTRATION locked, không liên hệ thành viê
 **Next:** review độc lập PR chuẩn bị; owner review/amend K01–K13 trước stage 6.
 Không lấy điểm pilot hoặc final test để đổi RQ/model/dataset hay viết kết luận khoa học.
 
+## Ghi nhận 13/12/2026 — Việt hóa thiết kế thực nghiệm
+
+**Output:** chuyển [EXPERIMENTAL_DESIGN.md](EXPERIMENTAL_DESIGN.md) sang tiếng Việt theo
+yêu cầu chủ sở hữu; diễn giải ba RQ và giữ liên kết tới nguyên văn trong PROPOSAL.
+Giữ các lựa chọn K01–K13, thông số và giới hạn pilot; thiết kế vẫn là đề xuất v0.1,
+chưa khóa hoặc phê duyệt. Đây là thay đổi tài liệu, không chạy lại ML hoặc mở giai đoạn 6.
+
+**Check:** kiểm đủ 13 mã K theo thứ tự, cấu trúc bảng, liên kết local, các thông số chính
+và `git diff --check`. Kiểm hiển thị Markdown và review tương đương nội dung được ghi trong PR.
+
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
 Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc blocker, không chuyển dự định thành kết quả.
