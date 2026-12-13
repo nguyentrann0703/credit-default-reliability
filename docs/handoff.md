@@ -10,7 +10,7 @@ xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai t
 | Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP đề xuất để rà soát | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
 | Điều phối viên + hai thành viên | Task 10B–12, sau khi được cho phép chạy chính trong tương lai | Sản phẩm lưu từ A/B đã rà soát, ít nhất năm seeds chính (đề xuất mười), tài liệu nghiên cứu | Tái tạo bảng/hình và nguồn gốc lần chạy→khách hàng→chỉ số; rà soát nhận định khoa học và bất định. Không tuyên bố mô hình thắng từ pilot. |
 
-Giao diện nằm trong [sản phẩm lưu.json](../schemas/artifacts.json), kèm
+Giao diện nằm trong [artifacts.json](../schemas/artifacts.json), kèm
 [ví dụ được ghi rõ là giả lập](../examples/schema_examples.json). A/B có thể viết phần xử lý
 phân tích theo giao diện trước khi chốt quyết định khoa học. Ghép dự báo với nhãn bằng
 `row_id` gốc; ghép giữa các lần chạy cần `model`, `run_id`, `variant`, `class_id`
