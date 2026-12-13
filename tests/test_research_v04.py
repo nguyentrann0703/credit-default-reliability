@@ -32,3 +32,43 @@ def test_one_seed_stability_exports_headers():
     pairs,summary=stability_tables(importance)
     assert pairs.empty and set(['model','run_a','run_b','spearman','jaccard_positive_10']).issubset(pairs.columns)
     assert summary.iloc[0].nominal_pairs==0 and pd.isna(summary.iloc[0].jackknife_se)
+
+
+def test_small_driver_integration_assembles_saved_fit_record_without_duplicate_seed(tmp_path,monkeypatch):
+    from credit_reliability.tuning import candidates
+    from credit_reliability.uncertainty import bootstrap_metrics
+    cfg=ResearchConfig.read('configs/dev.json')
+    f=fixture_frame(200)
+    roles=dict(train=f.iloc[:120],calibration=f.iloc[120:150],dev_eval=f.iloc[150:180],test=f.iloc[180:])
+    B=f.iloc[:4];E=roles['dev_eval'].iloc[:2];pool=f.iloc[4:120]
+    monkeypatch.setattr(research,'research_panels',lambda frame,spec:(roles,pool,B,E))
+    monkeypatch.setattr(research,'check_selection',lambda *args:None)
+    monkeypatch.setattr(research,'bootstrap_metrics',lambda y,p,n:bootstrap_metrics(y,p,n=3))
+    import credit_reliability.reporting as reporting
+    monkeypatch.setattr(reporting,'export_research',lambda *args:None)
+    winners={c['model']:c for c in candidates(cfg.spec) if c['index']==0}
+    selection=dict(winners=winners,uniform=winners)
+    result=research.run_dev(f,cfg,selection,tmp_path,'synthetic')
+    assert result['main_base_fits']==6 and result['uniform_additional_base_fits']==0
+    prediction=pd.read_csv(tmp_path/'predictions.csv')
+    assert set(prediction.row_id)==set(roles['dev_eval'].ID)
+    assert set(prediction.row_id).isdisjoint(roles['test'].ID)
+
+
+def test_selection_source_allows_driver_export_delta_but_rejects_fit_code(monkeypatch):
+    from credit_reliability.artifacts import provenance
+    from credit_reliability.split import id_hash
+    from credit_reliability.tuning import candidates
+    from copy import deepcopy
+    cfg=ResearchConfig.read('configs/dev.json');pool=fixture_frame(100)
+    current=provenance()
+    previous=deepcopy(current)
+    previous['source_files']['src/credit_reliability/research.py']='prior-driver'
+    previous['code_sha256']='prior-whole-package'
+    winners={c['model']:c for c in candidates(cfg.spec) if c['index']==0}
+    selection=dict(status='complete',cv_fits=570,test_scored=False,winners=winners,uniform=winners,
+        context=dict(config_id=cfg.config_id,source_sha256='synthetic',pool_sha256=id_hash(pool.ID),provenance=previous))
+    result=research.check_selection(selection,cfg,pool,'synthetic')
+    assert list(result)==['src/credit_reliability/research.py']
+    previous['source_files']['src/credit_reliability/models.py']='changed-model'
+    with pytest.raises(ValueError,match='fit dependency'): research.check_selection(selection,cfg,pool,'synthetic')

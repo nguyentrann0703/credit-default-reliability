@@ -125,8 +125,18 @@ def check_selection(selection,config,pool,source_hash):
     context=selection['context']
     if context['config_id']!=config.config_id or context['source_sha256']!=source_hash or context['pool_sha256']!=id_hash(pool.ID):
         raise ValueError('Selection config/data mismatch')
-    if context['provenance']['code_sha256']!=provenance()['code_sha256']:
-        raise ValueError('Selection source code differs; do not retune silently')
+    old_source=context['provenance']['source_files']
+    current=provenance()
+    new_source=current['source_files']
+    if set(old_source)!=set(new_source) or context['provenance']['versions']!=current['versions']:
+        raise ValueError('Selection source/environment structure differs')
+    # These two modules orchestrate dev and export; tuning.py imports neither.
+    # All fit/scoring/split/config/serialization dependencies must remain byte-identical.
+    non_cv_modules={'src/credit_reliability/research.py','src/credit_reliability/reporting.py'}
+    deltas={name:dict(cv_sha256=old_source[name],dev_sha256=new_source[name])
+            for name in old_source if old_source[name]!=new_source[name]}
+    if set(deltas)-non_cv_modules:
+        raise ValueError('Selection fit dependency changed; do not retune silently')
     allowed={c['candidate_id']:c for c in candidates(config.spec)}
     for branch in ('winners','uniform'):
         if set(selection[branch])!={'lr','tree','xgb'}: raise ValueError('Missing family winner')
@@ -135,16 +145,18 @@ def check_selection(selection,config,pool,source_hash):
             if original is None or any(c[k]!=v for k,v in original.items()) or c['model']!=model:
                 raise ValueError('Selection is outside fixed CV candidates')
             if branch=='uniform' and c['weight']!='uniform': raise ValueError('Supplement must be uniform')
+    return deltas
 
 
 def run_dev(frame,config,selection,output,source_hash):
     started=time.perf_counter()
     roles,pool,B,E=research_panels(frame,config.spec)
-    check_selection(selection,config,pool,source_hash)
+    source_compatibility=check_selection(selection,config,pool,source_hash)
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     initial=dict(schema_version='2.0',mode='development_only',protocol_status='owner_methods_approved_not_locked',
         run_id=output.name,config=config.to_dict(),config_id=config.config_id,selection_sha256=object_hash(selection),
         source_sha256=source_hash,provenance=provenance(),test_scored=False,
+        selection_source_compatibility=source_compatibility,
         B_sha256=id_hash(B.ID),E_sha256=id_hash(E.ID),pool_sha256=id_hash(pool.ID))
     if (output/'context.json').exists():
         old=read_json(output/'context.json')
@@ -190,7 +202,7 @@ def run_dev(frame,config,selection,output,source_hash):
                     record=run_fit(train,roles['calibration'],roles['dev_eval'],B,E,uniform,config,folder,seed,do_shap=False)
                     branches.append(('uniform',folder,record,False))
                 for branch,folder,record,reused in branches:
-                    records.append(dict(model=model,seed=seed,branch=branch,reused=reused,path=str(folder.relative_to(output)),**record))
+                    records.append(dict(record,model=model,branch=branch,reused=reused,path=str(folder.relative_to(output))))
                     arrays=np.load(folder/'arrays.npz',allow_pickle=False)
                     context=dict(run_id=f'{output.name}-s{seed}',model=model,seed=seed,branch=branch)
                     for variant in ('raw','platt','isotonic'):

@@ -32,6 +32,16 @@ Review focus: incomplete/corrupt checkpoints phải từ chối; class order/flo
 unknown PAY từng tháng; ties/constant missing uncertainty; artifact order/source hashes.
 Mỗi nhóm thực hiện tests đỏ → implementation → tests xanh; dùng suite pilot cũ chống hồi quy.
 
+Nhật ký thực hiện: CV đủ570/570 fits, 0 retry/cảnh báo từ source sạch
+`1da491c2226c5a5f52ec52ebf947bb7e792e4278`. Dev lượt đầu dừng khi ghép metadata
+`seed` trùng sau LR1101; giữ `dev-v04-20261214` (3 debug refits +1 base +2 calibrators
++1 SHAP) để audit, không gọi là run hoàn tất. Đã thêm test tái hiện driver nhỏ và sửa;
+40 tests đạt. Lượt dev mới dùng thư mục khác/source sạch sau sửa. CV fit dependencies
+giữ nguyên từng byte; selection consumer chỉ cho phép delta `research.py`/`reporting.py`
+(hai module không được tuning import) và ghi exact old/new hash, không dò lại CV.
+Resume CV vẫn yêu cầu source package đúng frozen commit ban đầu; resume dev yêu cầu
+source đúng commit của run đó. Không bỏ qua mismatch hoặc đổi identity hiện vật cũ.
+
 Phạm vi: chỉ chuẩn bị theo ủy quyền; PROPOSAL và PLAN vẫn là nguồn về nội dung khoa học.
 Dùng Python trong .venv riêng của worktree, giao diện CSV có quy định kiểu và pipeline CLI nhỏ.
 Danh sách giai đoạn 1–5 dưới đây là lịch sử chuẩn bị. Hiện owner đã duyệt phương pháp K01–K13; thiết kế v0.4 và configs là đặc tả main chưa thực thi. B128/E512/10 permutations đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration/main/test chưa mở.
