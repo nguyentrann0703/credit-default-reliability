@@ -10,7 +10,7 @@
 
 **Đặc tả:** [PROPOSAL.md](./PROPOSAL.md), bản Markdown độc lập chuyển nội dung từ dàn ý PDF 12 trang. Chủ sở hữu xác nhận dàn ý PDF đã được chủ sở hữu và giảng viên chốt; xác nhận này không có nghĩa giảng viên đã duyệt riêng mọi diễn giải trong Markdown. PDF gốc `02_Mo_ta.pdf` chỉ giữ cục bộ làm nguồn đối chiếu, không cần có trên GitHub để đọc bộ tài liệu. Các tham chiếu mục/trang PDF dưới đây ghi nguồn gốc yêu cầu; số mục tương ứng được giữ trong PROPOSAL.
 
-**Ngày lập:** 12/12/2026. **Cập nhật tài liệu:** 13/12/2026. **Trạng thái:** đã có audit, pipeline/pilot và bằng chứng dev-SHAP; thiết kế v0.4 xử lý review I1–I5, chưa triển khai/chạy main hoặc chấm test. Xem [PROGRESS.md](./PROGRESS.md) để theo dõi bằng chứng tiến độ.
+**Ngày lập:** 12/12/2026. **Cập nhật triển khai:** 14/12/2026. **Trạng thái:** có pipeline v0.4/CV570/kiểm dev theo ủy quyền, giữ pilot cũ và diagnostic đã review; main10 và test cuối chưa chạy. Xem [PROGRESS.md](./PROGRESS.md) để theo dõi bằng chứng tiến độ. Các checkbox nghiên cứu chưa được đánh dấu chỉ bởi hoàn tất implementation.
 
 ## 1. Cách hiểu và sử dụng bản kế hoạch mới
 

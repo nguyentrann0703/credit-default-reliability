@@ -3,6 +3,25 @@
 Chưa được cung cấp tên thành viên. Các phân vai này là đề xuất để điều phối viên
 xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai thành viên.
 
+**Cập nhật implementation14/12/2026:** pipeline v0.4 đã có driver dev và CV570,
+schema [v2](../schemas/artifacts-v2.json), lệnh/giới hạn tại [hướng dẫn](pipeline_guide.md).
+Nội dung mô tả “cần triển khai” bên dưới là checklist bàn giao trước main, nay có
+code/tests/evidence phát triển; không là xác nhận main/test đã chạy. Trạng thái thực
+của run xem PROGRESS và manifest, không lấy status lịch sử trong spec làm kết quả.
+Coordinator sẽ bố trí reviewer khác implementer, nhận báo cáo và trình owner nghiệm thu;
+không tự gửi phân công, approve hoặc merge.
+
+| Người nhận | Nhận hiện vật nào | Kiểm trước khi dùng |
+|---|---|---|
+| Thành viên A | CV selection/candidates/fold records; fits/model.joblib và calibrators.joblib; arrays.npz/dev predictions; draws.csv | Dùng đúng candidate_id/source/config, không CV lại mỗi resample; raw/Platt/isotonic cùng dev IDs; branch selected và uniform tách biệt; chỉ nạp trusted local joblib đúng SHA256/môi trường |
+| Thành viên B | model đã fit, B/E IDs+hashes, arrays.npz phi/base/residuals, importance/stability/flags; Figure4 diagnostic1101 | Không fit lại hoặc thay B/E; raw class1/23cột gốc; additivity≤1e-5; seed thực2 chỉ mô tả1cặp/mô hình, jackknife NA; Table7 tổng hợp từng seed |
+| Coordinator/owner | Báo cáo tổng hợp, verifier saved-artifact0fit, Table5–8/Figure2–5 dev, source commits và limits | Review kỹ thuật trước nghiệm thu; preregistration/main10/testfinal là quyết định riêng; không dùng số dev để trả lời RQ |
+
+Sản phẩm có ID/prediction/phi chỉ local ở `results/runs/`; bản external report ở
+`/Users/nguyentran0703/Downloads/reports/DSAI-pipeline-v04-20261214/`.
+Nhánh tên `main` trong CSV là pipeline winner selected, **không** phải experiment main.
+Version1 pilot được giữ, version2 thêm branch/flags/NA và mapping rõ, không rename run cũ.
+
 | Vai trò | Đối chiếu PLAN | Đầu vào / phụ thuộc | Đầu ra / nghiệm thu |
 |---|---|---|---|
 | Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; giữ B128/E512/10 permutations đã duyệt; triển khai/kiểm diagnostic nhóm hồ sơ trùng theo thiết kế v0.4, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
@@ -18,9 +37,9 @@ và `partition`. Không bao giờ ghép theo vị trí hàng CSV. `seed` là see
 không phải seed mô hình hoặc bộ giải thích. Danh sách mẫu bootstrap có `draw_index` để
 phân biệt các lượt lặp ID khách hàng. Bản kê cục bộ ghi tập mẫu cố định theo thứ tự và mã băm nội dung.
 
-Pipeline thực thi cấu hình pilot cố định, không dò tham số cho phương án chạy chính.
-Thành viên A cần triển khai và kiểm CV/dò tham số/ghi kết quả test cuối được duyệt sau
-giai đoạn 6. Thành viên B cần triển khai quy tắc SHAP/stability v0.4 với B128/E512/10 permutations đã duyệt;
+CLI pilot giữ cấu hình nhỏ cố định; driver research đã có CV train-only570 và kiểm dev.
+Thành viên A nhận selection/models/calibrators đã lưu, kiểm nguồn và không dò lại mỗi resample;
+test cuối vẫn cần quyết định riêng sau giai đoạn 6. Thành viên B dùng SHAP/stability v0.4 với B128/E512/10 permutations đã duyệt;
 SE jackknife chỉ thăm dò, chưa có thiết kế CI stability 95%. Giữ phiên bản cấu trúc dữ liệu hoặc chuyển đổi rõ các phần sử dụng nếu giao diện thay đổi.
 
 ## Hợp đồng local cần triển khai trước main
@@ -44,7 +63,7 @@ review; lần sửa này không gửi phân công hoặc tự phê duyệt/merge
 - Nghiệm thu reload: so p_default float64 [0,1] trên cùng ordered dev IDs với
   trước serialization, tolerance absolute 1e-12/rtol0; kiểm class1, hash, schema,
   căn hàng và SHAP cộng tính <=1e-5. Nếu khác môi trường không đạt thì dừng và
-  ghi nguyên nhân, không tự dùng test để debug. Đây là đặc tả, chưa triển khai.
+  ghi nguyên nhân, không tự dùng test để debug. Hợp đồng này đã kiểm trong dev, chưa mở main/test.
 
 RQ2 main là pipelines thắng CV; uniform supplementary chọn trong điểm CV cũ
 và cố định 10 seed, reuse khi winner uniform hoặc fit/calibrate riêng khi
@@ -61,7 +80,10 @@ bins rõ; Table7 mean_seed(mean_E(abs(phi))) +SD/rank; Figure4 seed2101 chọn
 trước, cùng E, kèm Figure5/Table8 đủ 10 seed. Bootstrap test seed271835 chỉ sau
 ủy quyền; jackknife SE thăm dò đúng công thức K13, không tự gọi stability CI95%.
 
-## Diagnostic nhóm hồ sơ trùng v0.4 — chưa triển khai/chạy
+## Diagnostic nhóm hồ sơ trùng v0.4 — evidence đã review
+
+30 fits đã có [báo cáo](../results/evidence/group-diagnostic-20261214/Reportvi.md);
+entrypoint mới chỉ đối chiếu split audit0fit, không chạy lại30 fits. Phạm vi bàn giao phương pháp:
 
 Theo [thiết kế](../EXPERIMENTAL_DESIGN.md), A triển khai và người khác rà soát
 row/group stratified5fold trên cùng train_pool17872 ngoài B128; tuple23 gốc bỏ

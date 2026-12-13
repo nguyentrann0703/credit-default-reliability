@@ -13,9 +13,92 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 giữ I1–I5 resolved ở mức đặc tả, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic nhóm đã chạy30 fits ngày14/12, chờ review; preregistration/main/test chưa mở |
-| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Pilot hai mẫu nhỏ và dev-SHAP một seed có bằng chứng; chưa triển khai/kiểm main v0.4; test không chấm điểm; không phải lô chính |
-| Kho mã GitHub mới | Kho riêng tư; hiện có thêm đầu ra chuẩn bị và PR8 đang rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
+| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 đã có implementation/dev evidence, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic30 đã review/merge qua PR8; PR9 implementation chờ review; preregistration/main/test chưa mở |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline v0.4, CV570 và kiểm dev full sizes; PR9 chờ review | 42 tests; dev1101/1102/B128/E512/10 permutations và verifier độc lập; main10/test cuối chưa chạy; không phải kết quả RQ |
+| Kho mã GitHub mới | Kho riêng tư; PR8 đã merge, PR9 pipeline/dev đang chờ rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
+
+## Ghi nhận 14/12/2026 — Pipeline v0.4 và evidence nghiệm thu dev
+
+**Bản sửa I1 sau review PR9:** đã sửa hình học PR từng seed trên recall giảm dần
+(`post`), giữ mean curve trên grid tăng dần (`pre`). Regression test dùng dự báo rời rạc/
+đồng hạng và vertices Line2D thật, thất bại ở exporter frozen5936 rồi đạt với bản sửa;
+suite giả lập42 tests đạt. Tái xuất riêng Figure2 PNG/SVG từ saved predictions r2 với
+zero real-data fits/predictions/SHAP mới. Audit bảo toàn92 tệp dev và574 tệp CV; chỉ
+Figure2 PNG/SVG, manifest và correction sidecar mới thay đổi. Provenance measured CV1da491c/
+devf272851 giữ nguyên, exporter sửa có commit/hash riêng; xem
+[correction record](results/evidence/pipeline-v04-20261214/figure2-correction.json).
+M1–M4 được ghi để xử lý sau; chưa tự coi là resolved. CLI hiện chỉ cv/dev, chưa có
+stage main/test hoặc cơ chế dùng selection cũ khi đổi mode/seeds làm đổi config_id.
+Cần PR riêng sau owner lock/authorization; các thuật toán lõi10seed reusable không là
+xác nhận đã hoàn tất hoặc chạy main pipeline.
+
+**Ủy quyền:** owner giao merge PR8, implementation, kiểm dev và chuẩn bị nghiệm thu.
+Coordinator đã merge PR8/sync main sạch `dc456ec5327cdb26486571d8daa31bdaed850eb9`;
+đợt này làm trên nhánh/worktree riêng, không tự merge. Task 4–9/10A trong PLAN chỉ tiến
+triển implementation/kiểm phát triển; không đánh dấu toàn bộ nghiên cứu hoàn tất.
+
+**Đầu ra:** typed ResearchConfig đọc spec v0.4; nested B/E và bootstrap draw_index;
+PAY numeric/onehot/hybrid, unknown diagnostics đủ 9 cột khi onehot, balanced sample_weight
+cả 3 estimators, fold-only fit. CV cùng 5 fold shuffle57721 đủ 570, selector K04 và uniform
+từ ứng viên đã chấm; checkpoint atomic/fit ID/hash, failure/retry/convergence surfaced.
+Driver lưu winner/model/callable calibrators trusted joblib/hash/reload; schema v2 thêm
+branch/full signed phi/base/residual, zero/constant/boundary-tie và positive Top-k exact0.
+K13 paired customer bootstrap, jackknife leave-one-seed; Table 5–8/Figure 2–5/importance
+dùng thư viện plotting và nhãn phát triển, counts thực. CLI pilot/schema v1 giữ tương thích.
+
+**Kiểm thực chạy:** `.venv/bin/python -m pytest -q`: **42 tests đạt**, giữ 13 tests pilot
+cũ, tests logic/leakage/weights cả 3/PAY/selector/resume/corruption/calibration serialization,
+2/10-seed arrays, NA/jackknife/CI/curve ties/export và driver assembly. Python 3.11.15,
+macOS arm64, môi trường `.venv` riêng theo requirements.lock; thêm matplotlib 3.10.8 cùng
+6 pins transitive mới đã cài và kiểm thực tế (không đổi old environment).
+
+- CV `cv-v04-20261214`: pool17872, 114 candidates ×5=**570 fits/570 attempts**, 0 warnings,
+  0 retry; tổng fit/predict/diagnostic 37,490s, source sạch `1da491c2226c5a5f52ec52ebf947bb7e792e4278`.
+- Winners train-CV: LR C0.1/onehot/uniform; tree depth4/leaf50/hybrid/balanced;
+  XGB depth3/learning_rate0.1/100trees/hybrid/balanced. Uniform LR reuse; tree leaf20/hybrid;
+  XGB cùng model params/hybrid. Không gọi đây là thuật toán thắng RQ hoặc hiệu năng test.
+- Dev `dev-v04-20261214-r2`: source sạch `f2728514217a368ff903d6ab45ce99460aeaf47a`,
+  seeds1101/1102, mỗi draw17872, cal3000/dev3000, B128/E512/10perms. **6 selected +4 uniform
+  base fits +3 full-pool debug refits**, 20 calibrators, 6 SHAP runs; 135,467s toàn driver.
+  108.000 dự báo dev, 70.656 signed phi rows; class1 float64; reload max0 (atol1e-12/rtol0).
+  Max SHAP residual6,932e-11, dưới1e-5; B/E hashes đúng K02. Test6000 chỉ membership/audit,
+  `test_scored=false`, không predict/SHAP test hoặc main seeds2101–2110.
+- Verifier độc lập từ saved artifacts: **21.486 assertions**, 0 fits/0 predictions mới,
+  kiểm toàn bộ 1000 paired customer draws, rank/tie AUC/AP/Brier/ECE riêng rồi mean seed,
+  paired differences và linear percentiles; max metric error2,221e-16. Không dùng lại hàm
+  metrics production để tự khẳng định. Diagnostic entrypoint mới chỉ 0 fit split audit,
+  khớp cả 10 historical folds; không chạy lại diagnostic30 đã review.
+- Đã xem 7 PNG thật (Figure2/3/4 ba models/5/importance), giữ SVG/CSV grids/bins và nhãn
+  dev rõ. Hai seeds chỉ 1 cặp/mô hình; jackknife SE=NA; 10seed/45pairs/36leave-pairs kiểm
+  bằng arrays giả lập, không giả thành 10 lượt huấn luyện thật hoặc seed2101 beeswarm.
+- Kiểm tài liệu bằng render Markdown, local links/anchors, CSV hình chữ nhật, strict JSON
+  và `git diff --check`; đã xem README và báo cáo evidence trong Orca browser, 7 hình bằng
+  image viewer. Bản kiểm đếm/lệnh lưu ở external `docs-check.json`/`check_docs.py`.
+  HTML khớp bytes với base, raw checksum đúng; PDF owner chỉ đọc băm
+  `75d57f1f828940e380a2de13e819041528d37d861c7c7dce75c2dd6aaaa1715a`, không sửa.
+
+**Lỗi và hồi phục:** lượt `dev-v04-20261214` đầu dừng sau LR1101 vì metadata `seed` truyền
+hai lần; giữ artifacts/log riêng (3debug refits +1base +2calibrators +1SHAP ngoài r2).
+Đã viết test tái hiện driver nhỏ và sửa trước freeze source mới; CV không chạy lại.
+Fit/scoring/split/config dependencies CV giữ nguyên từng byte; selection consumer chỉ
+cho delta research/reporting/pilot pipeline không được tuning import, lưu exact old/new hashes.
+Resume CV vẫn đòi source package frozen ban đầu, dev đòi source run đó; không sửa hiện vật
+lịch sử để hợp thức hóa source mới. Toàn bộ customer artifacts/models ignored.
+Kiểm cuối phát hiện K12 flags v2 lọt vào CSV pilot version1; test tái hiện đã thất bại
+trước sửa, sau sửa giữ đúng 14 cột v1 cho một/hai seeds. Không thay giá trị model/SHAP
+hoặc chạy lại CV/dev; verifier source kiểm bytes từ chính executed Git commit để đối chiếu
+artifact lịch sử dù HEAD có sửa riêng pilot/docs sau đó.
+
+**Bằng chứng và tiếp theo:** [báo cáo an toàn](results/evidence/pipeline-v04-20261214/report.md),
+[hướng dẫn CLI](docs/pipeline_guide.md), [schema v2](schemas/artifacts-v2.json),
+[bàn giao A/B](docs/handoff.md). External report:
+`/Users/nguyentran0703/Downloads/reports/DSAI-pipeline-v04-20261214/`;
+local customer outputs `results/runs/dev-v04-20261214-r2/`, CV checkpoints
+`results/runs/cv-v04-20261214/`. [PR9](https://github.com/nguyentrann0703/credit-default-reliability/pull/9)
+đã mở, coordinator bố trí reviewer khác
+implementer; owner nghiệm thu sau review. Preregistration chưa khóa, main/test chưa mở;
+Task2/Table2/tổng quan15–25bài, nghiên cứu ≥5/khuyến khích10seeds, kết luận RQ và bản thảo
+vẫn còn. Không cấu hình CI/Actions/cloud/settings, không self-approve hoặc tự merge.
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị tài liệu
 

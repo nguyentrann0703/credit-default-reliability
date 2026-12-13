@@ -3,8 +3,8 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 
 
 def reliability(y, p, bins=10):
-    y, p = np.asarray(y), np.asarray(p)
-    if len(y) != len(p) or not len(y) or not np.isin(y,[0,1]).all() or not np.isfinite(p).all() or ((p<0)|(p>1)).any():
+    y, p = np.asarray(y), np.asarray(p,dtype=np.float64)
+    if type(bins) is not int or bins<1 or y.ndim!=1 or p.ndim!=1 or len(y) != len(p) or not len(y) or not np.isin(y,[0,1]).all() or not np.isfinite(p).all() or ((p<0)|(p>1)).any():
         raise ValueError('Aligned binary labels and probabilities in [0,1] required')
     indices = np.minimum((p*bins).astype(int),bins-1)
     rows = []
@@ -17,6 +17,7 @@ def reliability(y, p, bins=10):
 
 
 def metrics(y, p, bins=10):
+    y,p=np.asarray(y),np.asarray(p,dtype=np.float64)
     rows = reliability(y,p,bins)
     two = len(np.unique(y)) == 2
     return dict(roc_auc=float(roc_auc_score(y,p)) if two else None,

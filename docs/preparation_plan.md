@@ -1,5 +1,51 @@
 # Kế hoạch triển khai chuẩn bị giai đoạn 1–5
 
+## Đợt triển khai v0.4 — 14/12/2026
+
+**Goal:** triển khai K01–K13 và kiểm tích hợp dev theo ủy quyền, không mở main/test.
+**Architecture:** giữ CLI pilot, tái sử dụng các module hiện có; thêm config typed,
+CV checkpoint từng fold và driver dev dùng winner đã lưu. Không framework đa nhánh.
+**Spec:** EXPERIMENTAL_DESIGN v0.4 và configs/experiment.json; base dc456ec.
+**Tech stack:** Python/sklearn/XGBoost/SHAP pinned, joblib, matplotlib cho hình thật.
+Kế hoạch được tự thực hiện theo yêu cầu owner; review cuối do coordinator bố trí.
+
+- [x] Config/split/preprocessing/calibration: `config.py`, `split.py`, `preprocessing.py`,
+  `models.py`, `calibration.py`, `schema.py`; config typed xác nhận grid114/570,
+  nested B/E hashes; bootstrap draw_index; fit weights cả ba; hybrid flags không scale;
+  serializable callable giữ API pilot. Tests fixture nhỏ và source gốc chỉ đọc.
+- [x] CV: `tuning.py`; `candidates(spec)`, `select(rows)`, `run_cv(pool,config,out)`;
+  cùng 5 folds, checkpoint atomic theo fit ID gắn config/source/code/data hash,
+  5 scores đầy đủ trước selection; retry convergence có lý do, không bỏ candidates.
+  Regression tests tie-break, resume và không fit fold-validation.
+- [x] Stability/uncertainty: `stability.py`, `uncertainty.py`, `evaluation.py`;
+  exact-zero flags, positive sets, leave-one-seed jackknife và paired customer bootstrap;
+  tests constant/ties/2 và10 seeds, float64 và empty/bad inputs.
+- [x] Integration/export: `research.py`, `reporting.py`, schema v2;
+  train/cal/dev only; saved winners, ba full-pool debug refits riêng, hai shared draws
+  1101/1102, model+calibrator hashes/reload, B128/E512/10 permutations, Table5–8/Figure2–5.
+  Main/test bị gate; export ghi development-only và actual seed counts.
+- [x] Chạy suite; freeze source commit sạch; CV570 train_pool17872 một lần;
+  dev full sizes; verifier độc lập từ artifacts; inspect hình; tài liệu/handoff/evidence,
+  commit/push/PR để reviewer kiểm. Không merge hoặc khóa preregistration.
+
+Suite/CV/dev/verifier/hình và tài liệu đã kiểm; đã push/mở [PR9](https://github.com/nguyentrann0703/credit-default-reliability/pull/9), chờ reviewer.
+Chi tiết [evidence](../results/evidence/pipeline-v04-20261214/report.md). Reviewer/owner
+nghiệm thu là bước riêng, không đánh dấu các Task nghiên cứu đã hoàn tất.
+
+Review focus: incomplete/corrupt checkpoints phải từ chối; class order/float64;
+unknown PAY từng tháng; ties/constant missing uncertainty; artifact order/source hashes.
+Mỗi nhóm thực hiện tests đỏ → implementation → tests xanh; dùng suite pilot cũ chống hồi quy.
+
+Nhật ký thực hiện: CV đủ570/570 fits, 0 retry/cảnh báo từ source sạch
+`1da491c2226c5a5f52ec52ebf947bb7e792e4278`. Dev lượt đầu dừng khi ghép metadata
+`seed` trùng sau LR1101; giữ `dev-v04-20261214` (3 debug refits +1 base +2 calibrators
++1 SHAP) để audit, không gọi là run hoàn tất. Đã thêm test tái hiện driver nhỏ và sửa;
+40 tests đạt. Lượt dev mới dùng thư mục khác/source sạch sau sửa. CV fit dependencies
+giữ nguyên từng byte; selection consumer chỉ cho phép delta `research.py`/`reporting.py`
+(cùng pilot pipeline, không được tuning import) và ghi exact old/new hash, không dò lại CV.
+Resume CV vẫn yêu cầu source package đúng frozen commit ban đầu; resume dev yêu cầu
+source đúng commit của run đó. Không bỏ qua mismatch hoặc đổi identity hiện vật cũ.
+
 Phạm vi: chỉ chuẩn bị theo ủy quyền; PROPOSAL và PLAN vẫn là nguồn về nội dung khoa học.
 Dùng Python trong .venv riêng của worktree, giao diện CSV có quy định kiểu và pipeline CLI nhỏ.
 Danh sách giai đoạn 1–5 dưới đây là lịch sử chuẩn bị. Hiện owner đã duyệt phương pháp K01–K13; thiết kế v0.4 và configs là đặc tả main chưa thực thi. B128/E512/10 permutations đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration/main/test chưa mở.

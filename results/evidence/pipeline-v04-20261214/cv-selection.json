@@ -1,0 +1,149 @@
+{
+  "cv_id": "1065c0dc2ff5385f5a8cbc041f1e6885b306d566fc05bcfd1d57f69add3efd9f",
+  "cv_fits": 570,
+  "status": "complete",
+  "test_scored": false,
+  "winners": {
+    "lr": {
+      "model": "lr",
+      "params": {
+        "C": 0.1
+      },
+      "pay": "onehot",
+      "weight": "uniform",
+      "index": 8,
+      "candidate_id": "5598daeefb9027b3eabbdf6993e3d5a8b707400fee29112300586e9bdcf29e32",
+      "roc_auc": 0.7680861499482129,
+      "average_precision": 0.5398884158209636,
+      "brier": 0.13686225559579973,
+      "ece": 0.017998178822373534
+    },
+    "tree": {
+      "model": "tree",
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 50
+      },
+      "pay": "hybrid",
+      "weight": "balanced",
+      "index": 35,
+      "candidate_id": "531f87ba924a2a664240c5072c8f64f71c3f93b28a27ab50241a0ff1a9715db6",
+      "roc_auc": 0.7514176150364247,
+      "average_precision": 0.4999689138259532,
+      "brier": 0.18938969866793678,
+      "ece": 0.21809611705106455
+    },
+    "xgb": {
+      "model": "xgb",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "n_estimators": 100
+      },
+      "pay": "hybrid",
+      "weight": "balanced",
+      "index": 41,
+      "candidate_id": "e910f5ff1ef3af479918cc1a2728a04dafa098fb4cfd71d6cb74e0ffab952bb3",
+      "roc_auc": 0.7809477211903081,
+      "average_precision": 0.5561171763559354,
+      "brier": 0.18042928321311236,
+      "ece": 0.2055582730094801
+    }
+  },
+  "uniform": {
+    "lr": {
+      "model": "lr",
+      "params": {
+        "C": 0.1
+      },
+      "pay": "onehot",
+      "weight": "uniform",
+      "index": 8,
+      "candidate_id": "5598daeefb9027b3eabbdf6993e3d5a8b707400fee29112300586e9bdcf29e32",
+      "roc_auc": 0.7680861499482129,
+      "average_precision": 0.5398884158209636,
+      "brier": 0.13686225559579973,
+      "ece": 0.017998178822373534
+    },
+    "tree": {
+      "model": "tree",
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 20
+      },
+      "pay": "hybrid",
+      "weight": "uniform",
+      "index": 28,
+      "candidate_id": "24dd1b548b15e0f0d54b934fbb45bb65b3877ac8aa483656479080a4e06c164f",
+      "roc_auc": 0.7427433827565203,
+      "average_precision": 0.48987425213165386,
+      "brier": 0.13897236398657703,
+      "ece": 0.015017095468906552
+    },
+    "xgb": {
+      "model": "xgb",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "n_estimators": 100
+      },
+      "pay": "hybrid",
+      "weight": "uniform",
+      "index": 40,
+      "candidate_id": "bf5f081a14f7be32071f2fa74752ba617418773f59c94123eb8c4ce8db13afee",
+      "roc_auc": 0.7809397340871376,
+      "average_precision": 0.5535465647298439,
+      "brier": 0.1347364083036108,
+      "ece": 0.015504594897657334
+    }
+  },
+  "context": {
+    "config_id": "1d9dc91c165f6daba17c325c4e0126b41e4917fcaa79c3edbecd8ca939139ac9",
+    "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "pool_sha256": "fde48d31f21a25a202d9b608169aebaff3c53a953228124cab54f8747acda632",
+    "pool_content_sha256": "3d1a2c130f5705663ed8e93780bb0ecf331e97b2f22c71504111f0e14cdde331",
+    "provenance": {
+      "git_commit": "1da491c2226c5a5f52ec52ebf947bb7e792e4278",
+      "git_dirty": false,
+      "source_files": {
+        "src/credit_reliability/__init__.py": "4549599355e85a4510222825e7854db663b69aff423c48023bbbbf0460d0de6e",
+        "src/credit_reliability/artifacts.py": "a212fe9fc3f5d7164730e81b9fe8340b8182c82a4a397481e9887bb8832d72ce",
+        "src/credit_reliability/audit_cli.py": "60eeb6f24fc2529a18e15bb6680f1b66c36bad37e639faade3266a714bdea093",
+        "src/credit_reliability/calibration.py": "4f2fa4f90d9d69d09159274c9bc8d588e6507a53d56ce69c30cee3cf52acecb5",
+        "src/credit_reliability/config.py": "eae44da940297d1d53b57efba75962054a90f9b5b80f33cff20968cde6c477e5",
+        "src/credit_reliability/data.py": "a0f1c914a00bbd59bb19728827b1ed48e1ee9ac99a204616ec58de2218d857b4",
+        "src/credit_reliability/diagnostic.py": "5344c4e6381e7de7a5a9c082ff717c9fef39f814bce6f5f23c936ef81742d9aa",
+        "src/credit_reliability/evaluation.py": "e255b520fcb78db27d27f80456ee3340fe791566876c631b21820ae4da4f0fd8",
+        "src/credit_reliability/explainability.py": "79439893ae424cefebf5bdb3a096282d8a832c2ba1417094bb8b4a8a29b15c85",
+        "src/credit_reliability/models.py": "412314a676f7bf852932774f3ff99e51578f3a27a1f2d7c351bf4bc49c807b46",
+        "src/credit_reliability/pipeline.py": "afcbaec016fac5202e8bebaee4d6a953858e0883054990deed513f9650e19485",
+        "src/credit_reliability/preprocessing.py": "e1dc7a1c0577e7d3261cab7abc351dc11c094ff6cc4da66b54e12b9613032424",
+        "src/credit_reliability/reporting.py": "0aa4f25488186f803b683bc8b9d5f35f31e39912796c9ca2d92979cd66a6e93b",
+        "src/credit_reliability/research.py": "c46a7f5b703b6307dec9042927c23d15abfc20f56f9f849c43b9f9fd84b78bd9",
+        "src/credit_reliability/schema.py": "3709cb1f4abf524ea93878ae16baf5b5cefb387d7f125bc0b353d60685be271d",
+        "src/credit_reliability/split.py": "84f1fbfc48b4e6e768cc736d04041ab4ed4f752a4abec99d65740991ac45058b",
+        "src/credit_reliability/stability.py": "0c59d624741152e7e3f5e7a397de3720ee6c4160ca0a515a649a1a685de6a35c",
+        "src/credit_reliability/tuning.py": "fe652c03915af63eab678461d00e9f6a2a1db3a67e6a0e113bff286f4c293cea",
+        "src/credit_reliability/uncertainty.py": "b1d0d156f77ba52874ceeb2e8f5cbf25561d0b5f0e8ba57cba670b2a92ec7869",
+        "requirements.lock": "4a13b50496b6fdab8e0a7d5815ce2aabd31b120777ec62f27df5cc9639dc705f",
+        "pyproject.toml": "0e71b420afb1b4190b4e44b5d3be23454cee1226006221cba62dafd8a0abef03"
+      },
+      "code_sha256": "c7e03fc8ed0e25a05d08b365e21ca396c7cac779c9e1599ba2f0f077f22cf7ec",
+      "python": "3.11.15",
+      "platform": "macOS-26.3-arm64-arm-64bit",
+      "versions": {
+        "numpy": "2.2.6",
+        "pandas": "2.3.3",
+        "scipy": "1.15.3",
+        "scikit-learn": "1.7.2",
+        "xgboost": "3.1.2",
+        "shap": "0.49.1",
+        "joblib": "1.6.0",
+        "threadpoolctl": "3.8.0",
+        "xlrd": "2.0.2",
+        "matplotlib": "3.10.8"
+      }
+    },
+    "cv_id": "1065c0dc2ff5385f5a8cbc041f1e6885b306d566fc05bcfd1d57f69add3efd9f"
+  }
+}

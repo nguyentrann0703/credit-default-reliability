@@ -1,0 +1,69 @@
+{
+  "correction_id": "figure2-I1-20261214",
+  "scope": "development_only",
+  "reason": "descending recall seed traces require post steps; ascending mean grid retains pre",
+  "original_measured_source": "f2728514217a368ff903d6ab45ce99460aeaf47a",
+  "original_cv_source": "1da491c2226c5a5f52ec52ebf947bb7e792e4278",
+  "exporter_commit": "d18b52768a18c9ccd7708892de0a272de4e1dc30",
+  "old_exporter_sha256": "0aa4f25488186f803b683bc8b9d5f35f31e39912796c9ca2d92979cd66a6e93b",
+  "new_exporter_sha256": "d559060825b96c37b5454f79059faa5a773e3e5ffa48193f97bb593f398435e8",
+  "original_manifest_sha256": "69e1fc0fbc251f5dc7b8186d4c54d2ccb9b660f0358d1f33319c263d6e0c0437",
+  "new_real_data_fits": 0,
+  "new_predictions": 0,
+  "new_shap_computations": 0,
+  "numeric_geometry": [
+    {
+      "branch": "main",
+      "model": "lr",
+      "seed_trace_interior_points": 1984,
+      "maximum_vertex_error": 0.0,
+      "mean_grid_points_within_seed_bounds": 1001
+    },
+    {
+      "branch": "main",
+      "model": "tree",
+      "seed_trace_interior_points": 1998,
+      "maximum_vertex_error": 0.0,
+      "mean_grid_points_within_seed_bounds": 1001
+    },
+    {
+      "branch": "main",
+      "model": "xgb",
+      "seed_trace_interior_points": 1984,
+      "maximum_vertex_error": 0.0,
+      "mean_grid_points_within_seed_bounds": 1001
+    },
+    {
+      "branch": "uniform",
+      "model": "lr",
+      "seed_trace_interior_points": 1984,
+      "maximum_vertex_error": 0.0,
+      "mean_grid_points_within_seed_bounds": 1001
+    },
+    {
+      "branch": "uniform",
+      "model": "tree",
+      "seed_trace_interior_points": 1997,
+      "maximum_vertex_error": 0.0,
+      "mean_grid_points_within_seed_bounds": 1001
+    },
+    {
+      "branch": "uniform",
+      "model": "xgb",
+      "seed_trace_interior_points": 1984,
+      "maximum_vertex_error": 0.0,
+      "mean_grid_points_within_seed_bounds": 1001
+    }
+  ],
+  "script_sha256": "c9c44bfcb92709d85a97503e063d75f6460f7bb6055139e72be5e4a0eb7bcd68",
+  "figures": {
+    "exports/figure2.png": {
+      "old_sha256": "e63776abfee074d8518f72d2ff59356ce88606355d7a4eafb5d8d2ca2f18d6b1",
+      "new_sha256": "3dafd5f85050dd8d5748e28029ff8baf573a83eb577ce4c01809ede32125003d"
+    },
+    "exports/figure2.svg": {
+      "old_sha256": "e373c1f1a9ce3700bdf61ad325ba7d1cb2781551ed8bd5925a4276b5a76e260d",
+      "new_sha256": "fd19caa59516f0b53d806f185521edd567c7fb1b0e45815010a112004317efed"
+    }
+  }
+}

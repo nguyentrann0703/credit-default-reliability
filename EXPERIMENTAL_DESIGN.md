@@ -1,6 +1,6 @@
 # Thiết kế thực nghiệm — phiên bản 0.4
 
-**Ngày 13/12/2026, chủ sở hữu đã duyệt phương pháp K01–K13.** Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Chủ sở hữu đã chốt B = 128 khách nền trước đó, duyệt E = 512 và 10 lượt hoán vị ngày 13/12/2026, đồng thời giao bổ sung diagnostic nhóm hồ sơ trùng. Đặc tả v0.4 giữ các sửa I1–I5 đã được review đạt ở v0.3; main và diagnostic mới chưa triển khai/chạy, test chưa chấm. Việc khóa preregistration và cho phép chạy thí nghiệm chính là các bước riêng.
+**Ngày 13/12/2026, chủ sở hữu đã duyệt phương pháp K01–K13.** Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Chủ sở hữu đã chốt B = 128 khách nền trước đó, duyệt E = 512 và 10 lượt hoán vị ngày 13/12/2026, đồng thời giao bổ sung diagnostic nhóm hồ sơ trùng. Đặc tả v0.4 giữ các sửa I1–I5 đã được review đạt ở v0.3. Cập nhật triển khai14/12: diagnostic30 đã chạy/review, pipeline đã có CV570 và kiểm dev; xem [PROGRESS](PROGRESS.md) cho bằng chứng thực. Main10/test cuối chưa chạy. Việc khóa preregistration và cho phép chạy thí nghiệm chính là các bước riêng; đợt implementation không đổi phương pháp.
 
 ## Phạm vi và câu hỏi nghiên cứu
 
@@ -198,8 +198,8 @@ Phân tích phụ dùng `S_k+={f thuộc Top-k: importance(f)>0}` với threshol
 thì NA (`both_positive_sets_empty`), chỉ một rỗng thì 0. Đồng hạng nonzero vẫn
 theo tên cột tăng dần và lưu quy tắc. Fixed Top-k có zeros có thể phụ thuộc tên
 cột; không diễn giải cây ổn định chỉ từ Jaccard cao. Table 8/Figure 5 báo cả
-chỉ số chính, phụ, số cặp hợp lệ/NA và các cờ. Đây là **đặc tả cần triển khai**,
-chưa có các cột/cờ mới trong code hoặc tests pilot.
+chỉ số chính, phụ, số cặp hợp lệ/NA và các cờ. Các cột/cờ mới đã có trong
+schema v2/code/tests phát triển; pilot lịch sử giữ version1.
 
 ### K13 — Dao động giữa các seed và độ bất định
 
@@ -219,7 +219,7 @@ NA bằng 0. Trung bình cặp dùng các cặp hợp lệ và ghi mẫu số th
 jackknife SE khi mọi trung bình cần thiết xác định, đồng thời ghi cờ nếu số
 cặp hợp lệ khác 45/36 danh định.
 
-### Quy tắc tổng hợp bảng và hình (đặc tả xuất, chưa triển khai)
+### Quy tắc tổng hợp bảng và hình (v0.4; implementation được kiểm bằng dữ liệu dev)
 
 - **Table 5/6:** metric mean/SD từ 10 điểm seed theo K13, tách main và uniform
   supplementary. Figure không thay thế AUC/AP chính.
@@ -251,7 +251,11 @@ cặp hợp lệ khác 45/36 danh định.
 - **Hồ sơ trùng đặc trưng.** Phân tích chính dùng phân hoạch K01 và giữ các ID khác nhau. Diagnostic chia nhóm trong train_pool đã được owner giao bổ sung; xem mục dưới. Audit đã thấy **15 nhóm hồ sơ** chung train/test, không phải số khách: chưa có căn cứ gọi đó là 15/6.000 khách hay 0,25% khách. Giới hạn cross-role vẫn còn, không chuyển khách test vào train hoặc dùng nhãn test để thiết kế.
 - **Trước khi chạy chính**, ghi số lượt SHAP, danh sách B/E và bằng chứng đã dùng để chọn; triển khai/kiểm diagnostic hồ sơ trùng đã đặc tả và đối chiếu cấu hình triển khai với bản thiết kế này. Các tệp pilot và các giới hạn của CLI pilot mô tả lần chạy thử. Việc khóa preregistration, chạy chính, đánh giá test cuối và tổng quan 15–25 bài cho Task 2 còn ở phía trước.
 
-## Diagnostic hồ sơ trùng trong phát triển — đặc tả v0.4, chưa chạy
+## Diagnostic hồ sơ trùng trong phát triển — đặc tả v0.4
+
+Bằng chứng30 fits và review đã có tại [báo cáo](results/evidence/group-diagnostic-20261214/Reportvi.md).
+Đợt triển khai pipeline14/12 chỉ đối chiếu split audit mới với bằng chứng cũ bằng0fit,
+không chạy lại30 fits. Đặc tả bên dưới giữ phương pháp đã dùng.
 
 Owner đã giao bổ sung phép kiểm ngày 13/12/2026. Coordinator chọn chi tiết routine
 dưới đây trước CV để chẩn đoán ảnh hưởng profile overlap giữa train/held-out trong
