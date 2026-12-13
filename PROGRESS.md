@@ -140,6 +140,15 @@ Số lượt hoán vị, cỡ tập nền và tập giải thích cuối cùng c
 Phép kiểm theo nhóm hồ sơ trùng còn mở. Cập nhật lần này chỉ ghi nhận phương pháp;
 chưa khóa preregistration, chạy lô chính hoặc chấm test cuối.
 
+## Kiểm độ nhạy SHAP trên dev_eval sau khi merge PR #7
+
+Trên commit `ae102fe`, đã kiểm K09–K10 bằng ba mô hình cố định và seed lấy mẫu 2101.
+Khi tăng từ 5 lên 10 lượt hoán vị, thành viên Top-5 và Top-10 giống nhau ở cả 9 phép so.
+Khi tăng E, Top-5 của cây nông thay một biến. Khi tăng B, Top-5 của XGBoost và Top-10 của
+LR mỗi nhóm thay một biến. Đã kiểm lại 21 phép so và 414 giá trị mức quan trọng từ mảng SHAP.
+[Báo cáo và dữ liệu tổng hợp](results/evidence/shap-dev-s2101/report.md) ghi phương pháp,
+thời gian, giới hạn và cấu hình đề xuất chờ chủ sở hữu duyệt. Tập test cuối vẫn được giữ kín.
+
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
 Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.

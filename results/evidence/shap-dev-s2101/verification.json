@@ -1,0 +1,19 @@
+{
+  "verified": true,
+  "models": 3,
+  "cases": 18,
+  "rank_rows": 414,
+  "comparisons": 21,
+  "saved_explanations": 6144,
+  "features": 23,
+  "max_residual": 1.0729214044991053e-09,
+  "predictions_identical_across_settings": true,
+  "sha256": {
+    "run_shap.py": "1dcce3a902bdba5b1b1b9707d0e170de83b93b3e630a6023ab5027dc2ef5d8bd",
+    "verify.py": "6555786a34d680f13efc8d8b5bc87364e4bbf6d65daa11958795179a1f2c085b",
+    "rankings.csv": "3d907341fb4b440f1f156ec3d29d3b8cc47d88046873098aa35872e4b5635f83",
+    "comparisons.csv": "55d22b35a06b10d36261d71851862a14e1a134e89edc58168117fbed302fd455",
+    "timings.csv": "4b8e4b1e9b28f47162b96b84cabf54724a5618f68a6b2bdad170c8e6ed85e5ea",
+    "run_config.json": "0da600cd78e8ddfb190c4958ee193d7e7c46172366439c15a280ad426a107755"
+  }
+}

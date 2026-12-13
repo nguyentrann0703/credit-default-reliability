@@ -1,0 +1,61 @@
+{
+  "source_commit": "ae102feed7197ae409b8c53a4ba5501b15978a08",
+  "data_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "requirements_sha256": "f8fce10108f363afa5630757f476d716fa0930dd8371240fec5fc05f845f99b8",
+  "script_sha256": "1dcce3a902bdba5b1b1b9707d0e170de83b93b3e630a6023ab5027dc2ef5d8bd",
+  "params": {
+    "lr": {
+      "C": 1
+    },
+    "tree": {
+      "max_depth": 4,
+      "min_samples_leaf": 20
+    },
+    "xgb": {
+      "max_depth": 2,
+      "learning_rate": 0.05,
+      "n_estimators": 200
+    }
+  },
+  "seeds": {
+    "split": 271828,
+    "draw": 2101,
+    "model": 31415,
+    "shap": 161803
+  },
+  "device": "cpu",
+  "threads": 4,
+  "python": "3.11.15 (main, Mar  3 2026, 15:47:15) [Clang 21.1.4 ]",
+  "class_weights": "uniform",
+  "pay": "numeric",
+  "cv_fits": 0,
+  "ordered_ids_sha256": {
+    "train_draw": "6b84351c78509680558fe6d425cffc5113007b3bd4684070b48e51f648e75b86",
+    "B": "163273b5e1c902739464310794d973c6ecf202cc840c7178bc92f23219092d9b",
+    "E": "02aa7230f0ddaf367a4258a9e47e91c111fc148b6e5a0b35dff03e2ab31e70a9"
+  },
+  "class_counts": {
+    "B32": {
+      "0": 25,
+      "1": 7
+    },
+    "B128": {
+      "0": 100,
+      "1": 28
+    },
+    "E128": {
+      "0": 100,
+      "1": 28
+    },
+    "E512": {
+      "0": 399,
+      "1": 113
+    },
+    "train_draw": {
+      "0": 13918,
+      "1": 3954
+    }
+  },
+  "fit_pool_size": 17872,
+  "test_customers_scored": 0
+}
