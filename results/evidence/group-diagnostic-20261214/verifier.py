@@ -41,6 +41,8 @@ def main():
     parser.add_argument('--repo',type=Path,required=True)
     parser.add_argument('--raw',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--runner',type=Path,help='Exact runner that generated config.runner_sha256; defaults to OUT/runner.py if present, otherwise sibling runner.py')
+    parser.add_argument('--original-manifest',type=Path,help='Optional historical manifest, for an explicit correction audit record')
     a=parser.parse_args(); out=a.out
     checks=[]
     def check(label,condition):
@@ -50,9 +52,23 @@ def main():
     check('official XLS SHA',sha(a.raw)==cfg['raw_sha256']=='30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933')
     for rel,h in cfg['source_hashes'].items(): check('unchanged source '+rel,sha(a.repo/rel)==h)
     check('unchanged declarative config',sha(a.repo/'configs/experiment.json')==cfg['config_sha256'])
-    check('executed runner hash',sha(out/'runner.py')==cfg['runner_sha256'])
-    for name,h in strict(out/'artifact-hashes.json').items(): check('artifact hash '+name,sha(out/name)==h)
-    for path in out.glob('*.json'): strict(path)
+    runner_path=a.runner or (out/'runner.py' if (out/'runner.py').exists() else Path(__file__).with_name('runner.py'))
+    check('executed runner hash',sha(runner_path)==cfg['runner_sha256'])
+    # Independent allowlist: no runner imports, directory enumeration or OS metadata.
+    scientific={'config.json','roles-private.json','pool-private.csv','assignments-private.csv',
+        'predictions-private.csv','fold-audit.csv','fold-metrics.csv','fold-summary.csv',
+        'aggregate-oof.csv','deltas.csv','timings.json'}
+    scientific.update(f'preprocess-{mode}-{model}-{fold}.json' for mode in ['row','group'] for model in ['lr','tree','xgb'] for fold in range(5))
+    manifest={name:h for name,h in strict(out/'artifact-hashes.json').items() if not name.startswith('.')}
+    check('manifest has exactly scientific outputs',set(manifest)==scientific)
+    for name,h in manifest.items(): check('artifact hash '+name,sha(out/name)==h)
+    for name in scientific:
+        if name.endswith('.json'): strict(out/name)
+    correction=None
+    if a.original_manifest:
+        old=strict(a.original_manifest)
+        check('manifest correction preserves scientific hashes',all(old.get(name)==h for name,h in manifest.items()))
+        correction=dict(original_manifest_sha256=sha(a.original_manifest),corrected_manifest_sha256=sha(out/'artifact-hashes.json'),removed_non_scientific_entries=sorted(set(old)-set(manifest)),measured_files_changed=False)
     df=pd.read_excel(a.raw,sheet_name='Data',header=1,engine='xlrd')
     features=list(df.columns[1:-1]); target=df.columns[-1]
     dev,test=train_test_split(df,test_size=.2,stratify=df[target],random_state=271828)
@@ -144,6 +160,7 @@ def main():
     check('actual estimator params matched',cfg['actual_params']==spec['duplicate_profile_diagnostic']['estimator_params_benchmark'])
     check('threads <=4',all(t['num_threads']<=4 for t in cfg['threadpools']))
     result=dict(status='passed',checks_passed=len(checks),checks=checks,max_metric_absolute_error=max_error,completed_fits=30,retries=0,warnings=cfg['warnings'],test_scoring=False,verifier_sha256=sha(__file__),independence='No runner or repository metric/split/group functions imported; raw XLS and saved artifacts reconstructed; AUC ranks/AP threshold sums/Brier dot product/ECE explicit bins.',limitations='No refit/replay of fitted probabilities; preprocessing statistics and no-leak identity checks verify saved evidence plus source inspection.')
+    result.update(executed_runner_sha256=sha(runner_path),current_sibling_runner_sha256=sha(Path(__file__).with_name('runner.py')) if Path(__file__).with_name('runner.py').exists() else None,artifact_manifest_sha256=sha(out/'artifact-hashes.json'),fit_log_sha256=sha(out/'fit-log.jsonl'),manifest_correction=correction,new_fits=0,new_predictions=0)
     (out/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='checks'},ensure_ascii=False,indent=2))
 

@@ -21,7 +21,11 @@ Loại B128 khỏi train18000, còn pool17872; không fit/score calibration/dev_
 E nằm trong dev_eval và vì thế cũng bị loại. Nhãn ngoài pool chỉ được dùng cho
 phân hoạch vai trò đã định; verifier chỉ kiểm ID tách rời, không chấm test.
 
-Tuple nhóm gồm đúng 23 biến dự báo gốc theo thứ tự từ điển, bỏ ID/y, giữ mọi hàng
+Tuple nhóm gồm đúng 23 biến dự báo theo thứ tự cột gốc X1–X23 theo `FEATURES`
+trong `data.py`: LIMIT_BAL, SEX, EDUCATION, MARRIAGE, AGE, PAY_0, PAY_2,
+PAY_3, PAY_4, PAY_5, PAY_6, BILL_AMT1, BILL_AMT2, BILL_AMT3, BILL_AMT4,
+BILL_AMT5, BILL_AMT6, PAY_AMT1, PAY_AMT2, PAY_AMT3, PAY_AMT4, PAY_AMT5,
+PAY_AMT6; bỏ ID/y, giữ mọi hàng
 và nhãn hỗn hợp. Factorize sort=False theo xuất hiện đầu; truyền **group_code int**
 cho SGKF (minor M1), không truyền hash chuỗi. Hash tuple = SHA256 23 số nguyên
 `<i8`, C-order. Pool có **17850 nhóm**, 17828 nhóm đơn, **22 nhóm hai hàng/44 hàng**,
@@ -121,7 +125,7 @@ không dùng ngoại suy ngân sách main.
 
 ## Kiểm chứng và tái lập
 
-Verifier riêng đã qua **490 assertions**, sai số metric tuyệt đối tối đa **3.0531133177191805e-16**. Không import runner hay hàm split/metrics/group của repo: tự đọc XLS, tái tạo vai trò,
+Verifier riêng đã qua **488 assertions**, sai số metric tuyệt đối tối đa **3.0531133177191805e-16**. Không import runner hay hàm split/metrics/group của repo: tự đọc XLS, tái tạo vai trò,
 B/pool và dictionary factorization first-appearance; dùng splitter thư viện đã pinned,
 kiểm hash/count/overlap/assignments, rồi tính AUC bằng ranks, AP bằng tổng threshold,
 Brier bằng dot product và ECE bằng mask bins từ dự báo lưu round-trip float64.
@@ -130,7 +134,8 @@ Kiểm30 completions/attempts,0 retry,0 warnings, đầy đủ107232 dự báo =
 preprocessor fold-only, mọi ID dùng tách test và các vai trò bị loại.
 Đối chiếu source/config/runner/artifact hashes, strict JSON không NaN/Infinity.
 [verification.json](verification.json) ghi từng kiểm; đây là kiểm độc lập bằng logic
-khác do cùng implementer viết, chưa thay thế review Carbon của người nhận tiếp.
+khác do cùng implementer viết. Carbon đã xác nhận các kết quả 30 fit tại
+8de85b2 đạt; lần sửa I1/I2 không-fit này chờ coordinator tổ chức tái kiểm delta.
 Không refit hoặc replay xác suất từ fitted model; không lưu trọng số mô hình.
 
 Harness ngoài repo:
@@ -138,7 +143,19 @@ Harness ngoài repo:
 Các bản sao an toàn [runner.py](runner.py), [verifier.py](verifier.py),
 [test_harness.py](test_harness.py) chỉ nhận đường dẫn qua arguments, không chứa ID khách.
 Runner yêu cầu checkout nguồn frozen sạch và từ chối chạy lại khi fit-log đã tồn tại.
-Tái lập chỉ khi được giao chạy lại30 fits, dùng thư mục output mới; verifier không fit:
+Runner hiện tại đã vá I1 nhưng **chưa được chạy fit lại**. `config.runner_sha256`
+vẫn là hash runner gốc đã thực chạy: `4365f9f5454c336b0a084a6f7c33d7618427303fd4f77972c2d6385c66ab83b5`.
+Các hash trong bảng dưới là **scripts hiện tại**, không thay provenance 30 fit cũ.
+Manifest sửa chỉ giữ 41 tệp khoa học được liệt kê rõ, loại OS ẩn, scripts và logs;
+fit-log vẫn được kiểm nội dung và ghi SHA256 riêng trong verification.
+Manifest gốc, runner gốc byte-exact từ Git 8de85b2, verification gốc được giữ local
+ở `historical-8de85b2/`. `verification.json` ghi hash runner đã thực chạy,
+runner hiện tại, verifier mới, manifest trước/sau và các mục bị loại; không đổi
+config/timings/metrics/predictions/assignments hay số 30 fit đã đo.
+
+**Chỉ khi được ủy quyền chạy mới 30 fits**, dùng runner đã vá và OUT mới.
+Runner tự ghi hash script đang thực thi; verifier mặc định tìm OUT/runner.py
+nếu có, nếu không dùng runner.py cạnh verifier, nên script có thể nằm ngoài OUT:
 
 ```sh
 PYTHON=/path/to/pinned/.venv/bin/python
@@ -149,14 +166,35 @@ $PYTHON runner.py --repo "$FROZEN_REPO" --raw "$RAW" --out "$OUT"
 $PYTHON verifier.py --repo "$FROZEN_REPO" --raw "$RAW" --out "$OUT"
 ```
 
+**Tái kiểm lần chạy cũ, 0 fit/refit/predict**, phải dùng runner gốc đúng hash đã đo:
+
+```sh
+EVIDENCE=results/evidence/group-diagnostic-20261214
+git show 8de85b2c19dc629d9d6e583e654d7fe547e64361:$EVIDENCE/runner.py > /private/runner-original.py
+git show 8de85b2c19dc629d9d6e583e654d7fe547e64361:$EVIDENCE/artifact-hashes.json > /private/manifest-original.json
+$PYTHON verifier.py --repo "$FROZEN_REPO" --raw "$RAW" --out /private/existing-old-output \
+  --runner /private/runner-original.py --original-manifest /private/manifest-original.json
+```
+
+OUT cũ dùng manifest 41 tệp đã sửa trong evidence; không chép config.runner_sha256
+thành hash runner mới. `--runner` sai phải thất bại; không tự bỏ qua mismatch.
+Tệp `.DS_Store` có thể thay đổi/xóa mà không ảnh hưởng kiểm khoa học.
+
 | Script | SHA256 |
 | --- | --- |
-| runner.py | 4365f9f5454c336b0a084a6f7c33d7618427303fd4f77972c2d6385c66ab83b5 |
-| verifier.py | ce9f8be083d898316be7846c18a8c23d2ef16bb28c6c2932883a96a8cd2a3773 |
-| test_harness.py | 0df5e55fa271d9612bdf4855b1dff27bf0fa15d4b0dd48049591f2dcfeafd560 |
+| runner.py | 6137c3d3295e7e86dcec4434a1012a5972bc8cc171db58ba9869de322449087e |
+| verifier.py | d823de63b2a407c28488c5f309923a95e9cac9d30912db2e6fe4fc2e7ede7af9 |
+| test_harness.py | c0ae65097ff424ae00c79a94876259c1bc4900012a6d17a237f9f3cb9a418f46 |
 
-Ba kiểm unit không fit đã chạy bằng `python -m unittest test_harness` (3/3 đạt);
-red ban đầu thiếu module runner, sau triển khai green. Không chạy suite pilot có fit
+Ba kiểm unit gốc không fit đạt 3/3. Sau sửa I1/I2, `python -m unittest test_harness -v`
+đạt 9/9 (thời gian lần kiểm cuối trong fix-tests.log), với `DIAGNOSTIC_FIXTURE`, `DIAGNOSTIC_REPO`, `DIAGNOSTIC_RAW`
+trỏ artifacts cũ, source và raw. Fixture cần bản runner gốc tại
+`historical-8de85b2/runner.py` và manifest sửa. Các kiểm copy artifacts vào OUT mới,
+script ở thư mục khác; kiểm explicit runner gốc, fallback sibling, metadata ẩn
+thay đổi/xóa, hash khoa học sai và runner mismatch phải thất bại. Guard chặn
+fit/fit_transform/predict/predict_proba/partial_fit trước khi thực thi thân hàm;
+không gọi runner.main. Red thiếu scientific_artifact_names trước vá, sau vá green.
+Không chạy suite pilot có fit
 để giữ ngân sách30; không khẳng định tests main hay CI đạt. Bản Markdown đã render,
 kiểm bảng/liên kết, CSV rectangular, JSON strict và git diff --check; bằng chứng
 kiểm tài liệu lưu ngoài repo trong render-check.json/document-check.log.
@@ -168,7 +206,8 @@ Artifacts chứa ID/nhãn/tuple/prediction chỉ ở thư mục local/private n�
 pool-private.csv, roles-private.json, assignments-private.csv, predictions-private.csv,
 preprocess-*.json và fit-log.jsonl. Không commit các tệp này. Các CSV tổng hợp,
 config, timings, verification và SHA256 artifacts an toàn nằm cùng báo cáo này.
-Không sửa src/tests/schema/CLI cap/config thí nghiệm/raw/PDF/HTML hoặc bằng chứng cũ.
+Không sửa src/tests/schema/CLI cap/config thí nghiệm/raw/PDF/HTML hoặc sản phẩm
+đo cũ; chỉ manifest và verification dẫn xuất được sửa với bản gốc giữ local.
 
 ## Phụ lục: aggregate OOF, tách khỏi mean qua fold
 

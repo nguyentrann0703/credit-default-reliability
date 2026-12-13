@@ -43,6 +43,14 @@ def checked_probability(p,n):
         raise ValueError('Class1 probability must be finite, aligned and in [0,1]')
     return p
 
+def scientific_artifact_names():
+    """Explicit measured outputs; exclude OS files, scripts and operational logs."""
+    return ['config.json','roles-private.json','pool-private.csv',
+        'assignments-private.csv','predictions-private.csv','fold-audit.csv',
+        'fold-metrics.csv','fold-summary.csv','aggregate-oof.csv','deltas.csv',
+        'timings.json',*[f'preprocess-{mode}-{model}-{fold}.json'
+            for mode in ['row','group'] for model in ['lr','tree','xgb'] for fold in range(5)]]
+
 def main():
     a=argparse.ArgumentParser()
     a.add_argument('--repo',type=Path,required=True)
@@ -164,6 +172,6 @@ def main():
     provenance.update(completed_fits=len(logs),failed_fits=0,retries=0,warnings=sum(len(l['warnings']) for l in logs),fit_predict_seconds=sum(l['elapsed_seconds'] for l in logs),runner_seconds=time.perf_counter()-start,max_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,finish_utc=datetime.now(timezone.utc).isoformat())
     save(args.out/'timings.json',logs)
     save(args.out/'config.json',provenance)
-    save(args.out/'artifact-hashes.json',{p.name:digest(p) for p in sorted(args.out.iterdir()) if p.is_file() and p.name not in ['artifact-hashes.json','run.log']})
+    save(args.out/'artifact-hashes.json',{name:digest(args.out/name) for name in sorted(scientific_artifact_names())})
 
 if __name__=='__main__': main()

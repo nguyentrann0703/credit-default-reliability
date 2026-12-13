@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "checks_passed": 490,
+  "checks_passed": 488,
   "checks": [
     "official XLS SHA",
     "unchanged source src/credit_reliability/__init__.py",
@@ -18,12 +18,11 @@
     "unchanged source src/credit_reliability/stability.py",
     "unchanged declarative config",
     "executed runner hash",
-    "artifact hash .DS_Store",
+    "manifest has exactly scientific outputs",
     "artifact hash aggregate-oof.csv",
     "artifact hash assignments-private.csv",
     "artifact hash config.json",
     "artifact hash deltas.csv",
-    "artifact hash fit-log.jsonl",
     "artifact hash fold-audit.csv",
     "artifact hash fold-metrics.csv",
     "artifact hash fold-summary.csv",
@@ -60,9 +59,8 @@
     "artifact hash preprocess-row-xgb-3.json",
     "artifact hash preprocess-row-xgb-4.json",
     "artifact hash roles-private.json",
-    "artifact hash runner.py",
-    "artifact hash test_harness.py",
     "artifact hash timings.json",
+    "manifest correction preserves scientific hashes",
     "nested B128 hash",
     "pool order/hash/size",
     "role order train",
@@ -498,7 +496,24 @@
   "retries": 0,
   "warnings": 0,
   "test_scoring": false,
-  "verifier_sha256": "ce9f8be083d898316be7846c18a8c23d2ef16bb28c6c2932883a96a8cd2a3773",
+  "verifier_sha256": "d823de63b2a407c28488c5f309923a95e9cac9d30912db2e6fe4fc2e7ede7af9",
   "independence": "No runner or repository metric/split/group functions imported; raw XLS and saved artifacts reconstructed; AUC ranks/AP threshold sums/Brier dot product/ECE explicit bins.",
-  "limitations": "No refit/replay of fitted probabilities; preprocessing statistics and no-leak identity checks verify saved evidence plus source inspection."
+  "limitations": "No refit/replay of fitted probabilities; preprocessing statistics and no-leak identity checks verify saved evidence plus source inspection.",
+  "executed_runner_sha256": "4365f9f5454c336b0a084a6f7c33d7618427303fd4f77972c2d6385c66ab83b5",
+  "current_sibling_runner_sha256": "6137c3d3295e7e86dcec4434a1012a5972bc8cc171db58ba9869de322449087e",
+  "artifact_manifest_sha256": "bcff6ea8d5062b6f90426935c487d808fac85532e9bd818f71a1fe508b5c0f28",
+  "fit_log_sha256": "ffef718edeb01a320d450e256086d4861b66f1a2f61f6ab8b678d73e1d0212a4",
+  "manifest_correction": {
+    "original_manifest_sha256": "e510d7a86097d30bc448d72e31748c7a35f3135b2fe4cec5d36c38dd59e96999",
+    "corrected_manifest_sha256": "bcff6ea8d5062b6f90426935c487d808fac85532e9bd818f71a1fe508b5c0f28",
+    "removed_non_scientific_entries": [
+      ".DS_Store",
+      "fit-log.jsonl",
+      "runner.py",
+      "test_harness.py"
+    ],
+    "measured_files_changed": false
+  },
+  "new_fits": 0,
+  "new_predictions": 0
 }

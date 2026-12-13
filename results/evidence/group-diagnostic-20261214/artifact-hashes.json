@@ -1,10 +1,8 @@
 {
-  ".DS_Store": "b5d3acaf36dbe376f9f98fc210aaf6d12a793c0ea4c1d8b3828b70dad4e2f811",
   "aggregate-oof.csv": "dc4ccb118d55e20d118507bc5a0f770db750d7ab87a87f7a1aae2c292ea64c58",
   "assignments-private.csv": "acbaf7191c8aded2b316e9f507d4adc842d704a00fee6dccab0b1aefe980c6a0",
   "config.json": "29ecc3d99ef5f2e1b19039cf82d1626127d25f8490b4b5c6a2d1a264acac478e",
   "deltas.csv": "6811a8f2d695136c9ac1950cd628b0a43d3b5d43bbf0594bb3ce03bf78010170",
-  "fit-log.jsonl": "ffef718edeb01a320d450e256086d4861b66f1a2f61f6ab8b678d73e1d0212a4",
   "fold-audit.csv": "79be871296719e7b6cee577dfd98e57c1212d292003b251c7b84d46cb3448dac",
   "fold-metrics.csv": "2636147e59b65e2862f13dc7220e7c71b1679be08be024784ea5ae8969a88e05",
   "fold-summary.csv": "6c05fe4ed3998d65b2e373db177e5494f4e8ab1cd4e2ec93731b3861fc06bea0",
@@ -41,7 +39,5 @@
   "preprocess-row-xgb-3.json": "a5e7af49392cf6cf7a6b6dba634e2660c7dca5081273c9dec03886acd88a1729",
   "preprocess-row-xgb-4.json": "928a7f303700f41512749e72d6bacea52374f764742115aa35f2c3aa9b11c461",
   "roles-private.json": "bcc24e320f04d7b029be775963355a012a406b7d95b4c38b264e22bfed79e338",
-  "runner.py": "4365f9f5454c336b0a084a6f7c33d7618427303fd4f77972c2d6385c66ab83b5",
-  "test_harness.py": "0df5e55fa271d9612bdf4855b1dff27bf0fa15d4b0dd48049591f2dcfeafd560",
   "timings.json": "d6c130781079e4fc2ade188d545547cb20d2e140561f20b00284fb8485d0f6e4"
 }

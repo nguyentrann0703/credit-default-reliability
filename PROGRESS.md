@@ -235,6 +235,35 @@ kết quả chính cần chạy lại, không đánh dấu toàn Task nghiên c�
 PR8; chưa formal approval hoặc merge. Kiểm Markdown render/bảng/liên kết,
 CSV/JSON và git diff --check ghi cùng hồ sơ ngoài repo.
 
+## Ghi nhận 14/12/2026 — Sửa review diagnostic I1/I2, không fit
+
+**Đã sửa:** verifier nhận `--runner`; mặc định dùng runner trong OUT nếu có,
+nếu không dùng runner cạnh verifier. Manifest chỉ giữ 41 tệp khoa học được
+liệt kê rõ, bỏ `.DS_Store`, scripts và logs; fit-log vẫn được kiểm nội dung
+và ghi SHA256 riêng. Runner tương lai tự băm script đang chạy, không phụ thuộc
+vị trí OUT. Báo cáo và harness tạo báo cáo ghi đúng thứ tự cột gốc X1–X23
+theo FEATURES trong data.py, không dùng cụm có thể hiểu là sắp chữ cái.
+
+**Provenance/giới hạn:** giữ config.runner_sha256 của runner gốc đã thực chạy
+`4365f9f5454c336b0a084a6f7c33d7618427303fd4f77972c2d6385c66ab83b5`;
+runner/manifest/verification gốc từ Git `8de85b2` được giữ local trong
+`historical-8de85b2/`. Verifier mới kiểm lần chạy cũ bằng `--runner` trỏ đúng
+runner gốc, ghi hash scripts hiện tại và record sửa manifest riêng.
+Không coi runner đã vá là harness đã tạo số đo cũ; 0 fit/refit/predict mới.
+42/42 artifacts đo cũ giữ nguyên byte, gồm 107232 dự báo và log 30 fit;
+metrics/timings/assignments/config/source/schema/owner main không thay đổi.
+
+**Kiểm và bàn giao:** hồi quy không-fit trên bản sao artifacts trong OUT mới,
+script đặt nơi khác; runner explicit/fallback, metadata ẩn thay đổi/xóa,
+hash khoa học sai và mismatch runner được kiểm riêng, guard chặn fit/predict.
+Verifier mới kiểm lại toàn bộ chỉ số/overlap/no-test, đạt 488 assertions
+(thay kiểm metadata/scripts/log trong manifest bằng coverage và correction
+audit; log vẫn được kiểm riêng), sai số metric tối đa 3,06×10⁻¹⁶.
+[Báo cáo](results/evidence/group-diagnostic-20261214/Reportvi.md) ghi lệnh cũ/mới;
+hồ sơ sửa ngoài repo tại `DSAI-group-diagnostic-20261214/fix-report.md`.
+Coordinator nhận delta để Carbon tái kiểm, chưa formal approval/merge;
+không đánh dấu thêm Task nghiên cứu hoàn tất hoặc mở main/test.
+
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
 Sao chép mẫu ngắn sau khi có việc thực sự hoàn tất; ghi cả kiểm tra thất bại hoặc trở ngại, không chuyển dự định thành kết quả.
