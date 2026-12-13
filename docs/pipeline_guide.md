@@ -20,7 +20,7 @@ không tải lại. Các công cụ này không bao giờ sửa bytes gốc.
 
 CLI pilot áp đặt giới hạn nhỏ cho chuẩn bị và từ chối chế độ chạy chính. Cần thư mục đầu ra
 mới (đường dẫn đã có sẽ bị từ chối); tệp đầu ra không bao giờ âm thầm ghi đè lần chạy.
-`configs/experiment.json` là đặc tả **đề xuất chạy chính** dạng máy đọc, không phải lô có
+`configs/experiment.json` là đặc tả **main v0.3 declarative** dạng máy đọc, không phải lô có
 thể thực thi. Không đưa cấu hình chứa đường dẫn tuyệt đối riêng của máy vào Git.
 Đối số dữ liệu có thể tham chiếu bộ nhớ đệm cục bộ bên ngoài khi cần.
 
@@ -53,3 +53,22 @@ Diễn giải và việc còn lại: [thiết kế đề xuất](../EXPERIMENTAL
 khoa học cho Tables 5–8 cuối cùng. Thông tin gốc Table 3 và đầu vào tiền xử lý đề xuất
 Table 4 có CSV riêng đã commit. Không sửa dàn ý/PDF được bảo toàn hoặc HTML khái niệm
 giả lập, cũng không điền điểm pilot thật vào chúng.
+
+## Ranh giới triển khai main v0.3
+
+Các lệnh và mô-đun phía trên mô tả công cụ **pilot hiện có**, không chứng minh
+đã triển khai các quy tắc main mới. Owner đã duyệt phương pháp K01–K13 và B128;
+E512/10 permutations, sensitivity nhóm hồ sơ trùng còn chờ; preregistration,
+CV chính, main và test chưa được mở. Không đưa experiment.json vào CLI pilot.
+
+Tiêu chí kiểm triển khai: tái tạo đúng ordered-ID hashes B/E theo K02/K10,
+train_pool17872; preprocessor unweighted, balanced sample_weight cùng công
+thức cho ba estimators; 5-fold shuffle seed57721 và đủ 570 fits, lỗi/convergence
+được surfaced; ba refit all-winners dùng debug/devSHAP tách 30 bootstrap main;
+uniform supplementary chọn từ CV có sẵn, tối đa 30 base fits thêm và calibrators
+riêng, không SHAP. Kiểm PAY hybrid/unknown categories, float64 p_default,
+zero/constant/undefined và S_k+ exact-zero, ddof1/bootstrap/jackknife, quy tắc
+Table/Figure và serialize/reload ở [thiết kế](../EXPERIMENTAL_DESIGN.md) và
+[handoff](handoff.md). Đây là danh sách nghiệm thu tương lai, chưa có code/tests
+main tương ứng. Hai ca biên pilot (`stability.csv` một seed và
+`validate_predictions`) được review cũ nêu vẫn cần xử lý trong đợt triển khai.

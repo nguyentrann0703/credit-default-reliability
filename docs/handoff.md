@@ -5,10 +5,10 @@ xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai t
 
 | Vai trò | Đối chiếu PLAN | Đầu vào / phụ thuộc | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Phê duyệt/điều chỉnh K01–K13 trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
-| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/không gian dò tham số sẽ được duyệt; pipeline + cấu trúc dữ liệu | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
-| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP đề xuất để rà soát | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
-| Điều phối viên + hai thành viên | Task 10B–12, sau khi được cho phép chạy chính trong tương lai | Sản phẩm lưu từ A/B đã rà soát, ít nhất năm seeds chính (đề xuất mười), tài liệu nghiên cứu | Tái tạo bảng/hình và nguồn gốc lần chạy→khách hàng→chỉ số; rà soát nhận định khoa học và bất định. Không tuyên bố mô hình thắng từ pilot. |
+| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; chốt E512/10 permutations và sensitivity hồ sơ trùng, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
+| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/không gian dò tham số theo thiết kế v0.3; pipeline + cấu trúc dữ liệu | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
+| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP v0.3 và các quyết định E/permutations còn chờ | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
+| Điều phối viên + hai thành viên | Task 10B–12, sau khi được cho phép chạy chính trong tương lai | Sản phẩm lưu từ A/B đã rà soát, 10 seeds chính theo thiết kế hiện hành, tài liệu nghiên cứu | Tái tạo bảng/hình và nguồn gốc lần chạy→khách hàng→chỉ số; rà soát nhận định khoa học và bất định. Không tuyên bố mô hình thắng từ pilot. |
 
 Giao diện nằm trong [artifacts.json](../schemas/artifacts.json), kèm
 [ví dụ được ghi rõ là giả lập](../examples/schema_examples.json). A/B có thể viết phần xử lý
@@ -20,5 +20,43 @@ phân biệt các lượt lặp ID khách hàng. Bản kê cục bộ ghi tập 
 
 Pipeline thực thi cấu hình pilot cố định, không dò tham số cho phương án chạy chính.
 Thành viên A cần triển khai và kiểm CV/dò tham số/ghi kết quả test cuối được duyệt sau
-giai đoạn 6. Thành viên B cần đánh giá ngân sách/hội tụ SHAP và thiết kế bất định xấp xỉ
-trước khi chạy chính. Giữ phiên bản cấu trúc dữ liệu hoặc chuyển đổi rõ các phần sử dụng nếu giao diện thay đổi.
+giai đoạn 6. Thành viên B cần triển khai quy tắc SHAP/stability v0.3 sau quyết định E/ngân sách;
+SE jackknife chỉ thăm dò, chưa có thiết kế CI stability 95%. Giữ phiên bản cấu trúc dữ liệu hoặc chuyển đổi rõ các phần sử dụng nếu giao diện thay đổi.
+
+## Hợp đồng local cần triển khai trước main
+
+Phân vai theo chức năng, có thể giao cho hai bạn; không bắt buộc ánh xạ sáu tác
+giả vào ba vai trò. Người rà soát phải khác người viết. Điều phối viên tổ chức
+review; lần sửa này không gửi phân công hoặc tự phê duyệt/merge.
+
+- A bàn giao **pipeline đã fit** (preprocessor + estimator) bằng joblib local
+  từ nguồn tin cậy, calibrators Platt/isotonic riêng theo model/seed/branch,
+  cùng cấu hình đầy đủ. Không fit lại khi B nhận. Lưu SHA256 từng tệp, phiên
+  bản Python/sklearn/XGBoost/SHAP và lock hash; chỉ nạp artifact tin cậy.
+- Lưu ordered IDs theo role, B/E và bootstrap draw với draw_index, đúng thứ
+  tự và ID gốc. B/E băm bytes `<i8` C-order theo K02; giữ ID khách local, chỉ
+  đưa hash/số đếm tổng hợp vào Git. B128 phải cho pool17872 và hash đúng;
+  E512 vẫn pending. Kiểm đầu vào official XLS hash trước tái tạo.
+- Lưu strict-JSON cấu hình resolved local (không secrets), checksum bytes cấu
+  hình, run_id, commit, dirty status, seed từng vai trò, nguồn/checksum dữ liệu,
+  cảnh báo và bản kê artifact với đường dẫn tương đối. Không đổi config của
+  lần pilot/dev cũ thành phiên bản mới.
+- Nghiệm thu reload: so p_default float64 [0,1] trên cùng ordered dev IDs với
+  trước serialization, tolerance absolute 1e-12/rtol0; kiểm class1, hash, schema,
+  căn hàng và SHAP cộng tính <=1e-5. Nếu khác môi trường không đạt thì dừng và
+  ghi nguyên nhân, không tự dùng test để debug. Đây là đặc tả, chưa triển khai.
+
+RQ2 main là pipelines thắng CV; uniform supplementary chọn trong điểm CV cũ
+và cố định 10 seed, reuse khi winner uniform hoặc fit/calibrate riêng khi
+balanced. Báo tách nhánh, đếm riêng tối đa 30 base fits thêm và calibrator fits;
+không SHAP nhánh phụ. B chỉ SHAP main winners. Ba refit hậu CV dùng debug và
+devSHAP không phải 30 bootstrap main. Giao diện schema pilot hiện có chưa chứa
+các cờ/nhánh mới: phải version/migrate trước main, kiểm consumer trước bàn giao.
+
+B xuất theo K12: fixed Top5/10 chính cùng S_k+ exact-zero phụ, flags zero,
+nonzero/constant/undefined, NA reasons, valid pair counts. A/B giữ metric từng
+seed rồi mean/SD ddof1, không thay bằng metric của xác suất trung bình.
+Figure2 mean curve dùng fixed grid theo thiết kế; Figure3 bins K07 và empty
+bins rõ; Table7 mean_seed(mean_E(abs(phi))) +SD/rank; Figure4 seed2101 chọn
+trước, cùng E, kèm Figure5/Table8 đủ 10 seed. Bootstrap test seed271835 chỉ sau
+ủy quyền; jackknife SE thăm dò đúng công thức K13, không tự gọi stability CI95%.

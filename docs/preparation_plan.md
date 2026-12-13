@@ -2,7 +2,7 @@
 
 Phạm vi: chỉ chuẩn bị theo ủy quyền; PROPOSAL và PLAN vẫn là nguồn về nội dung khoa học.
 Dùng Python trong .venv riêng của worktree, giao diện CSV có quy định kiểu và pipeline CLI nhỏ.
-Các phương án trong EXPERIMENTAL_DESIGN là đề xuất, không phải phê duyệt quy trình thực nghiệm.
+Danh sách giai đoạn 1–5 dưới đây là lịch sử chuẩn bị. Hiện owner đã duyệt phương pháp K01–K13; thiết kế v0.3 và configs là đặc tả main chưa thực thi. B128 đã chốt; E512/10 permutations và sensitivity hồ sơ trùng còn chờ. Preregistration/main/test chưa mở.
 
 - [x] Giai đoạn 1: kiểm mã băm XLS gốc; bộ nạp và audit tổng hợp; từ điển dữ liệu và đầu vào Tables 3/4.
 - [x] Giai đoạn 2: điền K01–K13 đề xuất, giữ RQ và mô hình/chỉ số bắt buộc; ghi chú nguồn và các điểm chủ sở hữu cần xem xét.
@@ -22,3 +22,12 @@ Các đơn vị triển khai: src/credit_reliability/{data,preprocessing,split,m
 calibration,evaluation,explainability,stability,schema,reporting,pipeline}.py;
 tests/test_contracts.py và tests/test_pipeline.py. Rà soát được điều phối bên ngoài;
 người thực hiện này không tạo người rà soát hoặc merge trước rà soát đó.
+
+## Sau review I1–I5 — 13/12/2026
+
+Đã cập nhật thiết kế/config/bàn giao và quy tắc xuất bảng/hình; chưa triển khai
+main hoặc các cờ stability mới. PR8 đang chuẩn bị rà soát độc lập lại, chưa merge.
+Trước chạy chính phải triển khai/kiểm recipe nested B/E, sample_weight chung,
+CV570 và uniform supplementary, diagnostics, zero/NA và jackknife/export theo
+[thiết kế v0.3](../EXPERIMENTAL_DESIGN.md). Chạy kiểm tích hợp dev cần ủy quyền
+phù hợp; không dùng lần sửa tài liệu này làm bằng chứng tests main đạt.

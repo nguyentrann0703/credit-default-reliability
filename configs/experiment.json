@@ -1,27 +1,317 @@
 {
-  "mode": "proposed_main_not_executable",
-  "protocol_version": "0.1-proposed",
-  "status": "owner_review_required_before_stage6",
+  "mode": "declarative_main_not_executable",
+  "protocol_version": "0.3",
+  "status": "methods_owner_approved_preregistration_main_test_closed",
+  "pending_owner_decisions": [
+    "reference_n_512",
+    "permutations_10",
+    "duplicate_profile_group_split_sensitivity_run_or_limitations_only"
+  ],
   "dataset_manifest": "data/manifest.json",
   "split_seed": 271828,
-  "resample_seeds": [2101,2102,2103,2104,2105,2106,2107,2108,2109,2110],
+  "inner_split_seeds": [
+    271829,
+    271830
+  ],
+  "split_recipe": "official XLS row order; stratified train_test_split test_size=.2; held=.25 of development; dev_eval=.5 of held; preserve returned order",
+  "roles": {
+    "train": 0.6,
+    "calibration": 0.1,
+    "dev_eval": 0.1,
+    "test": 0.2
+  },
+  "role_sizes": {
+    "train": 18000,
+    "calibration": 3000,
+    "dev_eval": 3000,
+    "test": 6000
+  },
+  "train_pool_n": 17872,
+  "resample_seeds": [
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110
+  ],
   "model_seed": 31415,
   "explainer_seed": 161803,
   "cv_seed": 57721,
-  "panel_seed": 271834,
-  "roles": {"train":0.6,"calibration":0.1,"dev_eval":0.1,"test":0.2},
-  "tuning": {
-    "cv_folds": 3,
-    "selection_metric": "roc_auc",
-    "lr": [{"C":0.1},{"C":1.0},{"C":10.0}],
-    "tree": [{"max_depth":2,"min_samples_leaf":20},{"max_depth":3,"min_samples_leaf":20},{"max_depth":4,"min_samples_leaf":20},{"max_depth":3,"min_samples_leaf":50}],
-    "xgb": [{"max_depth":2,"learning_rate":0.05,"n_estimators":100},{"max_depth":3,"learning_rate":0.05,"n_estimators":100},{"max_depth":2,"learning_rate":0.1,"n_estimators":100},{"max_depth":2,"learning_rate":0.05,"n_estimators":200}],
-    "budget_cv_fits":33,
-    "early_stopping":false
+  "ordered_ids": {
+    "storage": "local_only",
+    "subset": "first output train_test_split(F,train_size=n,stratify=F[target],random_state=seed); no sorting",
+    "nested": "first subset; remove first IDs preserving remaining order; extra subset; concat first then extra, no shuffle",
+    "hash_encoding": "SHA256 numpy.asarray(ordered_ids,dtype='<i8').tobytes(order='C')",
+    "B": {
+      "source": "train",
+      "small_n": 32,
+      "extra_n": 96,
+      "first_seed": 271833,
+      "extra_seed": 271933,
+      "n": 128,
+      "status": "owner_confirmed",
+      "sha256": "163273b5e1c902739464310794d973c6ecf202cc840c7178bc92f23219092d9b"
+    },
+    "E": {
+      "source": "dev_eval",
+      "small_n": 128,
+      "extra_n": 384,
+      "first_seed": 271834,
+      "extra_seed": 271934,
+      "n": 512,
+      "status": "pending_owner_confirmation",
+      "sha256": "02aa7230f0ddaf367a4258a9e47e91c111fc148b6e5a0b35dff03e2ab31e70a9"
+    },
+    "implementation_gate": "verify exact B/E hashes and disjoint roles; exclude all B128 IDs before CV/bootstrap; no direct subset128 replacement"
   },
-  "calibration": {"variants":["raw","platt","isotonic"],"platt_score":"logit(clip(p_default,1e-6,1-1e-6))","platt_C":1000000,"isotonic_score":"p_default"},
-  "ece": {"bins":10,"strategy":"equal_width","boundaries":"left_closed_right_open_except_last_includes_1"},
-  "shap": {"variant":"raw","class_id":1,"output_space":"probability","explainer":"PermutationExplainer","masker":"Independent","background_n":32,"reference_n":128,"permutations":5,"feature_units":"23_original_columns"},
-  "resampling": "stratified_customer_bootstrap_in_fixed_train_pool_excluding_background",
-  "threads":4
+  "preprocessing": {
+    "fit_scope": "X_fold_train_or_bootstrap_draw_only_unweighted",
+    "categorical": [
+      "SEX",
+      "EDUCATION",
+      "MARRIAGE"
+    ],
+    "pay_columns": [
+      "PAY_0",
+      "PAY_2",
+      "PAY_3",
+      "PAY_4",
+      "PAY_5",
+      "PAY_6"
+    ],
+    "pay_order": [
+      "numeric",
+      "onehot",
+      "hybrid"
+    ],
+    "numeric": "standardize raw numeric including PAY numeric",
+    "onehot": "train observed categories; unscaled; unknown all zero",
+    "hybrid": "standardize only six max(PAY,0); keep eighteen flags PAY==-2,-1,0 unscaled 0/1",
+    "unknown_diagnostics": {
+      "columns": "categorical plus six PAY when onehot",
+      "partitions": [
+        "fold_validation",
+        "B",
+        "E",
+        "calibration",
+        "dev_eval"
+      ],
+      "test": "only_when_authorized",
+      "fields": [
+        "code",
+        "count",
+        "rate",
+        "all_zero_group"
+      ]
+    }
+  },
+  "weights": {
+    "order": [
+      "uniform",
+      "balanced"
+    ],
+    "uniform": "ones",
+    "balanced": "compute_sample_weight('balanced',y_fit); N/(2*N_class); sum=N",
+    "scope": "all_three_estimators; fold_train_or_bootstrap_y_fit",
+    "delivery": "estimator.fit(sample_weight=w) once; preprocessor unweighted",
+    "estimator_class_weight": null,
+    "xgb_scale_pos_weight": 1
+  },
+  "tuning": {
+    "cv_folds": 5,
+    "shuffle": true,
+    "random_state": 57721,
+    "selection": "within family: mean ROC-AUC within 0.0001 of max; highest mean AP; model simplicity; PAY ordinal; weight ordinal; stable candidate index",
+    "model_simplicity": {
+      "lr": "C ascending",
+      "tree": "max_depth ascending then min_samples_leaf descending",
+      "xgb": "n_estimators ascending then max_depth ascending then learning_rate ascending"
+    },
+    "lr": {
+      "C": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ]
+    },
+    "tree": {
+      "max_depth": [
+        2,
+        3,
+        4
+      ],
+      "min_samples_leaf": [
+        20,
+        50
+      ]
+    },
+    "xgb": {
+      "max_depth": [
+        2,
+        3
+      ],
+      "learning_rate": [
+        0.05,
+        0.1
+      ],
+      "n_estimators": [
+        100,
+        200
+      ]
+    },
+    "candidate_index": "cartesian product model parameter keys in JSON order; PAY numeric,onehot,hybrid; weight uniform,balanced innermost; stable zero-based index per family",
+    "ordinal_decision": "coordinator routine implementation choice 2026-12-13",
+    "budget_cv_fits": 570,
+    "cv_fits_by_model": {
+      "lr": 150,
+      "tree": 180,
+      "xgb": 240
+    },
+    "failures": "surface fold errors and convergence warnings; resolve before selection; never silently drop candidates or average incomplete folds",
+    "early_stopping": false,
+    "post_cv_refits": {
+      "n": 3,
+      "purpose": "all three winners on full train_pool for validation/debug/devSHAP; separate from 30 main bootstrap fits"
+    },
+    "main_base_fits": 30
+  },
+  "rq2_uniform_supplement": {
+    "selection": "same K04 rule among existing uniform CV candidates per family; fixed across 10 seeds; no extra CV",
+    "reuse_if_main_uniform": true,
+    "otherwise": "fit uniform branch on same bootstrap draw; fit its own Platt and isotonic on same calibration",
+    "max_additional_base_fits": 30,
+    "variants": [
+      "raw",
+      "platt",
+      "isotonic"
+    ],
+    "reporting": "separate main selected pipelines and uniform supplementary results; do not attribute raw calibration to algorithm alone",
+    "shap": false
+  },
+  "calibration": {
+    "variants": [
+      "raw",
+      "platt",
+      "isotonic"
+    ],
+    "weights": "uniform_natural_prevalence",
+    "platt_score": "logit(clip(p_default,1e-6,1-1e-6))",
+    "platt_C": 1000000,
+    "platt_intercept": true,
+    "isotonic_score": "p_default",
+    "isotonic_out_of_bounds": "clip",
+    "fit_counts": "record calibrators separately from base fits"
+  },
+  "probability": {
+    "dtype": "float64",
+    "class_id": 1,
+    "brier": "mean((p_default-y)^2)"
+  },
+  "ece": {
+    "bins": 10,
+    "strategy": "equal_width",
+    "boundaries": "left_closed_right_open_except_last_includes_1",
+    "empty_bin": "count=0; mean_prediction=NA; observed_rate=NA; contribution=0"
+  },
+  "shap": {
+    "models": "main_CV_winners_only",
+    "variant": "raw",
+    "class_id": 1,
+    "output_space": "probability",
+    "link": "identity",
+    "explainer": "PermutationExplainer",
+    "masker": "Independent",
+    "background_n": 128,
+    "background_status": "owner_confirmed",
+    "reference_n": 512,
+    "reference_status": "pending_owner_confirmation",
+    "permutations": 10,
+    "permutations_status": "pending_owner_confirmation",
+    "sensitivity_permutations": [
+      5,
+      10
+    ],
+    "feature_units": "23_original_columns",
+    "max_additivity_error": 1e-05
+  },
+  "resampling": "stratified_customer_bootstrap_in_fixed_train_pool_excluding_exact_B128; class0 then class1; numpy.default_rng(seed) draws within preserved pool class order; same draws for all models and branches",
+  "stability": {
+    "primary": [
+      "spearman_all_23_average_ties",
+      "jaccard_fixed_top5",
+      "jaccard_fixed_top10"
+    ],
+    "rank_ties": "importance descending then original feature name ascending; store boundary ties including nonzero ties",
+    "flags": [
+      "n_nonzero",
+      "vector_constant",
+      "spearman_undefined",
+      "undefined_reason",
+      "top_k_has_zero",
+      "top_k_zero_count",
+      "boundary_tie_count"
+    ],
+    "supplement": "Jaccard S_k+ where f in fixed Top-k and importance>0; exact zero threshold; no epsilon",
+    "both_positive_sets_empty": "NA with reason both_positive_sets_empty",
+    "one_positive_set_empty": 0,
+    "implementation_status": "new flags and supplementary metrics not implemented in pilot"
+  },
+  "uncertainty": {
+    "seed_summary": "mean and SD(ddof=1) of per-seed metrics, never metric of averaged probabilities",
+    "test_bootstrap": {
+      "authorized_only": true,
+      "n": 1000,
+      "seed": 271835,
+      "sampling": "stratified customers with replacement; same draws across models/seeds/variants/branches",
+      "statistic": "mean of per-seed metric and paired differences",
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "percentile_method": "linear",
+      "interpretation": "95% CI conditional on fixed fitted models"
+    },
+    "stability": {
+      "pairs": 45,
+      "leave_one_pairs": 36,
+      "jackknife_SE": "sqrt((R-1)/R * sum((U_leave_i-mean_leave)^2)); R=10",
+      "interpretation": "exploratory SE conditional on B/E; no stability 95% CI designed",
+      "NA": "mean over valid pairs with actual denominator; no zero imputation; SE only if every required mean defined; flag valid counts different from nominal45/36"
+    }
+  },
+  "outputs": {
+    "table5_table6": "per-seed metrics mean and SD; main and uniform supplement separately",
+    "figure2": {
+      "seed_traces": "faint ROC/PR for each seed",
+      "grid": "linspace(0,1,1001)",
+      "roc": "sort FPR ascending; duplicate FPR max TPR; linear interpolation",
+      "pr": "recall ascending; duplicate recall max precision; step to smallest recall>=grid using left search",
+      "endpoints": "seed traces preserve metric endpoints; mean grid applies duplicate rules including boundaries",
+      "mean_curve_auc": "not primary AUC/AP",
+      "aggregation": "unweighted mean of interpolated ordinate over 10 seeds"
+    },
+    "figure3": "fixed K07 bins; seed traces or small multiples; optional bin means across nonempty seeds with contributing seed counts and per-seed bin counts; no pooled pseudo-independent customers",
+    "table7": "mean_seed(mean_E(abs(phi))) plus SD(ddof=1) and rank; ties feature name ascending",
+    "figure4": {
+      "seed": 2101,
+      "selection": "preselected representative; never best seed",
+      "same_E": true
+    },
+    "figure5_table8": "all 10 seeds; primary and positive-set stability; flags, valid/NA counts, exploratory jackknife SE"
+  },
+  "handoff": {
+    "fitted_pipeline": "local trusted joblib with preprocessor and estimator; calibrators separate; SHA256 every serialized file; load only trusted artifacts",
+    "ordered_ids": "local ordered role/B/E/bootstrap lists with draw_index and little endian int64 hash",
+    "local_config": "strict JSON resolved config plus SHA256; record commit dirty status run_id exact environment versions; no secrets",
+    "implementation_gate": "reload equivalence p_default float64 on fixed dev IDs; validate schema/hash/order/additivity before main authorization",
+    "reload_tolerance": "absolute1e-12 rtol0 on fixed ordered dev IDs; fail and record incompatibility"
+  },
+  "threads": 4
 }

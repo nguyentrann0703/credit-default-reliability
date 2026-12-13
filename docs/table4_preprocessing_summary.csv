@@ -1,10 +1,13 @@
 component,raw_observation,candidate_handling,status
-ID,unique identifier,exclude from predictors; retain join key,proposed
-target,binary 0/1,class 1 default; exclude from predictors,proposed
-missing,no missing cells observed,fail fast on new nonfinite data; amendment before imputation,proposed
-SEX EDUCATION MARRIAGE,includes undocumented education and marriage codes,one hot without assigning undocumented meanings; train-fit categories; unknown all zero,proposed
-PAY variables,observed -2 and 0 not defined by source,retain numeric ordered-code baseline; no invented semantic label,proposed limitation
-numeric fields,negative bills and extreme amounts present,retain values; standardize using train only; no outlier deletion,proposed
-duplicate predictor profiles,includes differing target labels,retain distinct IDs; quantify cross-role overlap; group sensitivity needs stage6 review,proposed limitation
-all transforms,training fitted parameters,fit separately within CV training fold and each train resample; never fit on calibration/dev/test,proposed
-SHAP grouping,one hot dimensions internal,mask original 23 columns before transform; no summation of absolute dummy SHAP,proposed
+ID,unique identifier,exclude predictors; retain local join key,specified v0.3 not main implemented
+target,binary 0/1,class1 default; exclude predictors,specified v0.3
+missing,none observed,fail fast nonfinite; amendment before imputation,specified v0.3
+SEX EDUCATION MARRIAGE,undocumented codes retained,train-fit onehot; unscaled; unknown all-zero with code/count/rate diagnostics,specified v0.3
+six PAY numeric,codes -2 and 0 undocumented,raw numeric standardized without invented meaning,CV candidate specified not main implemented
+six PAY onehot,observed levels per month,train-fit onehot unscaled; unknown diagnostics include all six PAY,CV candidate specified not main implemented
+six PAY hybrid,positive delay and -2 -1 0 flags,"standardize only six max(PAY,0); eighteen flags stay 0/1 unscaled",CV candidate specified not main implemented
+other numeric fields,negative bills and extremes retained,standardize train-fit; no deletion clipping or SMOTE,specified v0.3
+weights all three models,uniform and balanced CV candidates,compute_sample_weight balanced on y_fit sum=N; estimator.fit once; no double class weights; preprocessing unweighted,specified v0.3 not main implemented
+all transforms,fold-train or bootstrap fit only,unweighted X fit; never calibration dev B E test fit; unknown diagnostics on validation B E cal dev; test only authorized,specified v0.3
+duplicate profiles,distinct IDs retained,cross-role audit; group sensitivity pending run-or-limitations decision,pending owner decision
+SHAP grouping,internal encoded dimensions,mask 23 original columns before transform; main CV winners only,specified v0.3 not main implemented

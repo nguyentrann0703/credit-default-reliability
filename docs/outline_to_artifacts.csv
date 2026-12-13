@@ -2,16 +2,16 @@ outline,artifact,status,preparation_evidence
 Appendix 1 Table 1,dataset description,pending manuscript,docs/data_dictionary.csv
 2.5 Table 2,related study comparison,pending literature review,docs/protocol_sources.md is only targeted methods reading
 3.2 Table 3,dataset characteristics,raw aggregate input measured,docs/table3_dataset_characteristics.csv
-3.2 Table 4,preprocessing summary,candidate input proposed,docs/table4_preprocessing_summary.csv
-3.4 Table 5,predictive performance,pending main experiment,local pilot metrics only not final table
-3.5 Table 6,calibration results,pending main experiment,local pilot raw Platt isotonic diagnostics only
-3.6 Table 7,SHAP importance,pending main experiment,local pilot importance ranks only
-3.7 Table 8,stability results,pending main experiment,local two-resample diagnostics only
+3.2 Table 4,preprocessing summary,preprocessing v0.3 specified not main implemented,docs/table4_preprocessing_summary.csv
+3.4 Table 5,predictive performance,pending main experiment,per-seed metrics then mean SD ddof1; never metric of averaged probabilities
+3.5 Table 6,calibration results,pending main experiment,main CV winners and uniform supplementary reported separately; raw Platt isotonic
+3.6 Table 7,SHAP importance,pending main experiment,mean_seed(mean_E(abs(phi))) plus SD ddof1 and rank; retain per-seed importance
+3.7 Table 8,stability results,pending main implementation and experiment,fixed Top5/10 Jaccard and Spearman primary; S_k+ exact-zero supplementary; n_nonzero vector_constant spearman_undefined undefined_reason top_k_has_zero top_k_zero_count boundary_tie_count; pair endpoint flags; valid/NA counts and exploratory jackknife SE
 3.1 Figure 1,framework,pending figure,candidate flow in EXPERIMENTAL_DESIGN
-3.4 Figure 2,ROC and PR curves,pending main experiment,prediction schema available
-3.5 Figure 3,reliability diagrams,pending main experiment,reliability bins schema available
-3.6 Figure 4,SHAP summary plots,pending main experiment,signed phi stays local
-3.7 Figure 5,stability comparison,pending main experiment,stability schema available
+3.4 Figure 2,ROC and PR curves,pending main experiment,faint seed ROC/PR plus deterministic fixed-grid mean curves per K13; no mean-curve AUC as primary metric
+3.5 Figure 3,reliability diagrams,pending main experiment,fixed K07 bins; seed traces or small multiples; optional mean bin p/rate over nonempty seeds with counts; no pooled pseudo-independence
+3.6 Figure 4,SHAP summary plots,pending main experiment,preselected seed2101 beeswarm per model same E; no best seed selection; full10 stability Figure5/Table8
+3.7 Figure 5,stability comparison,pending main experiment,full10 seed stability per K12/K13; flags and positive-set supplement; exploratory SE not CI95%
 3.6 unnumbered,feature importance plots,pending main experiment,importance schema available
 3.2 unnumbered,data audit report,measured,docs/data_audit_report.md
-3.8 unnumbered,experimental protocol,candidate v0.1 proposed,EXPERIMENTAL_DESIGN.md
+3.8 unnumbered,experimental protocol,v0.3 methods owner approved; preregistration not locked,EXPERIMENTAL_DESIGN.md; B128 confirmed; E512/permutations10 and duplicate group sensitivity pending

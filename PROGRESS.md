@@ -13,9 +13,9 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Phương án v0.1 được đề xuất, chưa khóa/đăng ký | EXPERIMENTAL_DESIGN điền K01–K13 để chủ sở hữu xem xét trước giai đoạn 6 |
-| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Hai mẫu huấn luyện lấy lại nhỏ × ba mô hình × ba biến thể; tập kiểm tra cuối không chấm điểm; không phải lô chạy chính |
-| Kho mã GitHub mới | Đã tạo riêng tư và push bộ tài liệu | `nguyentrann0703/credit-default-reliability`, nhánh `main`; GitHub xác nhận commit/tree gồm đúng sáu tệp |
+| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.3 xử lý I1–I5 ở mức đặc tả, chưa khóa/đăng ký | B128 đã chốt; E512/10 permutations và sensitivity hồ sơ trùng còn chờ; preregistration/main/test chưa mở |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Pilot hai mẫu nhỏ và dev-SHAP một seed có bằng chứng; chưa triển khai/kiểm main v0.3; test không chấm điểm; không phải lô chính |
+| Kho mã GitHub mới | Kho riêng tư; hiện có thêm đầu ra chuẩn bị và PR8 đang rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
 ## Ghi nhận 13/12/2026 — Chuẩn bị tài liệu
 
@@ -164,3 +164,31 @@ Kiểm tra (cách kiểm, kết quả và giới hạn):
 Trở ngại:
 Tiếp theo:
 ```
+
+## Ghi nhận 13/12/2026 — Sửa review thiết kế I1–I5, PR8
+
+**Đã làm:** thiết kế v0.3 và config declarative đồng bộ recipe nested B/E cùng
+hash `<i8`, trọng số fit chung ba họ, RQ2 uniform đối chiếu không thêm CV, cờ
+zero/constant/undefined và Jaccard tích cực phụ, thông số CV/tie-break/SD/SE,
+quy tắc Figure2–5/Table5–8 và serialize/checksum local trong handoff. Cập nhật
+điểm vào, trạng thái PLAN/AGENTS/CONTRIBUTING và CSV mô tả. Giữ CLAUDE, PDF,
+HTML, raw, code/CLI và mọi bằng chứng/config pilot/dev cũ.
+
+**Kiểm:** tái tạo B128/E512 từ bytes XLS chính thức và recipe, đối chiếu hash và
+ordered IDs local, pool17872; JSON strict parse, CSV rectangular, grid
+19×3×2×5=570, đọc Markdown render và kiểm links/anchors, git diff --check.
+Chi tiết lệnh/kết quả và đối chiếu I1–I5 ở report ngoài repo
+`/Users/nguyentran0703/Downloads/reports/DSAI-review-fixes-20261213/report.md`.
+Đây là kiểm đặc tả/dữ liệu chỉ đọc; không train, không CV570, không dự báo/chấm
+test, không khẳng định code/tests main đã đạt.
+
+**Quyết định và giới hạn:** phương pháp K01–K13 đã owner duyệt, khác duyệt phạm
+vi đề cương của giảng viên. B128 chốt; E512/10 permutations và sensitivity nhóm
+hồ sơ trùng còn chờ. Ordinal tie-break là quyết định routine của coordinator;
+chi tiết xuất/serialization là đặc tả triển khai trong phạm vi được giao.
+Preregistration/main/test chưa mở. Không sửa thiết kế sau điểm test; không có
+đầu ra chính cần chạy lại vì chưa chạy; cần triển khai/kiểm main trên dev trước
+lô chính. Không đánh dấu Task nghiên cứu hoàn tất từ lần sửa này.
+
+**Tiếp theo:** coordinator tổ chức review độc lập PR8; owner chốt các mục còn
+mở, rồi giao triển khai/kiểm main theo v0.3 trước ủy quyền chạy chính/test.

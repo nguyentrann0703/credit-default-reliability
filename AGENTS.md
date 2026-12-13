@@ -4,11 +4,11 @@
 
 Đây là nghiên cứu DSAI “Beyond Discrimination”: so sánh khả năng phân biệt, hiệu chuẩn và độ ổn định giải thích SHAP trên UCI Default of Credit Card Clients với Logistic Regression, Shallow Decision Tree và XGBoost.
 
-Đọc [README](./README.md), [PROPOSAL](./PROPOSAL.md), [PLAN](./PLAN.md), [PROGRESS](./PROGRESS.md) và [CONTRIBUTING](./CONTRIBUTING.md). Tại thời điểm thêm hướng dẫn này, kho mã chỉ có tài liệu và HTML học khái niệm, chưa có dữ liệu, mã nguồn ML, cấu hình huấn luyện hoặc kết quả thực nghiệm. Luôn kiểm tra trạng thái thực tế trước khi báo cáo; thư mục đề xuất trong PLAN không chứng minh đã có triển khai.
+Đọc [README](./README.md), [PROPOSAL](./PROPOSAL.md), [PLAN](./PLAN.md), [PROGRESS](./PROGRESS.md) và [CONTRIBUTING](./CONTRIBUTING.md). Trạng thái ban đầu chỉ có tài liệu/HTML đã là lịch sử. Hiện có audit, pipeline/pilot và bằng chứng dev-SHAP; main chưa triển khai đầy đủ hoặc được phép chạy. Luôn kiểm tra trạng thái thực tế trước khi báo cáo; thư mục đề xuất trong PLAN không chứng minh đã có triển khai.
 
 ## Giữ đúng phạm vi nghiên cứu
 
-- PROPOSAL chuyển dàn ý đã được chủ sở hữu xác nhận duyệt; không suy ra mọi diễn giải hoặc chi tiết triển khai đều đã được giảng viên duyệt riêng. K01–K13 trong PLAN còn mở: ghi lựa chọn có lý do khi đến giai đoạn liên quan, không tự gắn nhãn đã duyệt hoặc đã khóa.
+- PROPOSAL chuyển dàn ý đã được chủ sở hữu xác nhận duyệt; không suy ra mọi diễn giải hoặc chi tiết triển khai đều đã được giảng viên duyệt riêng. Owner đã duyệt phương pháp K01–K13; xem EXPERIMENTAL_DESIGN v0.3. B128 đã chốt, E512/10 permutations và sensitivity hồ sơ trùng còn chờ; preregistration/main/test chưa mở. Không đồng nhất quyết định kỹ thuật của owner với duyệt riêng của giảng viên.
 - Giữ RQ, bộ dữ liệu, ba mô hình và phương pháp đã duyệt. Thay đổi phạm vi cần trao đổi theo PLAN; lựa chọn triển khai trong phạm vi được giao có thể thực hiện và ghi lại, không cần hỏi lại từng thao tác.
 - Không dùng tập kiểm tra để dò lại siêu tham số, chọn cấu hình, ngưỡng hoặc hiệu chuẩn. Khớp tiền xử lý bằng tập huấn luyện; khớp hàm hiệu chuẩn trên phân hoạch được quy trình thực nghiệm dành cho hiệu chuẩn, tách vai trò dò siêu tham số/lựa chọn và tập kiểm tra để tránh rò rỉ dữ liệu.
 - Đánh giá dự báo tối thiểu 5 seeds; độ ổn định tối thiểu 5, khuyến khích 10 theo đề cương. Độ ổn định phải thay mẫu huấn luyện có kiểm soát, giữ tập tham chiếu cố định và thống nhất đơn vị đặc trưng, không gian đầu ra/tập nền SHAP theo quy trình thực nghiệm. Không tự chốt chia dữ liệu, seeds cụ thể, bộ giải thích hoặc cách tính CI khi chưa đủ căn cứ.
@@ -26,7 +26,7 @@
 - Theo CONTRIBUTING: một đầu việc có đầu ra/nghiệm thu, người phụ trách và người nhận tiếp; làm nhánh từ `main` mới nhất, mở PR, không push trực tiếp `main`.
 - Commit và tiêu đề PR dùng `<type>(<scope>): summary` với phạm vi (scope) DSAI. Cần người rà soát khác người viết trước khi người có quyền squash merge; không tự phê duyệt hoặc tự merge khi chưa được giao. Đây là quy ước nhóm, không khẳng định bảo vệ/phê duyệt tự động đã bật.
 - Không thêm ghi công AI vào commit, PR, tài liệu hoặc mã nguồn; không dùng dòng cuối `Co-Authored-By` cho AI hoặc dòng “Generated with Claude Code”.
-- Hiện chưa có lệnh lint/kiểm thử hay CI chuẩn. Kiểm tài liệu bằng đọc bản hiển thị, liên kết, YAML khi liên quan và `git diff --check`; không bịa `make lint`, `make test`, CI xanh hoặc số kiểm thử đã đạt. Với mã nguồn ML mới, kiểm logic quan trọng và ca biên bằng kiểm thử phù hợp. Ghi lệnh thực chạy, kết quả và phần chưa kiểm; chỉ tài liệu không cần kiểm thử ML.
+- Có bộ kiểm thử pilot (lệnh trong docs/pipeline_guide.md), chưa có lint/CI chuẩn hoặc kiểm chứng triển khai main v0.3. Kiểm tài liệu bằng đọc bản hiển thị, liên kết, YAML khi liên quan và `git diff --check`; không bịa `make lint`, `make test`, CI xanh hoặc số kiểm thử đã đạt. Với mã nguồn ML mới, kiểm logic quan trọng và ca biên bằng kiểm thử phù hợp. Ghi lệnh thực chạy, kết quả và phần chưa kiểm; chỉ tài liệu không cần kiểm thử ML.
 - Không tự cấu hình GitHub Actions, cài đặt/bộ quy tắc, quyền truy cập hoặc hạ tầng ngoài đầu việc được giao. Nếu sau này có CI, các kiểm tra thực sự được cấu hình phải đạt theo CONTRIBUTING.
 
 ## Tệp và bảo mật
