@@ -1,6 +1,6 @@
 # DSAI — Nhật ký tiến độ
 
-**Cập nhật đến:** 13/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
+**Cập nhật đến:** 14/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
 
 Thông tin từ trao đổi được phân biệt với bằng chứng tệp tại thời điểm kiểm kê. Không suy ra việc đã làm ngoài thư mục chỉ vì có ghi trong kế hoạch.
 
@@ -13,7 +13,7 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 giữ I1–I5 resolved ở mức đặc tả, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic nhóm đã giao bổ sung, chưa chạy; preregistration/main/test chưa mở |
+| Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 giữ I1–I5 resolved ở mức đặc tả, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic nhóm đã chạy30 fits ngày14/12, chờ review; preregistration/main/test chưa mở |
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline và pilot CPU giới hạn | Pilot hai mẫu nhỏ và dev-SHAP một seed có bằng chứng; chưa triển khai/kiểm main v0.4; test không chấm điểm; không phải lô chính |
 | Kho mã GitHub mới | Kho riêng tư; hiện có thêm đầu ra chuẩn bị và PR8 đang rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
@@ -200,6 +200,40 @@ Audit15 groups train/test không xác định số khách, limitation vẫn còn
 **Tiếp theo/người nhận:** coordinator tổ chức review delta PR8 rồi giao A/B triển
 khai/kiểm dev theo v0.4; không merge hoặc mở main/test trong lần sửa này.
 Không có kết quả chính cần chạy lại; không đánh dấu Task nghiên cứu hoàn tất.
+
+## Ghi nhận 14/12/2026 — Diagnostic hồ sơ trùng v0.4
+
+**Đã làm:** theo giao việc của owner, dùng nguồn frozen
+`6717e76157cba08014c8f0b5d4723f5e9f1b01ee`, nested B128 đúng hash,
+pool17872, tuple23 factorize first-appearance và group_code nguyên.
+Chạy tuần tự đúng30 base fits =3 mô hình×2 modes×5 folds, benchmark configs
+đã định trước, PAY numeric/uniform/seed31415, CPU≤4, không calibration/SHAP.
+Harness ngoài repo và bản sao an toàn, aggregate CSV/config/verification tại
+[bằng chứng diagnostic](results/evidence/group-diagnostic-20261214/Reportvi.md).
+ID/tuple/prediction chỉ local trong
+`/Users/nguyentran0703/Downloads/reports/DSAI-group-diagnostic-20261214/`.
+
+**Kết quả/kiểm:** 30/30 hoàn tất,0 lỗi/retry/cảnh báo;107232 OOF float64 lớp1,
+mỗi ID đúng một dự báo/mode/model. Pool có17850 nhóm,22 nhóm đôi,6 nhóm nhãn
+hỗn hợp; row mode shared groups từng fold5/7/9/5/8, group mode0 cả năm.
+Verifier logic riêng tái tạo từ XLS và artifacts qua490 assertions,
+sai số metric tối đa3,06×10⁻¹⁶; kiểm preprocessor fold-train-only, hashes,
+không ID ngoài pool/test, counts và strict JSON. Unit harness không fit3/3 đạt;
+không chạy suite pilot có fit vì ngân sách30. Fit+predict tổng1,586735s,
+runner sau import4,253554s, RSS đỉnh304726016 bytes, không đo tổng startup.
+
+**Diễn giải/giới hạn:** Δmean-fold AUC(group−row) LR−0,0003851270,
+cây+0,0001429824, XGB+0,0005170161; bảng đầy đủ AP/Brier/ECE và aggregate OOF
+tách riêng trong báo cáo. Thay đổi nhỏ và khác chiều, không kết luận “không
+ảnh hưởng”, significance hoặc nhân quả, không chọn lại mô hình/grid.
+Diagnostic chỉ train_pool/cấu hình cố định/một split seed, không giải quyết
+trùng cross-role train/test; main chưa triển khai/chạy, test vẫn niêm phong.
+Giữ nguyên source/config/schema/CLI cap và bằng chứng lịch sử; không có
+kết quả chính cần chạy lại, không đánh dấu toàn Task nghiên cứu hoàn tất.
+
+**Người nhận tiếp:** coordinator tổ chức review Carbon medium riêng trên
+PR8; chưa formal approval hoặc merge. Kiểm Markdown render/bảng/liên kết,
+CSV/JSON và git diff --check ghi cùng hồ sơ ngoài repo.
 
 ## Mẫu ghi nhận tiếp theo (mẫu trống)
 
