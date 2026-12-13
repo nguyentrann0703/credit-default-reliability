@@ -90,10 +90,13 @@ Fit lỗi được thử tối đa3 lần, ghi từng attempt; chỉ LR converge
 CV source sạch đầu tiên: `1da491c2226c5a5f52ec52ebf947bb7e792e4278`,
 570/570 fits, 0 retry, 0 warning. Dev driver đã vá lỗi metadata ở source sạch
 `f2728514217a368ff903d6ab45ce99460aeaf47a`; mọi CV fit/scoring dependencies bất biến.
-Selection consumer cho phép delta riêng research/reporting (không được tuning import),
+Selection consumer cho phép delta riêng research/reporting/pilot pipeline (không được tuning import),
 ghi old/new hashes trong manifest; đổi fit dependency/environment bị từ chối.
 CV resume đòi đúng package hash frozen ban đầu; dùng source đó khi cần resume CV cũ.
 Không sửa context hoặc đổi mã nguồn hiện vật lịch sử cho khớp source mới.
+Verifier dùng bytes từ executed Git commit ghi trong manifest, không giả source cũ bằng
+HEAD sau sửa pilot/docs. Bản vá cuối giữ CSV stability pilot v1 đúng14 cột (kể cả một
+seed chỉ header); v2 flags chỉ thuộc driver nghiên cứu. 42 tests đã kiểm một/hai-seed pilot.
 
 `run_fit` lưu pipeline model và callable calibrators module-level bằng trusted local
 joblib; kiểm SHA256, class1 float64 và reload atol1e-12/rtol0 trên toàn dev3000.

@@ -24,11 +24,11 @@ Kế hoạch được tự thực hiện theo yêu cầu owner; review cuối do
   train/cal/dev only; saved winners, ba full-pool debug refits riêng, hai shared draws
   1101/1102, model+calibrator hashes/reload, B128/E512/10 permutations, Table5–8/Figure2–5.
   Main/test bị gate; export ghi development-only và actual seed counts.
-- [ ] Chạy suite; freeze source commit sạch; CV570 train_pool17872 một lần;
+- [x] Chạy suite; freeze source commit sạch; CV570 train_pool17872 một lần;
   dev full sizes; verifier độc lập từ artifacts; inspect hình; tài liệu/handoff/evidence,
   commit/push/PR để reviewer kiểm. Không merge hoặc khóa preregistration.
 
-Suite/CV/dev/verifier/hình và tài liệu đã kiểm; bước push/PR/reviewer đang hoàn tất.
+Suite/CV/dev/verifier/hình và tài liệu đã kiểm; đã push/mở [PR9](https://github.com/nguyentrann0703/credit-default-reliability/pull/9), chờ reviewer.
 Chi tiết [evidence](../results/evidence/pipeline-v04-20261214/report.md). Reviewer/owner
 nghiệm thu là bước riêng, không đánh dấu các Task nghiên cứu đã hoàn tất.
 
@@ -42,7 +42,7 @@ Nhật ký thực hiện: CV đủ570/570 fits, 0 retry/cảnh báo từ source 
 +1 SHAP) để audit, không gọi là run hoàn tất. Đã thêm test tái hiện driver nhỏ và sửa;
 40 tests đạt. Lượt dev mới dùng thư mục khác/source sạch sau sửa. CV fit dependencies
 giữ nguyên từng byte; selection consumer chỉ cho phép delta `research.py`/`reporting.py`
-(hai module không được tuning import) và ghi exact old/new hash, không dò lại CV.
+(cùng pilot pipeline, không được tuning import) và ghi exact old/new hash, không dò lại CV.
 Resume CV vẫn yêu cầu source package đúng frozen commit ban đầu; resume dev yêu cầu
 source đúng commit của run đó. Không bỏ qua mismatch hoặc đổi identity hiện vật cũ.
 

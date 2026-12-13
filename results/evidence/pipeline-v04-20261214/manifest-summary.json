@@ -112,5 +112,6 @@
     "source_commit": "1da491c2226c5a5f52ec52ebf947bb7e792e4278"
   },
   "local_customer_artifacts": "results/runs/dev-v04-20261214-r2",
-  "artifact_hashes": "artifact-hashes.json"
+  "artifact_hashes": "artifact-hashes.json",
+  "post_measurement_fix": "Pilot v1 stability CSV kept at original14 columns; one/two-seed regression; no changes to measured CV/dev model artifacts; verifier checks source bytes from executed Git commit"
 }

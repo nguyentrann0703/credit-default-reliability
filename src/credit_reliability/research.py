@@ -130,9 +130,10 @@ def check_selection(selection,config,pool,source_hash):
     new_source=current['source_files']
     if set(old_source)!=set(new_source) or context['provenance']['versions']!=current['versions']:
         raise ValueError('Selection source/environment structure differs')
-    # These two modules orchestrate dev and export; tuning.py imports neither.
+    # These modules orchestrate dev/export/legacy pilot; tuning.py imports none.
     # All fit/scoring/split/config/serialization dependencies must remain byte-identical.
-    non_cv_modules={'src/credit_reliability/research.py','src/credit_reliability/reporting.py'}
+    non_cv_modules={'src/credit_reliability/research.py','src/credit_reliability/reporting.py',
+                    'src/credit_reliability/pipeline.py'}
     deltas={name:dict(cv_sha256=old_source[name],dev_sha256=new_source[name])
             for name in old_source if old_source[name]!=new_source[name]}
     if set(deltas)-non_cv_modules:

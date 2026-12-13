@@ -14,7 +14,7 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
 | Quy trình thực nghiệm/preregistration | Phương pháp K01–K13 đã được owner duyệt; v0.4 giữ I1–I5 resolved ở mức đặc tả, chưa khóa/đăng ký | B128/E512/10 permutations đã duyệt; diagnostic nhóm đã chạy30 fits ngày14/12, chờ review; preregistration/main/test chưa mở |
-| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline v0.4, CV570 và kiểm dev full sizes; chuẩn bị review | 41 tests; dev1101/1102/B128/E512/10 permutations và verifier độc lập; main10/test cuối chưa chạy; không phải kết quả RQ |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline v0.4, CV570 và kiểm dev full sizes; PR9 chờ review | 42 tests; dev1101/1102/B128/E512/10 permutations và verifier độc lập; main10/test cuối chưa chạy; không phải kết quả RQ |
 | Kho mã GitHub mới | Kho riêng tư; hiện có thêm đầu ra chuẩn bị và PR8 đang rà soát | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
 ## Ghi nhận 14/12/2026 — Pipeline v0.4 và evidence nghiệm thu dev
@@ -33,7 +33,7 @@ branch/full signed phi/base/residual, zero/constant/boundary-tie và positive To
 K13 paired customer bootstrap, jackknife leave-one-seed; Table 5–8/Figure 2–5/importance
 dùng thư viện plotting và nhãn phát triển, counts thực. CLI pilot/schema v1 giữ tương thích.
 
-**Kiểm thực chạy:** `.venv/bin/python -m pytest -q`: **41 tests đạt**, gồm 13 tests pilot
+**Kiểm thực chạy:** `.venv/bin/python -m pytest -q`: **42 tests đạt**, giữ 13 tests pilot
 cũ, tests logic/leakage/weights cả 3/PAY/selector/resume/corruption/calibration serialization,
 2/10-seed arrays, NA/jackknife/CI/curve ties/export và driver assembly. Python 3.11.15,
 macOS arm64, môi trường `.venv` riêng theo requirements.lock; thêm matplotlib 3.10.8 cùng
@@ -68,16 +68,21 @@ macOS arm64, môi trường `.venv` riêng theo requirements.lock; thêm matplot
 hai lần; giữ artifacts/log riêng (3debug refits +1base +2calibrators +1SHAP ngoài r2).
 Đã viết test tái hiện driver nhỏ và sửa trước freeze source mới; CV không chạy lại.
 Fit/scoring/split/config dependencies CV giữ nguyên từng byte; selection consumer chỉ
-cho delta research/reporting không được tuning import, lưu exact old/new hashes.
+cho delta research/reporting/pilot pipeline không được tuning import, lưu exact old/new hashes.
 Resume CV vẫn đòi source package frozen ban đầu, dev đòi source run đó; không sửa hiện vật
 lịch sử để hợp thức hóa source mới. Toàn bộ customer artifacts/models ignored.
+Kiểm cuối phát hiện K12 flags v2 lọt vào CSV pilot version1; test tái hiện đã thất bại
+trước sửa, sau sửa giữ đúng 14 cột v1 cho một/hai seeds. Không thay giá trị model/SHAP
+hoặc chạy lại CV/dev; verifier source kiểm bytes từ chính executed Git commit để đối chiếu
+artifact lịch sử dù HEAD có sửa riêng pilot/docs sau đó.
 
 **Bằng chứng và tiếp theo:** [báo cáo an toàn](results/evidence/pipeline-v04-20261214/report.md),
 [hướng dẫn CLI](docs/pipeline_guide.md), [schema v2](schemas/artifacts-v2.json),
 [bàn giao A/B](docs/handoff.md). External report:
 `/Users/nguyentran0703/Downloads/reports/DSAI-pipeline-v04-20261214/`;
 local customer outputs `results/runs/dev-v04-20261214-r2/`, CV checkpoints
-`results/runs/cv-v04-20261214/`. Đang chuẩn bị PR để coordinator bố trí reviewer khác
+`results/runs/cv-v04-20261214/`. [PR9](https://github.com/nguyentrann0703/credit-default-reliability/pull/9)
+đã mở, coordinator bố trí reviewer khác
 implementer; owner nghiệm thu sau review. Preregistration chưa khóa, main/test chưa mở;
 Task2/Table2/tổng quan15–25bài, nghiên cứu ≥5/khuyến khích10seeds, kết luận RQ và bản thảo
 vẫn còn. Không cấu hình CI/Actions/cloud/settings, không self-approve hoặc tự merge.

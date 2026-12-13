@@ -19,6 +19,6 @@
   "maximum_shap_additivity_residual": 6.931151486089249e-11,
   "test_scored": false,
   "source_commit": "f2728514217a368ff903d6ab45ce99460aeaf47a",
-  "verifier_sha256": "66b5caae82074add76983de9ba6c3b55cdded4a7e3eb3500bdd1f947c9fad1ec",
+  "verifier_sha256": "3a79e58ada266aa7c6220e2cb86c70f0418d4c5e25b4f59ecf91999aaf6bb0bb",
   "limits": "all1000 customer draws independently verified; model reload verified by driver and regression tests; no main/test evaluation"
 }

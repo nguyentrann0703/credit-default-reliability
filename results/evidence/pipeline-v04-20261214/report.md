@@ -5,7 +5,7 @@ Preregistration chưa khóa, main 2101–2110/test cuối chưa chạy; không c
 
 | Phép kiểm | Kết quả thực chạy |
 |---|---|
-| Suite `.venv/bin/python -m pytest -q` | 41 tests đạt, gồm 13 pilot cũ; log tests.txt |
+| Suite `.venv/bin/python -m pytest -q` | 42 tests đạt, giữ13 pilot cũ và mở rộng one-seed stability header; log tests.txt |
 | CV train-only | 114 candidates ×5 folds = 570 fits, 570 attempts, 0 warnings/retries; 37,490 s tổng fit/predict/diagnostics |
 | Pool/split | train 18000/cal 3000/dev 3000/test 6000; dành riêng B128 → pool 17872; nested B/E hashes đúng K02 |
 | Dev 1101/1102 | 6 selected +4 uniform bổ sung +3 full-pool debug refits; 20 calibrator fits; 6 SHAP runs; 135,467 s toàn driver |
@@ -42,6 +42,10 @@ Lượt đầu `dev-v04-20261214` dừng do metadata `seed` truyền hai lần s
 đã thêm test tái hiện driver và sửa trước source freeze dev mới. Giữ nguyên artifacts/log aborted,
 không gọi là evidence hoàn tất. Chi phí ngoài run r2: 3 debug refits +1 base +2 calibrator +1SHAP,
 không có CV thêm. Không sửa phương pháp hay chọn lại theo điểm dev.
+Kiểm cuối bổ sung regression một/hai-seed pilot để giữ đúng14 cột stability v1;
+flags mới chỉ thuộc v2, không làm đổi model/SHAP đã đo. Consumer CV cho phép thay riêng
+research/reporting/pilot pipeline (tuning không import), fit dependencies vẫn bất biến;
+verifier đối chiếu source từ chính executed Git commit, không giả source cũ bằng HEAD mới.
 
 Customer IDs/predictions/phi/models giữ ignored ở `results/runs/dev-v04-20261214-r2`;
 CV checkpoint ở `results/runs/cv-v04-20261214`. Báo cáo đầy đủ và 7 hình PNG/SVG đã xem tại

@@ -7,6 +7,7 @@ import hashlib
 import itertools
 import json
 import sys
+import subprocess
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -82,7 +83,9 @@ def main():
     for name,digest in manifest['artifact_sha256'].items():
         check(sha(args.dev/name)==digest,f'artifact hash {name}')
     for name,digest in manifest['provenance']['source_files'].items():
-        check(sha(name)==digest,f'code bytes {name}')
+        # Verify the immutable executed commit, even after unrelated pilot/docs fixes.
+        source_bytes=subprocess.check_output(['git','show',manifest['provenance']['git_commit']+':'+name])
+        check(hashlib.sha256(source_bytes).hexdigest()==digest,f'executed code bytes {name}')
     selection=strict(args.cv/'selection.json')
     checkpoints=[strict(p) for p in (args.cv/'folds').glob('*.json') if '.failed-' not in p.name]
     check(len(checkpoints)==570,'CV budget')

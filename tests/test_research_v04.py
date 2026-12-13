@@ -70,5 +70,8 @@ def test_selection_source_allows_driver_export_delta_but_rejects_fit_code(monkey
         context=dict(config_id=cfg.config_id,source_sha256='synthetic',pool_sha256=id_hash(pool.ID),provenance=previous))
     result=research.check_selection(selection,cfg,pool,'synthetic')
     assert list(result)==['src/credit_reliability/research.py']
+    previous['source_files']['src/credit_reliability/pipeline.py']='prior-pilot'
+    assert set(research.check_selection(selection,cfg,pool,'synthetic'))=={
+        'src/credit_reliability/research.py','src/credit_reliability/pipeline.py'}
     previous['source_files']['src/credit_reliability/models.py']='changed-model'
     with pytest.raises(ValueError,match='fit dependency'): research.check_selection(selection,cfg,pool,'synthetic')

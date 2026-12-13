@@ -104,10 +104,11 @@ def run(frame, config, output, source_hash):
     tables = dict(predictions=pred_frame,metrics=pd.DataFrame(scores),reliability=pd.DataFrame(bins),
         shap_values=pd.DataFrame(phis),importance=pd.DataFrame(importance),stability=pd.DataFrame(pairs),
         timings=pd.DataFrame(timings),splits=pd.DataFrame(memberships))
-    if not pairs:
-        template=dict(model='',run_a='',run_b='',variant='raw',class_id=1,output_space='probability',
-                      **compare(dict(zip(FEATURES,[0.]*23)),dict(zip(FEATURES,[0.]*23))))
-        tables['stability']=pd.DataFrame(columns=list(template))
+    # Keep the v1 pilot CSV contract; enriched K12 fields belong to research v2.
+    legacy_stability_columns=['model','run_a','run_b','variant','class_id','output_space',
+        'spearman','na_reason','rank_tie_count_a','rank_tie_count_b','zero_count_a','zero_count_b',
+        'jaccard_5','jaccard_10']
+    tables['stability']=pd.DataFrame(pairs,columns=legacy_stability_columns)
     for name,table in tables.items():
         table.to_csv(output/f'{name}.csv',index=False)
     (output/'warnings.json').write_text(json.dumps(warning_rows,indent=2)+'\n')
