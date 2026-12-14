@@ -1,0 +1,83 @@
+{
+  "figures": [
+    {
+      "name": "figure2",
+      "width": 1920,
+      "height": 1600,
+      "mode": "RGBA",
+      "sha256": "fc43f5db73544d82ec9bff9cc9e836195abd5f9540a95a3bb5f03290bd68e56a",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "supplemental-figure2",
+      "width": 1920,
+      "height": 1600,
+      "mode": "RGBA",
+      "sha256": "2e90348424309b13c8aa7e555ac09616a60f54784e0924b1279e0eec540cc075",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "figure3",
+      "width": 2560,
+      "height": 1600,
+      "mode": "RGBA",
+      "sha256": "4416312aae5bf6e5c905c2ff2db235ccfd605ef26b9c8232b1ae03b6b3f0d474",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "supplemental-figure3",
+      "width": 2560,
+      "height": 1600,
+      "mode": "RGBA",
+      "sha256": "40dba921afb359f2e5f03017e4e569b151879def1a3903bb0717589eca5b029c",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "figure4-lr",
+      "width": 1600,
+      "height": 1600,
+      "mode": "RGBA",
+      "sha256": "490ffa0727f376003f4f8fbc7d37d928193f6935b57012989b7310b1b8b6ff7f",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "figure4-tree",
+      "width": 1600,
+      "height": 1600,
+      "mode": "RGBA",
+      "sha256": "e4f2185ced424285876ea72f75ea26815dc6df2459930089ad249d3955ef8370",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "figure4-xgb",
+      "width": 1600,
+      "height": 1600,
+      "mode": "RGBA",
+      "sha256": "02ece1a1891f268fbee3d8fa6800b3f6b1513f56dd07bec4d130dbe09ce5ac7c",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "importance",
+      "width": 2560,
+      "height": 1280,
+      "mode": "RGBA",
+      "sha256": "0fcd6876f70e462cc7b898f7f00aa570e67266222ed74a35d2285b0de0fe8fde",
+      "viewed_actual_png": true
+    },
+    {
+      "name": "figure5",
+      "width": 1920,
+      "height": 2720,
+      "mode": "RGBA",
+      "sha256": "cf6f21bcc2a917bd18ad7e6451df3da8962167db8dddee414c1f5d9dcfda4902",
+      "viewed_actual_png": true
+    }
+  ],
+  "notes": [
+    "All9 actual PNGs viewed individually, no clipped headings/axes/feature labels found.",
+    "Primary/supplemental probability figures separated; raw ROC/PR and three reliability variants labeled; actual2seeds/dev only visible.",
+    "Signed SHAP23 original features and preselected1101 visible; importance SD notCI; Figure5 one valid pair/model and jackknifeNA clear.",
+    "Empty reliability bins preserved in data and line gaps; PNG dimensions checked independently.",
+    "Importance x axes show model-specific scales; no magnitude comparison across models inferred; palette not claimed journal/accessibility certification."
+  ]
+}

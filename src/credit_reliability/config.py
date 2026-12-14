@@ -33,6 +33,16 @@ class ResearchConfig:
             raise ValueError('Thread/uncertainty budget mismatch')
         if cfg.representative_seed not in cfg.seeds:
             raise ValueError('Preselected diagnostic representative seed must be present')
+        if s.get('protocol_version')=='0.6':
+            # Full scientific contract, not just a version switch. Dict key order
+            # below also protects historical grid index enumeration.
+            if object_hash(s)!='1a5200f34efcfd8c97dc2ffd454c90d8ae6928d4fccc66be1cebf6a2d7b39948' or any(
+                list(s['tuning'][m])!=keys for m,keys in
+                [('lr',['C']),('tree',['max_depth','min_samples_leaf']),('xgb',['max_depth','learning_rate','n_estimators'])]):
+                raise ValueError('Unsupported or altered v0.6 protocol')
+            if cfg.seeds!=(1101,1102) or cfg.representative_seed!=1101:
+                raise ValueError('v0.6 integration requires both ordered dev seeds')
+            return cfg
         checks=[s['protocol_version']=='0.4',s['split_seed']==271828,
             s['inner_split_seeds']==[271829,271830],s['train_pool_n']==17872,
             s['role_sizes']==dict(train=18000,calibration=3000,dev_eval=3000,test=6000),

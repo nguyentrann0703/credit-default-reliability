@@ -16,7 +16,7 @@ def curve_grids(y,p):
         fpr=fpr,tpr=tpr,recall=recall,precision=precision)
 
 
-def make_figure2(prediction, seed_count):
+def make_figure2(prediction, seed_count, branches=('main','uniform')):
     """Build ROC/PR from saved probabilities without fitting or exporting other outputs."""
     import matplotlib.pyplot as plt
     import pandas as pd
@@ -25,8 +25,8 @@ def make_figure2(prediction, seed_count):
     styles={'lr':'-','tree':'--','xgb':'-.'}
     curve_rows=[]
     with plt.rc_context({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False}):
-        fig,axes=plt.subplots(2,2,figsize=(12,10),layout='constrained')
-        for row,branch in enumerate(['main','uniform']):
+        fig,axes=plt.subplots(len(branches),2,figsize=(12,10),layout='constrained',squeeze=False)
+        for row,branch in enumerate(branches):
             for model in ['lr','tree','xgb']:
                 curves=[]
                 g=prediction[prediction.branch.eq(branch)&prediction.model.eq(model)&prediction.variant.eq('raw')]
@@ -61,6 +61,9 @@ def export_research(output,tables,config):
     output=Path(output)
     destination=output/'exports';destination.mkdir(exist_ok=True)
     seed_count=len(config.seeds)
+    v06=config.spec['protocol_version']=='0.6'
+    primary='uniform' if v06 else 'main'
+    branch_groups=[('',['uniform']),('supplemental-',['balanced'])] if v06 else [('', ['main','uniform'])]
     label=f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính'
     colors={'lr':'#0072B2','tree':'#D55E00','xgb':'#009E73'}
     styles={'lr':'-','tree':'--','xgb':'-.'}
@@ -70,8 +73,10 @@ def export_research(output,tables,config):
     table56.columns=['_'.join(k) for k in table56.columns]
     table56=table56.reset_index()
     table56.insert(0,'source_run',output.name);table56.insert(0,'scope','development_only')
-    table56.to_csv(destination/'table5.csv',index=False,float_format='%.17g')
-    table56.to_csv(destination/'table6.csv',index=False,float_format='%.17g')
+    for prefix,branches in branch_groups:
+        selected=table56[table56.branch.isin(branches)]
+        selected.to_csv(destination/f'{prefix}table5.csv',index=False,float_format='%.17g')
+        selected.to_csv(destination/f'{prefix}table6.csv',index=False,float_format='%.17g')
     table7=tables['importance'].groupby(['model','feature'],sort=False).mean_abs_shap.agg(['mean','std','count']).reset_index()
     table7['rank']=table7.groupby('model')['mean'].rank(method='average',ascending=False)
     table7=table7.sort_values(['model','mean','feature'],ascending=[True,False,True])
@@ -88,28 +93,31 @@ def export_research(output,tables,config):
         fig.savefig(destination/f'{name}.svg',facecolor='white')
         plt.close(fig)
     with plt.rc_context({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False}):
-        fig,curve_rows=make_figure2(tables['predictions'],seed_count)
-        save(fig,'figure2')
-        curve_rows.to_csv(destination/'curve-grids.csv',index=False,float_format='%.17g')
-        fig,axes=plt.subplots(2,3,figsize=(16,10),layout='constrained')
-        for row,branch in enumerate(['main','uniform']):
-            for col,variant in enumerate(['raw','platt','isotonic']):
-                ax=axes[row,col]
-                for model in ['lr','tree','xgb']:
-                    rel=tables['reliability']
-                    rel=rel[rel.branch.eq(branch)&rel.model.eq(model)&rel.variant.eq(variant)]
-                    for seed,g in rel.groupby('seed',sort=True):
-                        # Empty bins stay NaN gaps; count table preserves all ten bins.
-                        x=g.mean_probability.to_numpy(dtype=float);y=g.fraction_default.to_numpy(dtype=float)
-                        ax.plot(x,y,color=colors[model],ls=styles[model],marker='o',ms=3,
-                                alpha=.65,label=f'{model.upper()} s{seed}')
-                ax.plot([0,1],[0,1],':',color='.4')
-                ax.set(xlim=(0,1),ylim=(0,1),xlabel='Xác suất trung bình trong khoảng',ylabel='Tỷ lệ vỡ nợ quan sát',title=f'{branch} / {variant}')
-                ax.legend(fontsize=8)
-        fig.suptitle('Figure 3 — '+label+'\n10 khoảng K07; khoảng rỗng là ngắt nét; số khách mỗi khoảng ở per-seed-reliability.csv')
-        save(fig,'figure3')
+        for prefix,branches in branch_groups:
+            role=('Primary uniform' if prefix=='' else 'Supplemental balanced') if v06 else ''
+            fig,curve_rows=make_figure2(tables['predictions'],seed_count,branches)
+            fig.suptitle(role+' — '+fig._suptitle.get_text())
+            save(fig,prefix+'figure2')
+            curve_rows.to_csv(destination/f'{prefix}curve-grids.csv',index=False,float_format='%.17g')
+            fig,axes=plt.subplots(len(branches),3,figsize=(16,10),layout='constrained',squeeze=False)
+            for row,branch in enumerate(branches):
+                for col,variant in enumerate(['raw','platt','isotonic']):
+                    ax=axes[row,col]
+                    for model in ['lr','tree','xgb']:
+                        rel=tables['reliability']
+                        rel=rel[rel.branch.eq(branch)&rel.model.eq(model)&rel.variant.eq(variant)]
+                        for seed,g in rel.groupby('seed',sort=True):
+                            # Empty bins stay NaN gaps; count table preserves all ten bins.
+                            x=g.mean_probability.to_numpy(dtype=float);y=g.fraction_default.to_numpy(dtype=float)
+                            ax.plot(x,y,color=colors[model],ls=styles[model],marker='o',ms=3,
+                                    alpha=.65,label=f'{model.upper()} s{seed}')
+                    ax.plot([0,1],[0,1],':',color='.4')
+                    ax.set(xlim=(0,1),ylim=(0,1),xlabel='Xác suất trung bình trong khoảng',ylabel='Tỷ lệ vỡ nợ quan sát',title=f'{branch} / {variant}')
+                    ax.legend(fontsize=8)
+            fig.suptitle(role+' — Figure 3 — '+label+'\n10 khoảng K07; khoảng rỗng là ngắt nét; số khách mỗi khoảng ở per-seed-reliability.csv')
+            save(fig,prefix+'figure3')
         for model in ['lr','tree','xgb']:
-            path=output/'fits'/f's{config.representative_seed}-{model}-main'/'arrays.npz'
+            path=output/'fits'/f's{config.representative_seed}-{model}-{primary}'/'arrays.npz'
             arrays=np.load(path,allow_pickle=False)
             explanation=shap.Explanation(values=arrays['phi'],base_values=arrays['base'],
                 data=arrays['reference_X'],feature_names=FEATURES)
@@ -153,10 +161,12 @@ def export_research(output,tables,config):
         'figure5':'Ma trận đối xứng tất cả cặp seed sẵn có cho Spearman, Top5/10 fixed và positive.',
         'importance':'Mean seed của mean_E absolute SHAP; thanh sai số ±SD ddof1.'}
     save_json(destination/'export-provenance.json',dict(scope='development_only',run_id=output.name,
+        protocol_version=config.spec['protocol_version'],primary_branch=primary,
+        supplemental_branch='balanced' if v06 else 'uniform',
         seed_count=seed_count,seeds=list(config.seeds),representative_seed=config.representative_seed,
         table7_statistic='mean_seed(mean_E(abs(phi))) and sample SD ddof1',
         descriptions=descriptions,test_scored=False))
-    lines=['# Báo cáo tích hợp phát triển v0.4','',label,'',f'Run: `{output.name}`; seeds {list(config.seeds)}.',
+    lines=[f"# Báo cáo tích hợp phát triển v{config.spec['protocol_version']}",'',label,'',f'Run: `{output.name}`; seeds {list(config.seeds)}.',
         'Preregistration chưa khóa; main 2101–2110 và test cuối chưa chạy. Các số này chỉ kiểm pipeline, không trả lời RQ.',
         '','[Table 5](table5.csv), [Table 6](table6.csv), [Table 7](table7.csv), [Table 8](table8.csv).',
         '','Hai seed chỉ có một cặp/mô hình: stability mô tả, jackknife SE không xác định. Bootstrap dev chỉ có điều kiện trên mô hình đã fit.',
@@ -164,6 +174,11 @@ def export_research(output,tables,config):
     for name in ['figure2','figure3','figure4-lr','figure4-tree','figure4-xgb','importance','figure5']:
         desc=descriptions['figure4' if name.startswith('figure4') else name]
         lines.extend([f'![{desc}]({name}.png)','',desc,''])
+    if v06:
+        lines.extend(['Primary uniform: Table 5–8, Figure 2–5 và importance; supplemental balanced: bảng/hình riêng dưới đây.',
+            '[Supplemental Table 5](supplemental-table5.csv), [Supplemental Table 6](supplemental-table6.csv).','',
+            '![Supplemental balanced raw ROC/PR](supplemental-figure2.png)','',
+            '![Supplemental balanced raw/Platt/isotonic reliability](supplemental-figure3.png)',''])
     (destination/'report.md').write_text('\n'.join(lines))
 
 

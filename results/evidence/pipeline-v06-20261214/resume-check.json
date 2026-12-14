@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "new_fits": 0,
+  "new_predictions": 0,
+  "unchanged_files": 106,
+  "measured_source": "39f84e751825e51551d4bb2f356974afde4da4c1",
+  "guard": "sys.setprofile rejects fit/predict paths",
+  "resume_script_sha256": "600637b04d6646e377a015537d6c8e4df5de1e16b09fc4ecb637bc7d6685950a"
+}

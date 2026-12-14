@@ -1,0 +1,11 @@
+{
+  "mode": "dev",
+  "spec_path": "experiment-v06.json",
+  "seeds": [
+    1101,
+    1102
+  ],
+  "threads": 4,
+  "bootstrap_n": 1000,
+  "representative_seed": 1101
+}

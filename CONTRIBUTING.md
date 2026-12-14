@@ -51,7 +51,7 @@ Cũng có thể mở PR trên GitHub sau khi push. Kiểm tra diff đã stage, c
 
 ## 4. Tự kiểm theo loại thay đổi
 
-Kho mã hiện có audit, pilot CPU, pipeline v0.4/CV570 và kiểm dev; chưa có main/test đã duyệt hoặc lint/CI chuẩn. Lệnh hiện có nằm trong docs/pipeline_guide.md. Không ghi `make test`, `make lint` hoặc “CI xanh” nếu chưa có và chưa chạy.
+Kho mã hiện có audit, pilot CPU, CV570/dev v0.4 lịch sử và pipeline/kiểm dev v0.6; chưa có main/test đã duyệt hoặc lint/CI chuẩn. Lệnh hiện có nằm trong docs/pipeline_guide.md. Không ghi `make test`, `make lint` hoặc “CI xanh” nếu chưa có và chưa chạy.
 
 | Loại thay đổi | Bằng chứng nên ghi trong PR |
 |---|---|
@@ -64,7 +64,7 @@ Ghi rõ kiểm nào đã chạy, kết quả, kiểm nào chưa chạy và vì s
 
 ## 5. Giữ tính đúng đắn và khả năng tái lập
 
-- Giữ phạm vi và RQ đã duyệt trong PROPOSAL. Owner đã duyệt phương pháp K01–K13; thiết kế hiện hành EXPERIMENTAL_DESIGN v0.6 ghi Item120 ngày14/12 chốt onehot/uniform primary RQ1–RQ3 và balanced bổ sung RQ1/RQ2 tune riêng, sau CV/dev trước test. Runtime/code/config/evidence vẫn v0.4, cần PR selector/reuse selection và dev mới, main CLI chưa có; B128/E512/10 permutations đã owner duyệt; diagnostic30 đã chạy/review và pipeline được kiểm dev; preregistration/main/test chưa mở. Ghi lựa chọn, lý do, người quyết định và thời điểm, không suy ra giảng viên đã duyệt riêng mọi thông số kỹ thuật. Thay đổi phạm vi đã duyệt cần trao đổi với giảng viên theo PLAN.
+- Giữ phạm vi và RQ đã duyệt trong PROPOSAL. Owner đã duyệt phương pháp K01–K13; thiết kế hiện hành EXPERIMENTAL_DESIGN v0.6 ghi Item120 ngày14/12 chốt onehot/uniform primary RQ1–RQ3 và balanced bổ sung RQ1/RQ2 tune riêng, sau CV/dev trước test. Selector/config/schema/dev v0.6 riêng đã triển khai và kiểm theo Item121, đang chờ Neon medium review; giữ bytes/provenance v0.4; main CLI chưa có; B128/E512/10 permutations đã owner duyệt; diagnostic30 đã chạy/review và pipeline được kiểm dev; preregistration/main/test chưa mở. Ghi lựa chọn, lý do, người quyết định và thời điểm, không suy ra giảng viên đã duyệt riêng mọi thông số kỹ thuật. Thay đổi phạm vi đã duyệt cần trao đổi với giảng viên theo PLAN.
 - Không dùng tập kiểm tra để dò siêu tham số/chọn mô hình hoặc hiệu chuẩn. Khớp tiền xử lý trên tập huấn luyện; khớp hàm hiệu chuẩn trên phần được quy trình thực nghiệm dành riêng; giữ tập tham chiếu cố định trong độ ổn định. Ghi thay đổi chia dữ liệu/quy trình thực nghiệm và phần cần chạy lại, không đổi sau khi xem kết quả để chọn số đẹp.
 - Phân biệt số giả lập, pilot và kết quả thực nghiệm chính. HTML khái niệm dùng số giả lập, không phải bằng chứng cho RQ. Lưu nguồn dữ liệu, cấu hình, seeds, phiên bản, ánh xạ tệp/mã lần chạy để người nhận tiếp tái lập được.
 - Không đưa bộ dữ liệu lớn hoặc trọng số vào Git: ghi nguồn tải, checksum và ánh xạ tới sản phẩm lưu. CSV hoặc bảng kết quả nhỏ phù hợp vẫn có thể commit sau rà soát; không mặc định ignore mọi CSV/kết quả.

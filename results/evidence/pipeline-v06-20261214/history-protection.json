@@ -1,0 +1,10 @@
+{
+  "status": "unchanged",
+  "local_historical_files_checked": 745,
+  "tracked_historical_files_checked": 70,
+  "changed_files": [],
+  "raw_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "old_hash_registry_sha256": "78e002d029e3cc092faa9f431fb9480750850a0b8247e9118d5d33254cd183a1",
+  "PDF": "absent in worker worktree, not touched; owner checkout unchanged",
+  "limitations": "hidden OS metadata excluded; all enumerated scientific files byte-checked"
+}

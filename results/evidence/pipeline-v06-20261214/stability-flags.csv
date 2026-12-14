@@ -1,0 +1,7 @@
+run_id,model,seed,branch,n_nonzero,vector_constant,spearman_undefined,undefined_reason,top_5_has_zero,top_5_zero_count,boundary_tie_count_5,top_10_has_zero,top_10_zero_count,boundary_tie_count_10
+dev-v06-20261214-s1101,lr,1101,uniform,23,False,False,,False,0,0,False,0,0
+dev-v06-20261214-s1101,tree,1101,uniform,8,False,False,,False,0,0,True,2,15
+dev-v06-20261214-s1101,xgb,1101,uniform,23,False,False,,False,0,0,False,0,0
+dev-v06-20261214-s1102,lr,1102,uniform,23,False,False,,False,0,0,False,0,0
+dev-v06-20261214-s1102,tree,1102,uniform,8,False,False,,False,0,0,True,2,15
+dev-v06-20261214-s1102,xgb,1102,uniform,23,False,False,,False,0,0,False,0,0

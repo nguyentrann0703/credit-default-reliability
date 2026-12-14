@@ -1,0 +1,16 @@
+{
+  "kind": "independent_verifier_only",
+  "measured_source": "39f84e751825e51551d4bb2f356974afde4da4c1",
+  "verifier_source": "b79713316621f272680f75fb215ec0b431d2d022",
+  "old_verifier_sha256": "607cb36657a290a1b73a8be79bd113888fd9f47d6917fe1e0bdfda63c6977f3a",
+  "new_verifier_sha256": "019f317bbc96ee70a735306583c5645a58bde71532dd6e9c0cf04a647a1877ac",
+  "reason": "Promote XGB float32 predict_proba to float64 before independent Platt logit and B128 mean; production adapter already did this.",
+  "regression": "float32 input versus Python scalar float64, observed RED then GREEN",
+  "production_adapter_reload_error": 0,
+  "pre_fix_manual_platt_error_max": 3.2431994312354107e-08,
+  "post_fix_independent_error": 1.1102230246251565e-16,
+  "new_real_fits": 0,
+  "dev_artifacts_changed": false,
+  "exporter_changed": false,
+  "full_tests_after": 77
+}
