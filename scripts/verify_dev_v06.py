@@ -56,9 +56,14 @@ def canonical_hash(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
 
 
+def platt_probability(p,coefficient,intercept):
+    from scipy.special import expit
+    clipped=np.clip(np.asarray(p,dtype=np.float64),1e-6,1-1e-6)
+    return expit(np.log(clipped/(1-clipped))*coefficient+intercept)
+
+
 def main():
     import joblib
-    from scipy.special import expit
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ('raw','cv','dev','report'): parser.add_argument('--'+key,type=Path,required=True)
     args=parser.parse_args();assertions=0
@@ -175,12 +180,11 @@ def main():
         check(set(['PAY_0','PAY_2','PAY_3','PAY_4','PAY_5','PAY_6']).issubset(cat_cols),'six PAY onehot')
         for col,levels in zip(cat_cols,pre.named_transformers_['category'].categories_):
             check(np.array_equal(levels,np.unique(draw[col])),'draw-only onehot levels')
-        base=np.asarray(loaded.predict_proba(dev[features]))[:,list(loaded.classes_).index(1)]
+        base=np.asarray(loaded.predict_proba(dev[features]),dtype=np.float64)[:,list(loaded.classes_).index(1)]
         platt=variants['platt'].calibrator;iso=variants['isotonic'].calibrator
         check(variants['platt'].base is variants['isotonic'].base and platt is not iso,'calibrator identity within fit')
         check(platt.C==1e6 and platt.class_weight is None and iso.out_of_bounds=='clip','calibrator specification')
-        logit=np.log(np.clip(base,1e-6,1-1e-6)/(1-np.clip(base,1e-6,1-1e-6)))
-        independently_calibrated=dict(raw=base,platt=expit(logit*platt.coef_[0,0]+platt.intercept_[0]),
+        independently_calibrated=dict(raw=base,platt=platt_probability(base,platt.coef_[0,0],platt.intercept_[0]),
             isotonic=np.interp(base,iso.X_thresholds_,iso.y_thresholds_))
         for variant in ('raw','platt','isotonic'):
             prob=a[variant];check(prob.dtype==np.float64 and np.isfinite(prob).all(),'finite float64')
@@ -207,7 +211,7 @@ def main():
             check(a['reference_ids'].tolist()==E.ID.tolist() and a['feature_names'].tolist()==features,'fixed original SHAP units')
             check(np.array_equal(a['reference_X'],E[features].to_numpy()),'reference feature order')
             check(np.max(np.abs(loaded.predict_proba(E[features])[:,1]-a['reference_probability']))<1e-12,'reference reload')
-            check(np.max(np.abs(a['base']-loaded.predict_proba(B[features])[:,1].mean()))<1e-12,'SHAP base uses all B128')
+            check(np.max(np.abs(a['base']-np.asarray(loaded.predict_proba(B[features]),dtype=np.float64)[:,1].mean()))<1e-12,'SHAP base uses all B128')
             residual=a['base']+a['phi'].sum(axis=1)-a['reference_probability']
             maximum_additivity=max(maximum_additivity,float(np.max(np.abs(residual))))
             check(np.isfinite(a['phi']).all() and np.max(np.abs(residual))<=1e-5 and np.array_equal(residual,a['residuals']),'SHAP additivity')
@@ -302,6 +306,7 @@ def main():
         maximum_metric_error=maximum_error,maximum_shap_additivity_residual=maximum_additivity,
         maximum_independent_reload_error=maximum_reload,test_scored=False,test_predict_calls=0,
         source_commit=manifest['provenance']['git_commit'],verifier_sha256=sha(__file__),
+        verifier_source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         limits='two development seeds only; fixed model conditional bootstrap; no main/test results; no independent SHAP convergence claim')
     sys.setprofile(None);args.report.parent.mkdir(parents=True,exist_ok=True)
     args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
