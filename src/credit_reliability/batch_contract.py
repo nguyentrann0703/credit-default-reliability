@@ -139,6 +139,8 @@ def open_stage(root, context, provenance, threads, upstream=()):
 class Stage:
     def __init__(self, root, context, provenance):
         self.root = root
+        resolved = root.resolve()
+        self.run_id = f'{resolved.parent.name}/{resolved.name}'
         self.context = context
         self.previous = None
         self.started = time.perf_counter()
@@ -160,7 +162,7 @@ class Stage:
     def finish(self, **summary):
         registered = {name: digest(path) for name, path in sorted(artifact_paths(self.root).items())}
         rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        final = seal(dict(status='complete', run_id=self.root.name, context=self.context,
+        final = seal(dict(status='complete', run_id=self.run_id, context=self.context,
                           provenance=self.provenance, artifacts=registered,
                           elapsed_seconds=time.perf_counter()-self.started,
                           max_rss_bytes=rss if sys.platform == 'darwin' else rss*1024,

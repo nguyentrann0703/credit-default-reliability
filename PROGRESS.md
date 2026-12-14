@@ -25,6 +25,8 @@ Chủ sở hữu đã nghiệm thu dev Item116 sau PR #12. Item123 sửa bốn �
 
 Đăng Khôi và Phúc Lâm nhận chung [hướng dẫn](docs/main_run_guide.md), A/B chờ chủ sở hữu phân công. Coordinator nhận PR để Neon medium review. Protocol chính là nháp pending, main 2101–2110 và final test chưa chạy. Hạng mục Related Work 15–25 bài và Table 2 vẫn mở. [Bảng kiểm và giới hạn](results/evidence/main-toolkit-20261214/report.md).
 
+**Sau review PR #14:** Neon medium đã hoàn tất review chính. Bản sửa ba Minor cập nhật trạng thái thiết kế, dùng mã `đợt-chạy/stage` cho các bản xuất batch mới và kiểm tra khóa, tập ID, nhãn theo từng panel dự báo dev/test. Figure 4 ghi rõ seed đại diện định trước cho bản chính. Bộ kiểm sau sửa đạt 96 bài, với các ca âm dùng dữ liệu giả lập. Bằng chứng diễn tập và draft pending tại commit đo giữ nguyên. Tạo draft mới tại commit merge trước khi khóa. Bản sửa đang chờ Neon medium rà soát lại, main/test thật vẫn chưa chạy.
+
 ## Ghi nhận lịch sử 14/12/2026 — Triển khai và kiểm dev v0.6 theo Item121
 
 **Đã làm:** nhánh mới từ main863cc061; config `*-v06.json`, artifacts-v3 và selector riêng

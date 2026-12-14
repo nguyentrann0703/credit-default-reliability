@@ -49,7 +49,7 @@ def make_figure2(prediction, seed_count, branches=('main','uniform'), *, table_n
     return fig,pd.DataFrame(curve_rows)
 
 
-def export_research(output,tables,config,*,partition='dev_eval',explanation_root=None):
+def export_research(output,tables,config,*,partition='dev_eval',explanation_root=None,source_run=None):
     """Reusable K13 exports, always labeled with actual source/run and seed quantity."""
     import matplotlib
     matplotlib.use('Agg')
@@ -59,6 +59,7 @@ def export_research(output,tables,config,*,partition='dev_eval',explanation_root
     from .data import FEATURES
     from .artifacts import save_json
     output=Path(output)
+    source_run=output.name if source_run is None else source_run
     destination=output/'exports';destination.mkdir(exist_ok=True)
     seed_count=len(config.seeds)
     v06=config.spec['protocol_version']=='0.6'
@@ -77,7 +78,7 @@ def export_research(output,tables,config,*,partition='dev_eval',explanation_root
     table56=metrics.groupby(['branch','model','variant'],sort=False)[measures].agg(['mean','std','count'])
     table56.columns=['_'.join(k) for k in table56.columns]
     table56=table56.reset_index()
-    table56.insert(0,'source_run',output.name);table56.insert(0,'scope',scope)
+    table56.insert(0,'source_run',source_run);table56.insert(0,'scope',scope)
     for prefix,branches in branch_groups:
         selected=table56[table56.branch.isin(branches)]
         selected.to_csv(destination/f'{prefix}table5.csv',index=False,float_format='%.17g')
@@ -85,10 +86,10 @@ def export_research(output,tables,config,*,partition='dev_eval',explanation_root
     table7=tables['importance'].groupby(['model','feature'],sort=False).mean_abs_shap.agg(['mean','std','count']).reset_index()
     table7['rank']=table7.groupby('model')['mean'].rank(method='average',ascending=False)
     table7=table7.sort_values(['model','mean','feature'],ascending=[True,False,True])
-    table7.insert(0,'source_run',output.name);table7.insert(0,'scope',scope)
+    table7.insert(0,'source_run',source_run);table7.insert(0,'scope',scope)
     table7.to_csv(destination/'table7.csv',index=False,float_format='%.17g')
     table8=tables['stability_summary'].copy()
-    table8.insert(0,'source_run',output.name);table8.insert(0,'scope',scope)
+    table8.insert(0,'source_run',source_run);table8.insert(0,'scope',scope)
     table8.to_csv(destination/'table8.csv',index=False,float_format='%.17g')
     tables['importance'].drop_duplicates(['model','seed']).drop(columns=['feature','mean_abs_shap','rank']).to_csv(destination/'stability-flags.csv',index=False)
     tables['reliability'].to_csv(destination/'per-seed-reliability.csv',index=False,float_format='%.17g')
@@ -165,10 +166,11 @@ def export_research(output,tables,config,*,partition='dev_eval',explanation_root
     descriptions={
         'figure2':'ROC và PR gốc từng seed và trung bình trên lưới; bảng AUC/AP tính riêng từng seed.',
         'figure3':'Reliability từng seed ở 10 khoảng cố định; mọi khoảng rỗng và số khách giữ trong CSV.',
-        'figure4':'Beeswarm có dấu trên cùng 512 khách E; seed diagnostic chọn trước, không chọn seed tốt nhất.',
+        'figure4':('Beeswarm có dấu trên cùng 512 khách E, dùng seed đại diện đã định trước.'
+                   if test_scored else 'Beeswarm có dấu trên cùng 512 khách E; seed diagnostic chọn trước, không chọn seed tốt nhất.'),
         'figure5':'Ma trận đối xứng tất cả cặp seed sẵn có cho Spearman, Top5/10 fixed và positive.',
         'importance':'Mean seed của mean_E absolute SHAP; thanh sai số ±SD ddof1.'}
-    save_json(destination/'export-provenance.json',dict(scope=scope,run_id=output.name,
+    save_json(destination/'export-provenance.json',dict(scope=scope,run_id=source_run,
         protocol_version=config.spec['protocol_version'],primary_branch=primary,
         supplemental_branch='balanced' if v06 else 'uniform',
         seed_count=seed_count,seeds=list(config.seeds),representative_seed=config.representative_seed,
@@ -180,7 +182,7 @@ def export_research(output,tables,config,*,partition='dev_eval',explanation_root
     inference=('Bootstrap khách test cho khoảng 95% có điều kiện trên các mô hình đã fit. '
                'Mỗi mô hình có 45 cặp seed phụ thuộc và jackknife SE thăm dò có điều kiện trên B/E.'
                if test_scored else 'Hai seed chỉ có một cặp/mô hình: stability mô tả, jackknife SE không xác định. Bootstrap dev chỉ có điều kiện trên mô hình đã fit.')
-    lines=[f"# Báo cáo {phase} v{config.spec['protocol_version']}",'',label,'',f'Run: `{output.name}`; seeds {list(config.seeds)}.',
+    lines=[f"# Báo cáo {phase} v{config.spec['protocol_version']}",'',label,'',f'Run: `{source_run}`; seeds {list(config.seeds)}.',
         purpose,
         '','[Table 5](table5.csv), [Table 6](table6.csv), [Table 7](table7.csv), [Table 8](table8.csv).',
         '',inference,'']

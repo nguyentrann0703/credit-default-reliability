@@ -46,7 +46,7 @@ batch plan "${inputs[@]}" --output "$RUN/plan"
 
 ## Sau khi chủ sở hữu khóa protocol
 
-Chủ sở hữu xác nhận `bindings` của draft tại checkout đã review. File JSON ủy quyền cục bộ lấy nguyên đối tượng `bindings` từ draft. Khi đã quyết định thực thi, ghi `status: "approved"`, `protocol_status: "locked"`, `approved_by` là người xác nhận, `approved_at` theo ISO-8601 có múi giờ và `actions: ["train", "explain"]`. Giữ nguyên config main. Lưu bản ghi quyết định tại `$RUN/main-authorization.json` ngoài Git.
+Tạo draft mới bằng `plan` tại commit đã merge trước khi chủ sở hữu khóa protocol. Draft trong bằng chứng diễn tập giữ hashes tại thời điểm đo, kể cả hash văn bản thiết kế. Chủ sở hữu xác nhận `bindings` của draft mới; file JSON ủy quyền cục bộ lấy nguyên đối tượng này. Khi đã quyết định thực thi, ghi `status: "approved"`, `protocol_status: "locked"`, `approved_by` là người xác nhận, `approved_at` theo ISO-8601 có múi giờ và `actions: ["train", "explain"]`. Giữ nguyên config main. Lưu bản ghi quyết định tại `$RUN/main-authorization.json` ngoài Git.
 
 ### A · Huấn luyện và hiệu chuẩn
 

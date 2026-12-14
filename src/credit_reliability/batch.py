@@ -3,6 +3,7 @@ import argparse
 from dataclasses import dataclass
 from datetime import datetime
 from io import BytesIO
+from itertools import product
 from pathlib import Path
 import time
 import warnings
@@ -24,7 +25,7 @@ from .explainability import explain as explain_arrays
 from .models import fit_weights
 from .preprocessing import unknown_diagnostics
 from .research import estimator_config, stability_tables
-from .schema import PREDICTION_COLUMNS, validate_predictions
+from .schema import PREDICTION_COLUMNS
 from .selection_v06 import validate_selection
 from .split import bootstrap, id_hash, research_panels
 from .stability import importance_flags
@@ -345,6 +346,35 @@ def compute_shap(p, folder, identity, root, key, bundle):
         raise
 
 
+def validate_batch_predictions(prediction, partition, customers, seed_runs):
+    """Verify every saved panel covers the selected customers exactly once."""
+    if set(prediction.columns) != {*PREDICTION_COLUMNS, 'branch'} or prediction.isna().any().any():
+        raise ValueError('Prediction schema or missing field')
+    if not prediction.partition.eq(partition).all():
+        raise ValueError('Prediction partition mismatch')
+    integer_columns = ('seed', 'row_id', 'class_id', 'y_true')
+    if any(not pd.api.types.is_integer_dtype(prediction[field]) for field in integer_columns):
+        raise ValueError('Prediction identity and labels must be integers')
+    if not prediction.class_id.eq(1).all() or not prediction.run_id.eq(prediction.seed.map(seed_runs)).all():
+        raise ValueError('Prediction run, seed or class mismatch')
+
+    panel_keys = ['seed', 'branch', 'model', 'variant']
+    if prediction.duplicated([*panel_keys, 'row_id']).any():
+        raise ValueError('Duplicate prediction key')
+    sizes = prediction.groupby(panel_keys, sort=False, observed=True).size()
+    expected = set(product(seed_runs, BRANCHES, MODELS, VARIANTS))
+    if set(sizes.index) != expected or not sizes.eq(len(customers)).all():
+        raise ValueError('Evaluation panel or row count mismatch')
+
+    truth = customers.set_index('ID')[TARGET]
+    # With the unique key and exact panel size, membership implies full coverage.
+    if not prediction.y_true.eq(prediction.row_id.map(truth)).all():
+        raise ValueError('Customer ID/label alignment mismatch')
+    probabilities = prediction.p_default.to_numpy()
+    if not np.isfinite(probabilities).all() or not prediction.p_default.between(0, 1).all():
+        raise ValueError('Invalid p_default')
+
+
 def evaluate(config, frame, selection, source_hash, output, models, partition, authorization=None):
     config = BatchConfig.from_dict(config.to_dict())
     if partition != config.partition:
@@ -361,6 +391,7 @@ def evaluate(config, frame, selection, source_hash, output, models, partition, a
             return run.previous
         ensure_unstarted(run)
         frame_eval = p.roles[partition]
+        seed_runs = {seed: f'{run.run_id}-s{seed}' for seed in p.config.seeds}
         calls = 0
         try:
             scores, bins, predictions, diagnostics, panels = [], [], [], {}, {}
@@ -375,7 +406,7 @@ def evaluate(config, frame, selection, source_hash, output, models, partition, a
                     for variant, predictor in read_variants(model, calibrators).items():
                         calls += 1
                         probabilities = predictor(X)
-                        fields = dict(run_id=f'{run.root.name}-s{identity["seed"]}', model=identity['model'],
+                        fields = dict(run_id=seed_runs[identity['seed']], model=identity['model'],
                             seed=identity['seed'], variant=variant, partition=partition,
                             branch=identity['branch'])
                         predictions.append(pd.DataFrame(dict(**fields, row_id=frame_eval.ID.to_numpy(),
@@ -385,10 +416,7 @@ def evaluate(config, frame, selection, source_hash, output, models, partition, a
                         label = '/'.join((identity['branch'], identity['model'], variant))
                         panels.setdefault(label, []).append(probabilities)
                 prediction = pd.concat(predictions, ignore_index=True)
-                if partition == 'dev_eval':
-                    truth = dict(zip(frame_eval.ID, y))
-                    for _, branch in prediction.groupby('branch'):
-                        validate_predictions(branch[PREDICTION_COLUMNS], truth)
+                validate_batch_predictions(prediction, partition, frame_eval, seed_runs)
                 if len(panels) != 18 or any(len(panel) != len(p.config.seeds) for panel in panels.values()):
                     raise ValueError('Incomplete evaluation panel')
                 print(f'{partition}: shared 18-panel bootstrap ({p.config.bootstrap_n} draws)', flush=True)
@@ -455,7 +483,8 @@ def report(config, frame, selection, source_hash, output, models, explanations, 
                   for name, root in names.items()}
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter('once')
-            export_research(run.root, tables, p.config, partition=partition, explanation_root=explanations)
+            export_research(run.root, tables, p.config, partition=partition,
+                            explanation_root=explanations, source_run=run.run_id)
         for name in ('cross-weight-deltas.csv', 'conditional-test-bootstrap.json' if partition == 'test'
                      else 'conditional-dev-bootstrap.json'):
             copyfile(Path(evaluation)/name, run.root/name)

@@ -1,4 +1,4 @@
-from copy import deepcopy
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -116,19 +116,81 @@ def test_ten_seed_handoff_and_test_scope(synthetic, tmp_path, monkeypatch):
     monkeypatch.setattr(batch, 'bootstrap_panels', lambda y, p, n: bootstrap_panels(y, p, n=3))
     ev = batch.evaluate(*inputs, tmp_path/'eval', tmp_path/'train', 'test', authorization=record)
     assert ev['test_predict_calls'] == counts['test'] == 180
-    assert set(pd.read_csv(tmp_path/'eval'/'predictions.csv').row_id) == set(roles['test'].ID)
+    predictions = pd.read_csv(tmp_path/'eval'/'predictions.csv')
+    assert set(predictions.row_id) == set(roles['test'].ID)
+    assert ev['run_id'] == f'{tmp_path.name}/eval'
+    assert set(predictions.run_id) == {f'{ev["run_id"]}-s{seed}' for seed in inputs[0].seeds}
     assert len(read_json(tmp_path/'eval'/'conditional-test-bootstrap.json')['panel_order']) == 18
-    rep = batch.report(*inputs, tmp_path/'report', tmp_path/'train', tmp_path/'shap', tmp_path/'eval')
-    assert rep['test_scored'] and rep['seed_count'] == 10 and counts['test'] == 180
-    exports = tmp_path/'report'/'exports'
-    assert '45 cặp seed phụ thuộc' in (exports/'report.md').read_text()
-    metadata = read_json(exports/'export-provenance.json')
-    assert metadata['representative_seed'] == 2101
-    assert metadata['evaluation_partition'] == 'test'
-    assert metadata['shap_reference_partition'] == 'dev_eval'
+    for name in ('run-a', 'run-b'):
+        out = tmp_path/name/'report'
+        rep = batch.report(*inputs, out, tmp_path/'train', tmp_path/'shap', tmp_path/'eval')
+        assert rep['test_scored'] and rep['seed_count'] == 10 and counts['test'] == 180
+        exports = out/'exports'
+        assert '45 cặp seed phụ thuộc' in (exports/'report.md').read_text()
+        metadata = read_json(exports/'export-provenance.json')
+        assert metadata['representative_seed'] == 2101
+        assert metadata['evaluation_partition'] == 'test'
+        assert metadata['shap_reference_partition'] == 'dev_eval'
+        assert 'seed đại diện đã định trước' in metadata['descriptions']['figure4']
+        assert 'diagnostic' not in metadata['descriptions']['figure4']
+        assert rep['run_id'] == metadata['run_id'] == f'{name}/report'
+        for table in ('table5', 'supplemental-table5', 'table6', 'supplemental-table6', 'table7', 'table8'):
+            assert set(pd.read_csv(exports/f'{table}.csv').source_run) == {f'{name}/report'}
     figure5 = (exports/'figure5.svg').read_text()
     assert '10 seeds' in figure5 and 'hai seeds' not in figure5.lower()
     assert 'Supplemental Table 5' in (exports/'supplemental-figure2.svg').read_text()
+
+
+@pytest.mark.parametrize('partition', ['dev_eval', 'test'])
+@pytest.mark.parametrize(('fault', 'message'), [
+    ('duplicate', 'Duplicate prediction key'),
+    ('substitution', 'Customer ID/label alignment mismatch'),
+    ('partition', 'Prediction partition mismatch'),
+    ('label', 'Customer ID/label alignment mismatch'),
+    ('panel', 'Evaluation panel or row count mismatch'),
+])
+def test_evaluate_rejects_corrupt_prediction_table_before_bootstrap_or_save(
+        synthetic, tmp_path, monkeypatch, partition, fault, message):
+    inputs, roles = synthetic
+    if partition == 'dev_eval':
+        inputs = (batch.BatchConfig.read('configs/rehearsal-v06.json'), *inputs[1:])
+        record = None
+    else:
+        record = authorization(batch.plan(*inputs, tmp_path/'plan'), 'evaluate_test')
+        record['model_manifest_sha256'] = 'synthetic-models'
+    prepared = batch.prepare(*inputs)
+    draws = {seed: batch.bootstrap(prepared.pool, seed) for seed in inputs[0].seeds}
+    monkeypatch.setattr(batch, 'model_package', lambda *_: (
+        {'manifest_sha256': 'synthetic-models'}, prepared.model_identities(draws)))
+    monkeypatch.setattr(batch, 'load_joblib', lambda *_: SimpleNamespace(named_steps={'preprocess': None}))
+    monkeypatch.setattr(batch, 'unknown_diagnostics', lambda *_: {})
+    monkeypatch.setattr(batch, 'read_variants', lambda *_: {
+        v: lambda x: np.full(len(x), .5) for v in ('raw', 'platt', 'isotonic')})
+    monkeypatch.setattr(batch, 'bootstrap_panels', lambda *_a, **_kw: pytest.fail('invalid table reached bootstrap'))
+    original_concat = pd.concat
+
+    def corrupt(objects, *args, **kwargs):
+        result = original_concat(objects, *args, **kwargs)
+        if {'p_default', 'row_id', 'partition'} <= set(result.columns):
+            if fault == 'duplicate':
+                result.loc[1, 'row_id'] = result.loc[0, 'row_id']
+            elif fault == 'substitution':
+                other = 'dev_eval' if partition == 'test' else 'test'
+                result.loc[0, 'row_id'] = roles[other].ID.iloc[0]
+            elif fault == 'partition':
+                result.loc[0, 'partition'] = 'dev_eval' if partition == 'test' else 'test'
+            elif fault == 'label':
+                result.loc[0, 'y_true'] = 1-result.loc[0, 'y_true']
+            else:
+                result = result[result.model.ne('lr')]
+        return result
+
+    monkeypatch.setattr(pd, 'concat', corrupt)
+    out = tmp_path/'eval'
+    with pytest.raises(ValueError, match=message):
+        batch.evaluate(*inputs, out, tmp_path/'models', partition, authorization=record)
+    assert not (out/'predictions.csv').exists()
+    assert not (out/'manifest.json').exists()
 
 
 def test_tampered_package_is_rejected_before_model_load(synthetic, tmp_path, monkeypatch):
