@@ -13,7 +13,7 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | PR #12 đã merge, owner nghiệm thu Item116, CLI batch Item123 đã diễn tập dev | [Thiết kế](EXPERIMENTAL_DESIGN.md), [hướng dẫn bàn giao](docs/main_run_guide.md). Chưa khóa preregistration hoặc mở main/test thật |
+| Quy trình thực nghiệm | Phương pháp v0.6 đã khóa nội bộ. Item116 đã nghiệm thu, Item123 đã diễn tập dev và merge PR #14 sau rà soát Neon medium | [Bản khóa](docs/PROTOCOL_LOCK.md), [thiết kế](EXPERIMENTAL_DESIGN.md), [hướng dẫn bàn giao](docs/main_run_guide.md). Main và test thật chưa được ủy quyền |
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md). 86 tests, 20.093 kiểm độc lập. Main 10 seeds và test cuối chưa chạy |
 | Kho mã GitHub mới | Kho riêng tư, pipeline dev v0.6 đã merge qua PR #12 | `nguyentrann0703/credit-default-reliability`. Bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 

@@ -10,7 +10,7 @@
 
 **Đặc tả:** [PROPOSAL.md](./PROPOSAL.md), bản Markdown độc lập chuyển nội dung từ dàn ý PDF 12 trang. Chủ sở hữu xác nhận dàn ý PDF đã được chủ sở hữu và giảng viên chốt; xác nhận này không có nghĩa giảng viên đã duyệt riêng mọi diễn giải trong Markdown. PDF gốc `02_Mo_ta.pdf` chỉ giữ cục bộ làm nguồn đối chiếu, không cần có trên GitHub để đọc bộ tài liệu. Các tham chiếu mục/trang PDF dưới đây ghi nguồn gốc yêu cầu; số mục tương ứng được giữ trong PROPOSAL.
 
-**Ngày lập:** 12/12/2026. **Cập nhật triển khai:** 14/12/2026. **Trạng thái:** có pipeline v0.4/CV570/kiểm dev theo ủy quyền, giữ pilot cũ và diagnostic đã review; main10 và test cuối chưa chạy. Xem [PROGRESS.md](./PROGRESS.md) để theo dõi bằng chứng tiến độ. Các checkbox nghiên cứu chưa được đánh dấu chỉ bởi hoàn tất implementation.
+**Ngày lập:** 12/12/2026. **Cập nhật triển khai:** 14/12/2026. **Trạng thái:** đã có audit/CV570 và kiểm dev; phương pháp v0.6 đã [khóa nội bộ](docs/PROTOCOL_LOCK.md), main10 và test cuối chưa được ủy quyền. Xem [PROGRESS.md](./PROGRESS.md) để theo dõi bằng chứng tiến độ. Các checkbox nghiên cứu chưa được đánh dấu chỉ bởi hoàn tất implementation.
 
 ## 1. Cách hiểu và sử dụng bản kế hoạch mới
 
@@ -107,7 +107,7 @@ Số thứ tự Table/Figure được giữ theo mô tả gốc. Table 1 ở ph�
 
 ## 4. Các chi tiết kỹ thuật cần ghi rõ trước giai đoạn tương ứng
 
-**[HỒ SƠ QUYẾT ĐỊNH]** Bảng dưới giữ danh mục K gốc. Owner đã duyệt K01–K13; diagnostic30/CV570/dev đã có ở v0.4. [Thiết kế v0.6](EXPERIMENTAL_DESIGN.md), owner Item120 ngày14/12/2026 sau CV/dev trước test: onehot sáu PAY và uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng từng subset model/onehot/weight đúng K04, cố định10seed. K06 đổi nhánh uniform đối chiếu cũ thành balanced, tối đa30 base fits riêng ngoài30 primary; calibrators độc lập, không reuse giữa weights, không SHAP phụ. [Bảng PAY](docs/pay_encoding_cv.md) giữ bytes/provenance; subset uniform95/balanced95 đều đã có trong570, không fit mới. K01/K02/K05/K07–K13/B128/E512/10permutations giữ nguyên; K11 chỉ rõ ghép cặp. PR #12 đã merge selector và kiểm dev v0.6. Chủ sở hữu đã nghiệm thu Item116 và giao Item123 [chuẩn bị bộ chạy và bàn giao](docs/main_run_guide.md). Preregistration, main và test thật chờ quyết định riêng. Trạng thái từng Task nghiên cứu xem PROGRESS.
+**[HỒ SƠ QUYẾT ĐỊNH]** Bảng dưới giữ danh mục K gốc. Owner đã duyệt K01–K13; diagnostic30/CV570/dev đã có ở v0.4. [Thiết kế v0.6](EXPERIMENTAL_DESIGN.md), owner Item120 ngày14/12/2026 sau CV/dev trước test: onehot sáu PAY và uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng từng subset model/onehot/weight đúng K04, cố định10seed. K06 đổi nhánh uniform đối chiếu cũ thành balanced, tối đa30 base fits riêng ngoài30 primary; calibrators độc lập, không reuse giữa weights, không SHAP phụ. [Bảng PAY](docs/pay_encoding_cv.md) giữ bytes/provenance; subset uniform95/balanced95 đều đã có trong570, không fit mới. K01/K02/K05/K07–K13/B128/E512/10permutations giữ nguyên; K11 chỉ rõ ghép cặp. PR #12 đã merge selector và kiểm dev v0.6. Chủ sở hữu đã nghiệm thu Item116. Item123 đã [diễn tập dev và chuẩn bị bàn giao](docs/main_run_guide.md), qua Neon medium review và merge PR #14. Phúc Lâm phụ trách huấn luyện/hiệu chuẩn, Đăng Khôi phụ trách SHAP/độ ổn định. Main và test thật chờ các quyết định ủy quyền riêng. Trạng thái từng Task nghiên cứu xem PROGRESS.
 
 | Mã | Cần xác định | Mốc cần hoàn tất | Điều kiện lựa chọn bám PDF |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Số thứ tự Table/Figure được giữ theo mô tả gốc. Table 1 ở ph�
 | K12 | Đơn vị đặc trưng sau mã hóa, cách gom và xử lý đồng hạng/Top-k | Trước độ ổn định thứ hạng | Cùng quy tắc; Top-5/10 hoặc điều chỉnh có lý do như §3.7 |
 | K13 | Đơn vị bất định, cách tính CI, cách tổng hợp các lần chạy | Trước phân tích chính | Có trung bình/SD và CI phù hợp cho §3.4; không coi các cặp độ ổn định dùng chung lần chạy là độc lập |
 
-**[TỔ CHỨC THỰC HIỆN]** Lưu quyết định tại `docs/experimental_protocol.md` với các cột: mã K, giá trị/cách làm được chọn, lý do, liên hệ mục PDF, người ghi nhận và ngày. Sau khi khóa để chạy chính, thay đổi phải có nhật ký và chỉ rõ cần chạy lại phần nào. Không dùng điểm tập kiểm tra để chọn phương án có kết quả thuận lợi.
+**[TỔ CHỨC THỰC HIỆN]** Xem hồ sơ quyết định tại [điểm vào quy trình thực nghiệm](docs/experimental_protocol.md). Mọi thay đổi sau khóa phải có amendment theo [bản khóa](docs/PROTOCOL_LOCK.md) và chỉ rõ phần cần chạy lại. Không dùng điểm tập kiểm tra để chọn phương án có kết quả thuận lợi.
 
 Không bắt buộc một cách xử lý duy nhất cho những gì PDF để mở. Bản kế hoạch vẫn quy định rõ **việc phải quyết định, thời điểm, ràng buộc và đầu ra**, thay vì điền thêm phương pháp chưa được thống nhất.
 

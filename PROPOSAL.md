@@ -148,7 +148,7 @@ Top-5 và Top-10 là dự kiến với 23 biến dự báo ban đầu. Điều c
 
 Ghi phần cứng/phần mềm, phiên bản Python, scikit-learn, XGBoost và SHAP; phương pháp chia dữ liệu, dò siêu tham số, seeds, hiệu chuẩn, tính SHAP, chỉ số, tổng hợp/so sánh; lưu toàn bộ mã và cấu hình để tái lập.
 
-**Quy trình thực nghiệm chưa khóa.** PLAN phân biệt yêu cầu đã có trong dàn ý, cách tổ chức thực hiện và K01–K13 còn mở: chia dữ liệu/vai trò; bảng seed; tiền xử lý; dò siêu tham số; dừng sớm; hiệu chuẩn; ECE; đối tượng/đầu ra SHAP; bộ giải thích; tập nền/tham chiếu; thay mẫu huấn luyện; ánh xạ đặc trưng/Top-k/đồng hạng; CI và tổng hợp. Không tự đặt 20 bootstrap, bắt buộc dừng sớm hoặc PermutationExplainer. Các quyết định sẽ được ghi trước giai đoạn liên quan, dựa trên audit và kiểm kỹ thuật, không dựa trên lựa chọn điểm tập kiểm tra thuận lợi.
+**Ghi chú triển khai ngày 14/12/2026.** Chủ sở hữu đã khóa nội bộ [thiết kế thực nghiệm v0.6](EXPERIMENTAL_DESIGN.md), gồm các quyết định K01–K13 mà dàn ý giao nhóm xác định. Bản khóa được ghi sau audit/CV/dev và trước main/test. Lô chính và chấm test chờ ủy quyền riêng. [Hồ sơ khóa](docs/PROTOCOL_LOCK.md).
 
 ## 4. Kết quả thực nghiệm và thảo luận
 
