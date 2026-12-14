@@ -42,7 +42,7 @@ body:
     id: acceptance
     attributes:
       label: Tiêu chí hoàn thành
-      description: Viết checklist có thể kiểm chứng và nêu cách kiểm từng đầu ra. Nếu có PR, đính kèm bằng chứng kiểm và chờ người khác phê duyệt trước khi merge.
+      description: Viết checklist có thể kiểm chứng và nêu cách kiểm từng đầu ra. Task chỉ hoàn thành sau khi PR có bằng chứng kiểm, được người khác phê duyệt và đã merge.
       placeholder: |
         - [ ] Xác nhận ... bằng cách ...
         - [ ] Cập nhật tài liệu hoặc bàn giao nếu liên quan.
