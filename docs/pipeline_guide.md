@@ -14,7 +14,7 @@ permutations, balanced không SHAP. Dev đầy đủ:12 base fits,24 calibrators
 ```sh
 PYTHONPATH=src .venv/bin/python -m credit_reliability.research_v06 select --config configs/dev-v06.json --data /path/to/uci_credit_default.xls --cv results/runs/cv-v04-20261214 --output results/runs/selection-v06-new.json
 PYTHONPATH=src .venv/bin/python -m credit_reliability.research_v06 dev --config configs/dev-v06.json --data /path/to/uci_credit_default.xls --selection results/runs/selection-v06-new.json --output results/runs/dev-v06-new
-.venv/bin/python scripts/verify_dev_v06.py --raw /path/to/uci_credit_default.xls --cv results/runs/cv-v04-20261214 --dev results/runs/dev-v06-new --report /path/to/private-report/verification.json
+PYTHONPATH=src .venv/bin/python scripts/verify_dev_v06.py --raw /path/to/uci_credit_default.xls --cv results/runs/cv-v04-20261214 --dev results/runs/dev-v06-new --report /path/to/private-report/verification.json
 .venv/bin/python -m pytest -q
 ```
 
@@ -49,6 +49,13 @@ lỗi giữa calibration ghi completion unknown để không giả số fit đã
 RSS là high-water toàn tiến trình macOS, timings từng model trong fit-records;
 không diễn giải RSS thành memory riêng từng estimator. Source phải clean committed
 trước real run; exporter/verifier sửa sau chạy phải ghi source riêng, không relabel.
+
+Lần kiểm thực14/12/2026: [evidence v0.6](../results/evidence/pipeline-v06-20261214/report.md),
+run `dev-v06-20261214`, measured source39f84e7, verifier-only correction b797133.
+77 tests và23.071 independent checks đạt;12 base/24 calibrators/6 SHAP,0 errors/
+warnings/retries/debug refits/CV mới; main/test vẫn đóng. Verifier cần `PYTHONPATH=src`
+để reload trusted calibrator classes; arithmetic độc lập promote float64 trước
+logit/mean B128. Bản sửa verifier không sửa artifacts hay đo lại dev.
 
 ## Tương thích lịch sử
 

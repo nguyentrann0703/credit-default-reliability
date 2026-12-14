@@ -13,11 +13,43 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Thiết kế v0.6: owner chốt onehot/uniform primary RQ1–RQ3, balanced bổ sung RQ1/RQ2; runtime/evidence vẫn v0.4, chưa khóa/đăng ký | [Thiết kế](EXPERIMENTAL_DESIGN.md), [phụ lục TRAIN-CV](docs/pay_encoding_cv.md); B128/E512/10 permutations giữ nguyên; main/test chưa mở |
-| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có pipeline v0.4, CV570 và kiểm dev full sizes; PR9 đã merge ở9530943 | 42 tests lịch sử; dev1101/1102/B128/E512/10 permutations và verifier độc lập; main10/test cuối chưa chạy; không phải kết quả RQ |
+| Quy trình thực nghiệm/preregistration | Thiết kế và driver dev v0.6 onehot/uniform primary, balanced bổ sung đã kiểm theo Item121; chưa khóa/đăng ký | [Thiết kế](EXPERIMENTAL_DESIGN.md), [evidence v0.6](results/evidence/pipeline-v06-20261214/report.md); B128/E512/10 permutations giữ nguyên; main/test chưa mở |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có CV570/dev v0.4 lịch sử và run dev v0.6 full sizes, chờ Neon medium review | 77 tests;23.071 independent checks;12 base/24 calibrators/6 SHAP,0 CV mới; main10/test cuối chưa chạy; không phải kết quả RQ |
 | Kho mã GitHub mới | Kho riêng tư; PR8 và PR9 đã merge, xác minh GitHub state ngày14/12 | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
-## Ghi nhận 14/12/2026 — Thiết kế v0.6 uniform chung primary, balanced bổ sung
+## Ghi nhận 14/12/2026 — Triển khai và kiểm dev v0.6 theo Item121
+
+**Đã làm:** nhánh mới từ main863cc061; config `*-v06.json`, artifacts-v3 và selector riêng
+kiểm raw/pool content/ordered IDs/folds/grid114/scores/570 checkpoint hashes và dependency bytes
+trước derive sáu model/onehot/weight winners. Indices8/32/32 uniform và9/33/33 balanced;
+giữ CV ID1065c0dc/source1da491c và toàn bộ evidence cũ,0 CV/diagnostic mới.
+
+**Đo thật:** source sạch `39f84e751825e51551d4bb2f356974afde4da4c1`, run `dev-v06-20261214`,
+dev1101/1102/pool17872/cal3000/dev3000, full B128/E512/10 permutations.12 base fits riêng,
+24 calibrators riêng,6 SHAP primary uniform,0 SHAP balanced/debug refits/errors/retries/warnings.
+Cùng ordered draw/draw_index/cal/dev IDs giữa weights; không reuse cross-weight.
+18 panels ghép chung1000 customer draws, explicit balanced−uniform deltas. Table5/6 và Figure2/3
+primary/supplemental tách riêng; Table7/8/Figure4/5/importance uniform only.
+
+**Kiểm:**76 tests trước dev,77 sau regression verifier;23.071 assertions độc lập,
+all1000 bootstrap draws/all18 panels/deltas, metrics/reliability/reload/SHAP/importance/stability/no-test.
+Metric error≤2,22e−16, reload≤1,11e−16, SHAP residual≤6,93e−11. Verifier đầu tiên dừng vì
+float32 arithmetic khi đọc XGB trực tiếp; adapter reload error0. Sửa riêng verifier ở
+`b79713316621f272680f75fb215ec0b431d2d022`, có RED→GREEN float32→float64, không sửa model/artifact
+hoặc fit lại.9 PNG thực đã xem;745 historical files local và70 tracked protected files không đổi byte.
+Elapsed267,083s, peak process RSS420429824bytes; CPU pools/n_jobs≤4, không đo RAM riêng từng estimator.
+
+**Đầu ra/giới hạn:** [evidence tổng hợp](results/evidence/pipeline-v06-20261214/report.md),
+[lệnh và hợp đồng](docs/pipeline_guide.md); customer artifacts ở ignored results/runs, external report/handoff
+tại `DSAI-pipeline-v06-20261214` trong Downloads/reports. Git chỉ aggregates/provenance;
+hai dev seeds không đủ kết luận RQ hoặc thay main≥5/10seeds; stability một cặp/model, jackknife SE=NA;
+bootstrap conditional dev, không test CI. Không đổi scientific design sau test; test chưa chấm.
+
+**Tiếp theo/người nhận:** coordinator tổ chức Neon medium review PR mới trước quyết định squash merge;
+implementer không approve/merge/pushmain. Item116/preregistration/main2101–2110/testfinal chưa mở;
+không đánh dấu toàn Task nghiên cứu hoàn tất từ lần chạy dev này.
+
+## Ghi nhận 14/12/2026 — Thiết kế v0.6 uniform chung primary, balanced bổ sung (trước Item121)
 
 **Owner Item120 duyệt:** onehot sáu PAY giữ nguyên, uniform (w=1) cho cả LR/tree/XGB primary RQ1–RQ3; balanced bổ sung RQ1/RQ2. Quyết định sau CV/dev trước test, không là preregistered trước development hoặc giảng viên duyệt riêng. Params tune riêng từng subset model/onehot/weight bằng K04 từ saved570, cố định10seed; không chọn weight riêng mỗi model bằng AUC/AP. Cùng draw/calibration/dev-or-test IDs/model seed; fit/calibrator độc lập từng nhánh dù params trùng, không SHAP phụ/hybrid10seed. 30 primary base fits, tối đa30 supplemental riêng, mỗi basefit hai calibrators trên calibration3000 uniform/natural prevalence; không đổi splits/prior correction/threshold tuning/SMOTE.
 

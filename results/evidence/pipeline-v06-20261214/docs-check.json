@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "markdown_files": 8,
+  "local_links": 94,
+  "rectangular_markdown_tables": 11,
+  "strict_json_files": 14,
+  "rectangular_safe_csv_files": 13,
+  "old_hashes_unchanged": 745,
+  "figures_viewed": 9,
+  "publisher_compliance_not_claimed": true,
+  "diff_check": true,
+  "gfm_rendered_and_read": 8,
+  "browser_page_id": "d2c8372e-6976-4e92-ba72-435ec3f430e0",
+  "unchanged_K_sections": [
+    "K01",
+    "K02",
+    "K05",
+    "K07",
+    "K08",
+    "K09",
+    "K10",
+    "K11",
+    "K12",
+    "K13"
+  ]
+}

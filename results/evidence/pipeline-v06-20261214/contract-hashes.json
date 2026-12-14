@@ -1,0 +1,7 @@
+{
+  "configs/experiment-v06.json": "2a785bc481aa4280ae9d4285176bb59c16023017f26d0dde2526a2f9318f6838",
+  "configs/dev-v06.json": "e181dac9b416dcd808f1fec9f0668f4a912ae9570190d32b0d106a3dd2c5e6bf",
+  "schemas/artifacts-v3.json": "38b9dc6bb7e074363257c88089cbfbeeb2232cd86bb49f3c1cba8e26de33b09d",
+  "requirements.lock": "4a13b50496b6fdab8e0a7d5815ce2aabd31b120777ec62f27df5cc9639dc705f",
+  "scripts/verify_dev_v06.py": "607cb36657a290a1b73a8be79bd113888fd9f47d6917fe1e0bdfda63c6977f3a"
+}

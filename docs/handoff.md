@@ -1,6 +1,6 @@
 # Bàn giao nhóm — đã chuẩn bị, chưa gửi
 
-**Thiết kế v0.6, 14/12/2026 (owner Item120):** onehot sáu PAY + uniform primary chung đủ RQ1–RQ3; balanced bổ sung RQ1/RQ2, params tune riêng theo K04 trong mỗi model/onehot/weight từ saved570 và cố định10seed. Cùng train draw/calibration/dev-or-test IDs/model seed; không reuse model/calibrator giữa weights, không SHAP phụ/hybrid10seed. Tối đa30 balanced base fits riêng ngoài30 primary, hai calibrators/basefit. Quyết định sau CV/dev trước test, không claim preregistered trước development hoặc giảng viên duyệt riêng. [Bảng PAY TRAIN-CV](pay_encoding_cv.md) giữ bytes/provenance; selected/uniform artifacts bên dưới là v0.4 lịch sử, không relabel thành v0.6. Cần PR selector/reuse selection và kiểm dev mới; code/config vẫn v0.4, main CLI chưa có. Item116/preregistration/main/test là bước riêng chưa mở. B128/E512/10permutations và23 đơn vị SHAP giữ nguyên.
+**Thiết kế v0.6, 14/12/2026 (owner Item120):** onehot sáu PAY + uniform primary chung đủ RQ1–RQ3; balanced bổ sung RQ1/RQ2, params tune riêng theo K04 trong mỗi model/onehot/weight từ saved570 và cố định10seed. Cùng train draw/calibration/dev-or-test IDs/model seed; không reuse model/calibrator giữa weights, không SHAP phụ/hybrid10seed. Tối đa30 balanced base fits riêng ngoài30 primary, hai calibrators/basefit. Quyết định sau CV/dev trước test, không claim preregistered trước development hoặc giảng viên duyệt riêng. [Bảng PAY TRAIN-CV](pay_encoding_cv.md) giữ bytes/provenance; selected/uniform artifacts bên dưới là v0.4 lịch sử, không relabel thành v0.6. Selector/config/schema/dev v0.6 riêng đã triển khai theo Item121 và kiểm đủ hai seeds; xem evidence v0.6 bên dưới. Main CLI chưa có. Item116/preregistration/main/test là bước riêng chưa mở. B128/E512/10permutations và23 đơn vị SHAP giữ nguyên.
 
 Chưa được cung cấp tên thành viên. Các phân vai này là đề xuất để điều phối viên
 xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai thành viên.
@@ -26,9 +26,9 @@ Version1 pilot được giữ, version2 thêm branch/flags/NA và mapping rõ, k
 
 | Vai trò | Đối chiếu PLAN | Đầu vào / phụ thuộc | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; giữ B128/E512/10 permutations đã duyệt; giữ diagnostic v0.4 đã review, bố trí PR selector/reuse selection + kiểm dev v0.6 và nghiệm thu Item116, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
-| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/lưới giữ nguyên; thiết kế v0.6 onehot/uniform primary và balanced bổ sung, runtime v0.4 cần PR riêng | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
-| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP giữ nguyên B128/E512/10 permutations, chỉ primary onehot/uniform v0.6; runtime v0.4 cần PR riêng | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
+| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; giữ B128/E512/10 permutations đã duyệt; giữ diagnostic v0.4 đã review, bố trí Neon medium review implementation/evidence dev v0.6 và nghiệm thu Item116, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
+| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/lưới giữ nguyên; thiết kế v0.6 onehot/uniform primary và balanced bổ sung, runtime dev v0.6 đã kiểm, main chưa mở | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
+| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP giữ nguyên B128/E512/10 permutations, chỉ primary onehot/uniform v0.6; runtime dev v0.6 đã kiểm, main chưa mở | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
 | Điều phối viên + hai thành viên | Task 10B–12, sau khi được cho phép chạy chính trong tương lai | Sản phẩm lưu từ A/B đã rà soát, 10 seeds chính theo thiết kế hiện hành, tài liệu nghiên cứu | Tái tạo bảng/hình và nguồn gốc lần chạy→khách hàng→chỉ số; rà soát nhận định khoa học và bất định. Không tuyên bố mô hình thắng từ pilot. |
 
 Giao diện nằm trong [artifacts.json](../schemas/artifacts.json), kèm
@@ -44,7 +44,33 @@ Thành viên A nhận selection/models/calibrators đã lưu, kiểm nguồn và
 test cuối vẫn cần quyết định riêng sau giai đoạn 6. Thành viên B dùng SHAP/stability v0.4 với B128/E512/10 permutations đã duyệt;
 SE jackknife chỉ thăm dò, chưa có thiết kế CI stability 95%. Giữ phiên bản cấu trúc dữ liệu hoặc chuyển đổi rõ các phần sử dụng nếu giao diện thay đổi.
 
-## Hợp đồng local cần triển khai trước main v0.6
+## Bàn giao kiểm dev v0.6 — Item121
+
+[Evidence tổng hợp](../results/evidence/pipeline-v06-20261214/report.md): source selection/dev/exporter
+`39f84e751825e51551d4bb2f356974afde4da4c1`, verifier sửa riêng ở
+`b79713316621f272680f75fb215ec0b431d2d022`; CV giữ measured source1da491c và ID1065c0dc.
+Config `configs/dev-v06.json`/`experiment-v06.json`, schema `artifacts-v3.json`;
+uniform/onehot indices8/32/32, balanced/onehot9/33/33, params/IDs từ saved570 có kiểm.
+Không CV mới; hai branches fit/calibrate riêng, cùng ordered draw/cal/dev IDs.
+
+Run ignored `results/runs/dev-v06-20261214`: seeds1101/1102, fullpool17872/cal3000/dev3000,
+B128/E512/10 permutations,12 base fits/24 calibrators/6 uniform SHAP,0 balanced SHAP,
+0 debug fits/errors/retries/warnings.1000 customer draws ghép chung18 panels,
+explicit balanced−uniform deltas.77 tests,23.071 independent checks đạt;9 actual PNGs đã xem.
+Nguồn XLS chỉ đọc, customer IDs/predictions/phi/joblib ignored; Git chỉ aggregate/provenance.
+
+Coordinator nhận PR để Neon medium review; chưa tự approve/merge hoặc nghiệm thu Item116.
+Main CLI/preregistration/2101–2110/testfinal chưa mở. Hai dev seeds chỉ mô tả,
+jackknife SE=NA, bootstrap có điều kiện trên models đã fit. Hướng dẫn lệnh và resume ở
+[pipeline guide](pipeline_guide.md); report/handoff ngoài repo tại
+`/Users/nguyentran0703/Downloads/reports/DSAI-pipeline-v06-20261214/` ghi actual PR/base/head.
+
+Minor review v0.4: M1 config reuse được giải quyết bằng transform có kiểm provenance,
+future main/legend riêng; M2 chặn incomplete/failure/tmp trước resume, không debug refits;
+M3 defensive jackknife/hybrid scaler metadata giữ backlog vì v0.6 chỉ onehot và caller groupby model;
+M4 verifier mới kiểm duplicate JSON/checkpoint hashes/reload/SHAP/stability. Giữ verifier/evidence v0.4 nguyên byte.
+
+## Hợp đồng local trước main v0.6 — dev đã kiểm, main chưa triển khai
 
 Phân vai theo chức năng, có thể giao cho hai bạn; không bắt buộc ánh xạ sáu tác
 giả vào ba vai trò. Người rà soát phải khác người viết. Điều phối viên tổ chức
@@ -67,7 +93,7 @@ review; lần sửa này không gửi phân công hoặc tự phê duyệt/merge
   căn hàng và SHAP cộng tính <=1e-5. Nếu khác môi trường không đạt thì dừng và
   ghi nguyên nhân, không tự dùng test để debug. Hợp đồng này đã kiểm trong dev, chưa mở main/test.
 
-RQ2 main dùng pipelines onehot/uniform, params tune riêng từng họ; balanced bổ sung tune riêng từ saved CV theo K04 và cố định10seed. Cùng draw/calibration/evaluation IDs; từng nhánh fit estimator và hai calibrators độc lập, không reuse giữa weights dù params trùng. Báo raw/Platt/isotonic ROC-AUC/AP/Brier/ECE tách nhánh, tối đa30 balanced base fits ngoài30 primary; 60 primary và tối đa60 supplemental calibrator fits. B chỉ SHAP primary uniform. Schema v2 hiện có thuộc runtime v0.4; phải kiểm/migrate consumers và branch semantics v0.6 trước main. Ba refit debug/devSHAP lịch sử không phải30 bootstrap main.
+RQ2 main dùng pipelines onehot/uniform, params tune riêng từng họ; balanced bổ sung tune riêng từ saved CV theo K04 và cố định10seed. Cùng draw/calibration/evaluation IDs; từng nhánh fit estimator và hai calibrators độc lập, không reuse giữa weights dù params trùng. Báo raw/Platt/isotonic ROC-AUC/AP/Brier/ECE tách nhánh, tối đa30 balanced base fits ngoài30 primary; 60 primary và tối đa60 supplemental calibrator fits. B chỉ SHAP primary uniform. Schema v2 giữ nguyên cho v0.4; artifacts-v3 dùng uniform primary/balanced supplemental cho dev v0.6 đã kiểm, cần kiểm consumers riêng trước main. Ba refit debug/devSHAP lịch sử không phải30 bootstrap main.
 
 B xuất theo K12: fixed Top5/10 chính cùng S_k+ exact-zero phụ, flags zero,
 nonzero/constant/undefined, NA reasons, valid pair counts. A/B giữ metric từng

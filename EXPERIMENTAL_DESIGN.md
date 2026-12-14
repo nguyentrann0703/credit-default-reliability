@@ -2,7 +2,7 @@
 
 **Ngày 14/12/2026, owner Item120 duyệt uniform chung (w=1) làm primary RQ1–RQ3 và balanced bổ sung RQ1/RQ2 trên cùng onehot sáu PAY.** Quyết định tiếp nối onehot chung ở LinkedItem119/PR10, sau khi đã xem CV/dev, trước test; không phải preregistered trước dữ liệu phát triển và không suy ra giảng viên duyệt riêng chi tiết. Không chọn weight riêng mỗi họ bằng AUC/AP.
 
-Phạm vi bám [đề cương đã duyệt](PROPOSAL.md); K01/K02/K05/K07–K13, ba họ/lưới, 23 đơn vị SHAP, B128/E512/10 lượt hoán vị giữ nguyên (K11 chỉ làm rõ ghép cặp nhánh). Owner đã duyệt K01–K13 ngày 13/12/2026. Diagnostic30 đã chạy/review; CV570 và dev đã đo là **v0.4 lịch sử**, giữ nguyên bytes. [configs/experiment.json](configs/experiment.json) và code/driver chỉ chấp nhận v0.4, chưa triển khai selector/nhánh v0.6. Cần PR triển khai selector và tái sử dụng selection từ saved CV, kiểm dev mới theo ủy quyền; main CLI chưa có. Owner nghiệm thu Item116, khóa preregistration, main2101–2110 và test cuối là bước riêng, chưa được bật bởi việc chốt thiết kế.
+Phạm vi bám [đề cương đã duyệt](PROPOSAL.md); K01/K02/K05/K07–K13, ba họ/lưới, 23 đơn vị SHAP, B128/E512/10 lượt hoán vị giữ nguyên (K11 chỉ làm rõ ghép cặp nhánh). Owner đã duyệt K01–K13 ngày 13/12/2026. Diagnostic30 đã chạy/review; CV570 và dev cũ là **v0.4 lịch sử**, giữ nguyên bytes. [configs/experiment.json](configs/experiment.json) giữ nguyên v0.4. Item121 đã triển khai config/schema/selector/dev v0.6 riêng và kiểm hai seeds1101/1102; [evidence](results/evidence/pipeline-v06-20261214/report.md) ghi source và kiểm tương thích saved570,0 CV mới. Đang chờ Neon medium review; main CLI chưa có. Owner nghiệm thu Item116, khóa preregistration, main2101–2110 và test cuối là bước riêng, chưa được bật bởi việc chốt thiết kế.
 
 ## Phạm vi và câu hỏi nghiên cứu
 
@@ -112,7 +112,7 @@ Trong phạm vi lựa chọn đã xác định, lấy tất cả candidates có 
 
 #### Cấu hình thiết kế dự kiến từ saved TRAIN-CV — chưa là main results
 
-Sáu lựa chọn dưới đây áp K04 riêng mỗi subset, đã đối chiếu độc lập với saved fold scores và bảng PAY; không dùng điểm dev. Nguồn measured CV `1da491c2226c5a5f52ec52ebf947bb7e792e4278`, registry phụ lục `953094368f34dd084bc4f25ce49c4f3e007ddc16`; [candidate summaries](results/evidence/pipeline-v04-20261214/cv-candidates.json), [fold scores](results/evidence/pipeline-v04-20261214/cv-fold-scores.csv), [12 conditions/IDs/params](results/evidence/pay-encoding-cv-20261214/conditions.csv). Index là index gốc trong từng họ, không đánh số lại. Runtime selection vẫn v0.4, chưa xuất selection v0.6 có thể chạy.
+Sáu lựa chọn dưới đây áp K04 riêng mỗi subset, đã đối chiếu độc lập với saved fold scores và bảng PAY; không dùng điểm dev. Nguồn measured CV `1da491c2226c5a5f52ec52ebf947bb7e792e4278`, registry phụ lục `953094368f34dd084bc4f25ce49c4f3e007ddc16`; [candidate summaries](results/evidence/pipeline-v04-20261214/cv-candidates.json), [fold scores](results/evidence/pipeline-v04-20261214/cv-fold-scores.csv), [12 conditions/IDs/params](results/evidence/pay-encoding-cv-20261214/conditions.csv). Index là index gốc trong từng họ, không đánh số lại. Selection v0.6 đã được derive và kiểm dev theo Item121; các giá trị ở bảng này vẫn là TRAIN-CV, không là main results.
 
 | Vai trò / weight | Họ | Index | Params | Candidate ID đầy đủ |
 |---|---|---:|---|---|
@@ -256,7 +256,7 @@ cặp hợp lệ khác 45/36 danh định.
 - **Pilot kiểm tra pipeline** dùng hai seed 1101/1102, các tập train/calibration/dev_eval cỡ 1.200/800/240, B/E = 8/16 và một lượt hoán vị. Sáu lần huấn luyện dùng cấu hình cố định: LR C = 1, cây sâu 3 với ít nhất 20 khách mỗi lá, XGBoost sâu 2 với tốc độ học 0,1 và 30 cây. Ba phiên bản xác suất đã chạy trên dữ liệu phát triển.
 - **Benchmark một seed trên CPU (lịch sử)** dùng B/E = 32/128 và năm lượt hoán vị, cung cấp thời gian chạy cho một cấu hình. Kiểm độ nhạy tiếp theo và quyết định B128/E512/10 lượt hoán vị đã được ghi ở K09–K10 và [nhật ký](PROGRESS.md).
 - **Hồ sơ trùng đặc trưng.** Phân tích chính dùng phân hoạch K01 và giữ các ID khác nhau. Diagnostic chia nhóm trong train_pool đã được owner giao bổ sung; xem mục dưới. Audit đã thấy **15 nhóm hồ sơ** chung train/test, không phải số khách: chưa có căn cứ gọi đó là 15/6.000 khách hay 0,25% khách. Giới hạn cross-role vẫn còn, không chuyển khách test vào train hoặc dùng nhãn test để thiết kế.
-- **Trước khi chạy chính**, triển khai selector/reuse saved CV selection v0.6 và kiểm dev mới theo ủy quyền, đối chiếu branches/params/draws/calibrators/budget với thiết kế; giữ recipe/hash B/E đã duyệt và diagnostic đã review. Item116, khóa preregistration, chạy chính, test cuối và tổng quan 15–25 bài cho Task 2 còn ở phía trước. Không cần CV mới để chọn sáu params từ saved scores; dev cũ không nghiệm thu thay cho pipelines v0.6.
+- **Trước khi chạy chính**, review độc lập selector/reuse saved CV selection v0.6 và evidence dev mới theo Item121, đối chiếu branches/params/draws/calibrators/budget với thiết kế; giữ recipe/hash B/E đã duyệt và diagnostic đã review. Item116, khóa preregistration, chạy chính, test cuối và tổng quan 15–25 bài cho Task 2 còn ở phía trước. Không cần CV mới để chọn sáu params từ saved scores; dev cũ không nghiệm thu thay cho pipelines v0.6.
 
 ## Diagnostic hồ sơ trùng trong phát triển — đặc tả v0.4
 
@@ -321,7 +321,7 @@ aggregation đúng và outcome report bất kể điểm. Lưu assignments/check
 
 ## Lịch sử quyết định
 
-Các dòng v0.1–v0.5 và đặc tả diagnostic v0.4 ở trên giữ trạng thái tại thời điểm lịch sử (kể cả tên uniform supplement trong budget cũ); thiết kế hiện hành v0.6, implementation vẫn v0.4.
+Các dòng v0.1–v0.5 và đặc tả diagnostic v0.4 ở trên giữ trạng thái tại thời điểm lịch sử (kể cả tên uniform supplement trong budget cũ); thiết kế hiện hành v0.6; implementation dev mới theo Item121 có evidence riêng, không đổi nhãn lịch sử.
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
