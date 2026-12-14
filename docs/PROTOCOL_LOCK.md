@@ -37,8 +37,10 @@ cùng hash; SHA của commit sau squash có thể khác.
 `spec_sha256` băm object spec và `config_sha256` băm object config đã đọc
 kèm spec theo API, bằng SHA256 của JSON chuẩn hóa bởi `object_hash`.
 `selection_sha256` dùng cùng API và bỏ trường đường dẫn cục bộ
-`cv_directory`. `code_sha256` băm bảng hash các tệp nguồn và môi trường
-theo `provenance`. Các mã `ordered_id_sha256` băm dãy ID theo thứ tự
+`cv_directory`. `code_sha256` băm bảng SHA256 của `src/**/*.py`,
+`requirements.lock` và `pyproject.toml` (`source_files` trong `provenance`).
+`python` và `versions` là các trường riêng trong `bindings`. `platform`
+nằm trong `provenance`. Các mã `ordered_id_sha256` băm dãy ID theo thứ tự
 dưới dạng bytes `<i8` C-order. Bản ghi chỉ mang hash, không mang dãy ID.
 
 Trước bàn giao, A và B dùng commit sạch đã merge bản khóa, XLS chỉ đọc, CV570
