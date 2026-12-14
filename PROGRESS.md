@@ -17,6 +17,26 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md). 86 tests, 20.093 kiểm độc lập. Main 10 seeds và test cuối chưa chạy |
 | Kho mã GitHub mới | Kho riêng tư, pipeline dev v0.6 đã merge qua PR #12 | `nguyentrann0703/credit-default-reliability`. Bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
+## Ghi nhận 14/12/2026 — Khóa nội bộ phương pháp v0.6
+
+Chủ sở hữu xác nhận trực tiếp trong chat và phân công Phúc Lâm (A) huấn luyện,
+hiệu chuẩn và bàn giao nguyên gói models. Đăng Khôi (B) dùng đúng gói A để
+chạy SHAP raw uniform và tính độ ổn định. Chủ sở hữu giữ quyết định chấm test
+và tổng hợp. Item116 đã nghiệm thu. Neon medium đã rà soát và kiểm lại ba Minor
+của Item123. PR #14 đã squash merge thành `1dd6098901bf61c97adf9f81920f89e1411c7817`.
+
+[Bản khóa nội bộ](docs/PROTOCOL_LOCK.md) lập lúc `2026-12-14T16:30:46+07:00`
+sau audit/CV/dev và trước main/test. Plan-only tại commit sạch
+`808d1649242c0a38b2ba739b2203020a86b0ef29` đối chiếu XLS, saved CV570,
+selection, phiên bản môi trường, thiết kế, cấu hình và hash ID theo thứ tự.
+Draft và bằng chứng tại mốc diễn tập giữ trạng thái lịch sử. Lượt này có
+0 fit/refit, 0 hiệu chuẩn, 0 dự báo, 0 SHAP, 0 CV/diagnostic và không chấm test.
+Hồ sơ khóa có `actions: []`; main 2101–2110 và test 6.000 khách chưa được ủy quyền.
+
+**Tiếp theo:** PR bản khóa chờ rà soát độc lập, merge và đối chiếu bindings tại
+merge commit trước khi hoàn tất bàn giao. Related Work 15–25 bài và Table 2
+vẫn mở.
+
 ## Ghi nhận 14/12/2026 — Chuẩn bị bộ chạy chính và bàn giao Item123
 
 Chủ sở hữu đã nghiệm thu dev Item116 sau PR #12. Item123 sửa bốn điểm Minor từ Neon medium review PR #12 và tách CLI thành `plan`, `train`, `explain`, `evaluate`, `report`. Gói A lưu model/calibrators và ordered draws, gói B kiểm manifest từ A trước khi giải thích uniform. Đánh giá test tương lai cần ủy quyền riêng ràng buộc đúng manifest A.
