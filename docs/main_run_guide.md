@@ -4,21 +4,27 @@ Người nhận là **Đăng Khôi** và **Phúc Lâm**. Chủ sở hữu sẽ p
 
 ## Chuẩn bị trên máy cục bộ
 
-Checkout commit đã được rà soát trong PR Item123. Giữ lịch sử Git đầy đủ để đối chiếu blob tại hai commit CV/design. Dùng cùng Python 3.11.15 và lock package trên cả hai máy. Môi trường đã kiểm là macOS arm64, lệnh dùng shell POSIX và khóa tệp POSIX.
+Checkout commit đã được rà soát trong PR Item123. Giữ lịch sử Git đầy đủ để đối chiếu blob tại hai commit CV/design. Dùng cùng Python 3.11.15 và lock package trên cả hai máy. Môi trường đã kiểm là macOS arm64. Các lệnh dưới đây dùng Bash hoặc Zsh và công cụ dùng khóa tệp POSIX.
 
 ```sh
 uv venv --python 3.11.15 .venv
 uv pip install --python .venv/bin/python -r requirements.lock
 export PYTHONPATH=src
-export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 VECLIB_MAXIMUM_THREADS=4 NUMEXPR_NUM_THREADS=4
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+export VECLIB_MAXIMUM_THREADS=4 NUMEXPR_NUM_THREADS=4
 mkdir -p data/raw results/runs
 ```
 
 Nếu đã có XLS chính thức, dùng trực tiếp tệp đó ở chế độ chỉ đọc. Nếu cần tải, lưu ZIP và giải nén sang tệp mới theo [bản kê UCI](../data/manifest.json).
 
 ```sh
-curl --fail --location 'https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip' --output data/raw/uci-credit-default.zip
-test ! -e data/raw/uci_credit_default.xls && unzip -p data/raw/uci-credit-default.zip 'default of credit card clients.xls' > data/raw/uci_credit_default.xls
+curl --fail --location \
+  'https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip' \
+  --output data/raw/uci-credit-default.zip
+if test ! -e data/raw/uci_credit_default.xls; then
+  unzip -p data/raw/uci-credit-default.zip 'default of credit card clients.xls' \
+    > data/raw/uci_credit_default.xls
+fi
 shasum -a 256 data/raw/uci_credit_default.xls
 ```
 
@@ -40,7 +46,7 @@ batch plan "${inputs[@]}" --output "$RUN/plan"
 
 ## Sau khi chủ sở hữu khóa protocol
 
-Chủ sở hữu xác nhận `bindings` của draft tại checkout đã review. File JSON ủy quyền cục bộ lấy nguyên đối tượng `bindings` từ draft. Khi đã quyết định thực thi, ghi `status: "approved"`, `protocol_status: "locked"`, `approved_by` là người xác nhận, `approved_at` theo ISO-8601 có múi giờ và `actions: ["train", "explain"]`. Đây là bản ghi quyết định của nhóm. Lệnh `plan` chỉ tạo draft. Lưu bản ghi tại `$RUN/main-authorization.json`; giữ đường dẫn này ngoài Git.
+Chủ sở hữu xác nhận `bindings` của draft tại checkout đã review. File JSON ủy quyền cục bộ lấy nguyên đối tượng `bindings` từ draft. Khi đã quyết định thực thi, ghi `status: "approved"`, `protocol_status: "locked"`, `approved_by` là người xác nhận, `approved_at` theo ISO-8601 có múi giờ và `actions: ["train", "explain"]`. Giữ nguyên config main. Lưu bản ghi quyết định tại `$RUN/main-authorization.json` ngoài Git.
 
 ### A · Huấn luyện và hiệu chuẩn
 
@@ -48,7 +54,7 @@ Chủ sở hữu xác nhận `bindings` của draft tại checkout đã review. 
 batch train "${inputs[@]}" --authorization "$RUN/main-authorization.json" --output "$RUN/models"
 ```
 
-A chuyển nguyên thư mục `models/` cho B theo kênh lưu trữ riêng được nhóm chọn, cùng giá trị `manifest_sha256` của `models/manifest.json`, commit mã nguồn, config và selection đã dùng. Gói gồm pipeline đã fit, hai calibrators riêng mỗi fit, `fit-records.json`, dữ liệu tiền xử lý, file lượt rút và ID theo thứ tự cục bộ. Một lượt rút theo seed dùng chung cho sáu fit. Kỳ vọng main có 30 base uniform, 30 base balanced, 120 calibrators trên calibration 3.000 khách với tỷ lệ tự nhiên. Kiểm `reload_max_error ≤ 1e-12` trên dev_eval, kế toán attempts và số CV mới bằng 0. Stage này dùng dev_eval để kiểm reload.
+A chuyển nguyên thư mục `models/` cho B theo kênh lưu trữ riêng được nhóm chọn, cùng giá trị `manifest_sha256` của `models/manifest.json`, commit mã nguồn, config và selection đã dùng. Gói gồm pipeline đã fit, hai calibrators riêng mỗi fit, `fit-records.json`, dữ liệu tiền xử lý và `ordered-ids-private.json`. Trong `draws-private.npz`, mỗi khóa là seed, mỗi vị trí mảng là `draw_index` theo thứ tự dùng chung cho sáu fit. Kỳ vọng main có 30 base uniform, 30 base balanced, 120 calibrators trên calibration 3.000 khách với tỷ lệ tự nhiên. Kiểm `reload_max_error ≤ 1e-12` trên dev_eval, kế toán attempts và số CV mới bằng 0.
 
 ### B · SHAP và độ ổn định
 
@@ -75,4 +81,4 @@ batch report "${inputs[@]}" --models "$RUN/models" --explanations "$RUN/explanat
 - Gọi lại cùng lệnh train/explain để dùng lại checkpoint hoàn chỉnh nếu quá trình ngắt giữa hai checkpoint. `new_*` và `reused_*` trong manifest cho biết công việc ở lượt hoàn thành gói, `base_fit_attempts` là cộng dồn của các checkpoint trong gói. Nếu manifest hoàn chỉnh đã có, gọi lại chỉ kiểm và trả về bản cũ.
 - Nếu có `failure.json`, payload thiếu/thừa, mã nguồn hoặc môi trường khác, giữ thư mục lỗi và log để chẩn đoán. Sau khi xử lý, dùng run ID mới. Evaluate/report dở cần output mới. Giữ nguồn đã khóa và quyết định test tương ứng. Không xóa tệp để qua kiểm hay thay gói test khi đã xem kết quả.
 - XLS/ZIP, joblib, phi, ID khách hàng và predictions chỉ lưu cục bộ trong đường dẫn ignore. Git chỉ nhận bảng tổng hợp thích hợp và provenance đã rà soát. Mọi ảnh dùng dữ liệu từng khách cần được rà soát trước khi chia sẻ.
-- Để diễn tập trên dev, dùng `CFG=configs/rehearsal-v06.json`, run ID riêng, cập nhật mảng `inputs`, bỏ cả hai đối số `--authorization` và chỉ dùng `--partition dev_eval`. Kỳ vọng 12 base, 24 calibrators, 6 SHAP uniform và một cặp/mô hình. Đọc nhãn development_only và báo cáo riêng với kết quả chính.
+- Để diễn tập trên dev, dùng `CFG=configs/rehearsal-v06.json`, run ID riêng, cập nhật mảng `inputs`, bỏ các đối số `--authorization` và chỉ dùng `--partition dev_eval`. Kỳ vọng 12 base, 24 calibrators, 6 SHAP uniform và một cặp/mô hình. Đọc nhãn development_only và báo cáo riêng với kết quả chính.

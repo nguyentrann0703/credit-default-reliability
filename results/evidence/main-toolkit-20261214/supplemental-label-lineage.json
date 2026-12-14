@@ -1,0 +1,28 @@
+{
+  "scope": "development_only",
+  "correction": "Figure 2 now cites Supplemental Table 5",
+  "original_run": "dev-v06-20261214",
+  "original_measured_commit": "39f84e751825e51551d4bb2f356974afde4da4c1",
+  "original_manifest_file_sha256": "b65432f4d37ca2b16b6dded2dbd3c868456b5ecf558ad3831d6f6e6272d7eed9",
+  "original_predictions_sha256": "2cf476d746fcfab12cea1490516eb98d33dc7129de5f96c229c0a4f904490000",
+  "numeric_curve_grid_sha256": "2a64d935c67a004eabb863e99c3d518d68c4d2ebaf9ce882ddce5405a1803c95",
+  "numeric_grid_byte_equal": true,
+  "exporter_commit": "14655d8b9c7a9cee516f09b2d58f3d958b3b9de7",
+  "exporter_sha256": "5fafe43e52fa6af06c89ece4387f4582fd9aea467261346bef807cb2b36e2579",
+  "correction_script_sha256": "b8cdf596c29754111a16a8c54e36603773b3f91b18b9d995e7510fb8acbd1a0d",
+  "original_exporter_sha256": "c6d9cc417db96cc7d1a55249bac35e200a01879caac7322888f7676756c9d988",
+  "figures": {
+    "supplemental-figure2.png": {
+      "original_sha256": "2e90348424309b13c8aa7e555ac09616a60f54784e0924b1279e0eec540cc075",
+      "corrected_sha256": "8930562473f41cf10907ec4a661b444955034396b128c4f376b5a8c8d91181ed"
+    },
+    "supplemental-figure2.svg": {
+      "original_sha256": "3a76f76c769356ac57828d85a75ddccb709b42a79ee626166e812a1f01ebb517",
+      "corrected_sha256": "10cf0bc1f4abed42299d39b5a6e4d7321dc893c2aa2bbfd065de187c858ba266"
+    }
+  },
+  "new_fits": 0,
+  "new_predictions": 0,
+  "new_shap_runs": 0,
+  "test_scored": false
+}

@@ -1,0 +1,214 @@
+{
+  "status": "verified",
+  "assertions": 20093,
+  "errors": {
+    "metric": 2.220446049250313e-16,
+    "reload": 1.1102230246251565e-16,
+    "shap_additivity": 6.931151486089249e-11
+  },
+  "source_commit": "14655d8b9c7a9cee516f09b2d58f3d958b3b9de7",
+  "test_scored": false,
+  "test_predict_calls": 0,
+  "verification_new_fits": 0,
+  "verification_reload_partitions": [
+    "dev_eval",
+    "B",
+    "E"
+  ],
+  "evaluation_rows": 108000,
+  "bootstrap_draws": 1000,
+  "panels": 18,
+  "stage_manifest_sha256": {
+    "train": "2cd1fa93c1bde8e706f2281461aef4e8fe5a203ca0dbd788161ae357357cbf85",
+    "explain": "6ed32c01d4ae3fb79949d282b4277a5633a12e3477689810e9f3414854fea89b",
+    "evaluate": "f570410367f62a26cdd287122b3adee1dc35ef9c9628b9ba7e9b1c360074a158",
+    "report": "2537049d95a4a0f48e5d72c3188c912c015c45e3156cb106ae149f592419312e"
+  },
+  "run_id": "item123-rehearsal-20261214",
+  "stage_summary": {
+    "train": {
+      "manifest_sha256": "2cd1fa93c1bde8e706f2281461aef4e8fe5a203ca0dbd788161ae357357cbf85",
+      "elapsed_seconds": 3.234790417016484,
+      "max_rss_bytes": 313819136,
+      "base_fits": 12,
+      "calibrator_fits": 24,
+      "shap_runs": 0,
+      "test_predict_calls": 0,
+      "test_scored": false,
+      "new_cv_fits": 0,
+      "warnings": 0,
+      "upstream": {}
+    },
+    "explain": {
+      "manifest_sha256": "6ed32c01d4ae3fb79949d282b4277a5633a12e3477689810e9f3414854fea89b",
+      "elapsed_seconds": 323.7430964160012,
+      "max_rss_bytes": 327450624,
+      "base_fits": 0,
+      "calibrator_fits": 0,
+      "shap_runs": 6,
+      "test_predict_calls": 0,
+      "test_scored": false,
+      "new_cv_fits": 0,
+      "warnings": 0,
+      "upstream": {
+        "models": "2cd1fa93c1bde8e706f2281461aef4e8fe5a203ca0dbd788161ae357357cbf85"
+      }
+    },
+    "evaluate": {
+      "manifest_sha256": "f570410367f62a26cdd287122b3adee1dc35ef9c9628b9ba7e9b1c360074a158",
+      "elapsed_seconds": 99.90256574994419,
+      "max_rss_bytes": 298745856,
+      "base_fits": 0,
+      "calibrator_fits": 0,
+      "shap_runs": 0,
+      "test_predict_calls": 0,
+      "test_scored": false,
+      "new_cv_fits": 0,
+      "warnings": 0,
+      "upstream": {
+        "models": "2cd1fa93c1bde8e706f2281461aef4e8fe5a203ca0dbd788161ae357357cbf85",
+        "partition": "dev_eval"
+      }
+    },
+    "report": {
+      "manifest_sha256": "2537049d95a4a0f48e5d72c3188c912c015c45e3156cb106ae149f592419312e",
+      "elapsed_seconds": 6.831487874966115,
+      "max_rss_bytes": 418643968,
+      "base_fits": 0,
+      "calibrator_fits": 0,
+      "shap_runs": 0,
+      "test_predict_calls": 0,
+      "test_scored": false,
+      "new_cv_fits": 0,
+      "warnings": 0,
+      "upstream": {
+        "models": "2cd1fa93c1bde8e706f2281461aef4e8fe5a203ca0dbd788161ae357357cbf85",
+        "explanations": "6ed32c01d4ae3fb79949d282b4277a5633a12e3477689810e9f3414854fea89b",
+        "evaluation": "f570410367f62a26cdd287122b3adee1dc35ef9c9628b9ba7e9b1c360074a158",
+        "partition": "dev_eval"
+      }
+    }
+  },
+  "saved_cv_fits": 570,
+  "measured_base_fits": 12,
+  "measured_base_attempts": 12,
+  "fit_retries": 0,
+  "failed_fit_attempts": 0,
+  "measured_calibrator_fits": 24,
+  "measured_uniform_shap_runs": 6,
+  "balanced_shap_runs": 0,
+  "failed_shap_attempts": 0,
+  "total_warnings": 0,
+  "source_files_sha256": "6397ab60aceb108bb05a2dbf7117bc7a8912c1f89530f35f02259e44c3bb5e43",
+  "raw_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+  "cv_source_commit": "1da491c2226c5a5f52ec52ebf947bb7e792e4278",
+  "selection_dev_source_commit": "39f84e751825e51551d4bb2f356974afde4da4c1",
+  "selection_id": "c1ee8a0c1e62974af0114ba898c534d0425529b452d780a112cb2ccf08e92343",
+  "rehearsal_config_sha256": "de1af368e114970de2ebaa8571fce44787c73213812526586241b8570814ca95",
+  "draft_main_config_sha256": "0d071cb887f71d642918b09b97b25e712643284ecccafe27f27401bd48fa29b0",
+  "pytest_log": "86 passed in 54.47s",
+  "main_protocol_status": "pending",
+  "main_base_fits": 0,
+  "protocol_locked": false,
+  "history": {
+    "status": "identical",
+    "local_files": 794,
+    "tracked_files": 96,
+    "raw_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933"
+  },
+  "handoff_negative_checks": {
+    "status": "passed",
+    "replayed_stages": [
+      "models",
+      "explanations",
+      "evaluation",
+      "report"
+    ],
+    "all_manifests_byte_equal": true,
+    "no_fit_no_predict_no_shap_guard": true,
+    "tampered_model_copy_rejected": [
+      "unexpected stage artifact set",
+      "stage artifact hash mismatch"
+    ]
+  },
+  "visual_inspection": {
+    "status": "reviewed",
+    "rehearsal_pngs": [
+      "figure2",
+      "supplemental-figure2",
+      "figure3",
+      "supplemental-figure3",
+      "figure4-lr",
+      "figure4-tree",
+      "figure4-xgb",
+      "importance",
+      "figure5"
+    ],
+    "correction_png": "supplemental-label-correction/supplemental-figure2.png",
+    "observations": [
+      "Hai nhánh có tham chiếu Table 5 và Supplemental Table 5 tương ứng, nhãn two-seed dev_eval hiện rõ.",
+      "ROC/PR có nét từng seed và trung bình, reliability đủ raw/Platt/isotonic và ngắt khoảng trống.",
+      "Figure 4 dùng seed 1101, giữ 23 đặc trưng. Figure 5 có 1 cặp hợp lệ/mô hình và nhãn SE=NA. Importance ghi ±1 SD."
+    ],
+    "guide_render": "Orca browser inspected the rendered main run guide."
+  },
+  "label_correction": {
+    "scope": "development_only",
+    "correction": "Figure 2 now cites Supplemental Table 5",
+    "original_run": "dev-v06-20261214",
+    "original_measured_commit": "39f84e751825e51551d4bb2f356974afde4da4c1",
+    "original_manifest_file_sha256": "b65432f4d37ca2b16b6dded2dbd3c868456b5ecf558ad3831d6f6e6272d7eed9",
+    "original_predictions_sha256": "2cf476d746fcfab12cea1490516eb98d33dc7129de5f96c229c0a4f904490000",
+    "numeric_curve_grid_sha256": "2a64d935c67a004eabb863e99c3d518d68c4d2ebaf9ce882ddce5405a1803c95",
+    "numeric_grid_byte_equal": true,
+    "exporter_commit": "14655d8b9c7a9cee516f09b2d58f3d958b3b9de7",
+    "exporter_sha256": "5fafe43e52fa6af06c89ece4387f4582fd9aea467261346bef807cb2b36e2579",
+    "correction_script_sha256": "b8cdf596c29754111a16a8c54e36603773b3f91b18b9d995e7510fb8acbd1a0d",
+    "original_exporter_sha256": "c6d9cc417db96cc7d1a55249bac35e200a01879caac7322888f7676756c9d988",
+    "figures": {
+      "supplemental-figure2.png": {
+        "original_sha256": "2e90348424309b13c8aa7e555ac09616a60f54784e0924b1279e0eec540cc075",
+        "corrected_sha256": "8930562473f41cf10907ec4a661b444955034396b128c4f376b5a8c8d91181ed"
+      },
+      "supplemental-figure2.svg": {
+        "original_sha256": "3a76f76c769356ac57828d85a75ddccb709b42a79ee626166e812a1f01ebb517",
+        "corrected_sha256": "10cf0bc1f4abed42299d39b5a6e4d7321dc893c2aa2bbfd065de187c858ba266"
+      }
+    },
+    "new_fits": 0,
+    "new_predictions": 0,
+    "new_shap_runs": 0,
+    "test_scored": false
+  },
+  "docs": {
+    "rendered": 11,
+    "local_links_checked": 112,
+    "renderer": "3.11.4"
+  },
+  "aggregate_spot_check": {
+    "status": "passed",
+    "paired_dev_rows": 108000,
+    "previous_vs_new_probability_error": 0.0,
+    "cross_weight_delta_rows": 36,
+    "delta_error": 0.0,
+    "test_scored": false,
+    "new_fits": 0
+  },
+  "verifier_sha256": "77a11bf76577fdb13765593684bd4e46310f5fffd30513d14e2dacde4d728f0a",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "xgboost": "3.1.2",
+      "shap": "0.49.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0",
+      "xlrd": "2.0.2",
+      "matplotlib": "3.10.8"
+    }
+  }
+}

@@ -71,7 +71,7 @@ future main/legend riêng; M2 chặn incomplete/failure/tmp trước resume, kh�
 M3 defensive jackknife/hybrid scaler metadata giữ backlog vì v0.6 chỉ onehot và caller groupby model;
 M4 verifier mới kiểm duplicate JSON/checkpoint hashes/reload/SHAP/stability. Giữ verifier/evidence v0.4 nguyên byte.
 
-## Hợp đồng local trước main v0.6 — dev đã kiểm, main chưa triển khai
+## Tiêu chí kỹ thuật v0.6 trước Item123
 
 Phân vai theo chức năng, có thể giao cho hai bạn; không bắt buộc ánh xạ sáu tác
 giả vào ba vai trò. Người rà soát phải khác người viết. Điều phối viên tổ chức
