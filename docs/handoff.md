@@ -1,6 +1,6 @@
 # Bàn giao nhóm — đã chuẩn bị, chưa gửi
 
-**Thiết kế v0.5, 14/12/2026:** owner chốt one-hot chung cho sáu PAY ở ba họ và [phụ lục TRAIN-CV onehot/hybrid](pay_encoding_cv.md). Weight chính pending riêng; không lấy winners mixed encoding v0.4 làm main mới. Các hiện vật/nhánh selected/uniform bên dưới là v0.4 lịch sử. Cần weight decision, đối chiếu K06 roles, cập nhật selector/code và dev check mới trước main; không triển khai main CLI hoặc mở preregistration/test ở tác vụ này. B128/E512/10 permutations và 23 đơn vị SHAP gốc giữ nguyên.
+**Thiết kế v0.6, 14/12/2026 (owner Item120):** onehot sáu PAY + uniform primary chung đủ RQ1–RQ3; balanced bổ sung RQ1/RQ2, params tune riêng theo K04 trong mỗi model/onehot/weight từ saved570 và cố định10seed. Cùng train draw/calibration/dev-or-test IDs/model seed; không reuse model/calibrator giữa weights, không SHAP phụ/hybrid10seed. Tối đa30 balanced base fits riêng ngoài30 primary, hai calibrators/basefit. Quyết định sau CV/dev trước test, không claim preregistered trước development hoặc giảng viên duyệt riêng. [Bảng PAY TRAIN-CV](pay_encoding_cv.md) giữ bytes/provenance; selected/uniform artifacts bên dưới là v0.4 lịch sử, không relabel thành v0.6. Cần PR selector/reuse selection và kiểm dev mới; code/config vẫn v0.4, main CLI chưa có. Item116/preregistration/main/test là bước riêng chưa mở. B128/E512/10permutations và23 đơn vị SHAP giữ nguyên.
 
 Chưa được cung cấp tên thành viên. Các phân vai này là đề xuất để điều phối viên
 xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai thành viên.
@@ -26,9 +26,9 @@ Version1 pilot được giữ, version2 thêm branch/flags/NA và mapping rõ, k
 
 | Vai trò | Đối chiếu PLAN | Đầu vào / phụ thuộc | Đầu ra / nghiệm thu |
 |---|---|---|---|
-| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; giữ B128/E512/10 permutations đã duyệt; triển khai/kiểm diagnostic nhóm hồ sơ trùng theo thiết kế v0.4, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
-| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/không gian dò tham số theo thiết kế v0.4; pipeline + cấu trúc dữ liệu | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
-| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP v0.4 với B128/E512/10 permutations đã duyệt | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
+| Điều phối viên / chủ sở hữu | Task 1, 2, 3, 10–12 | PROPOSAL, audit, thiết kế đề xuất, rà soát độc lập về mã nguồn/khoa học | Duy trì phương pháp K01–K13 đã duyệt; giữ B128/E512/10 permutations đã duyệt; giữ diagnostic v0.4 đã review, bố trí PR selector/reuse selection + kiểm dev v0.6 và nghiệm thu Item116, khóa preregistration riêng trước giai đoạn 6; duy trì mã băm chung của dữ liệu/phân hoạch/cấu hình; tổng quan tài liệu Table 2, các bảng tích hợp và dàn ý trung thực. Chưa bắt đầu chạy lô chính. |
+| Thành viên A — mô hình/khả năng phân biệt/hiệu chuẩn | Task 4–7, 10A | Bản kê XLS đã kiểm; vai trò dữ liệu/lưới giữ nguyên; thiết kế v0.6 onehot/uniform primary và balanced bổ sung, runtime v0.4 cần PR riêng | CV chỉ học trên phần huấn luyện; mô hình đã khớp/tham số/lượt lấy mẫu; dự báo, ROC-AUC/AP/Brier/ECE/biểu đồ độ tin cậy cho mọi biến thể. Không dò tham số trên test; cố định mô hình gốc khi hiệu chuẩn; cùng đầy đủ ID hàng và bằng chứng phiên bản/lần chạy thực tế. |
+| Thành viên B — SHAP/độ ổn định | Task 8–9, 10A | Pipeline/hàm gọi mô hình đã cố định từ A; ID B/E và đơn vị đặc trưng cố định; quy tắc SHAP giữ nguyên B128/E512/10 permutations, chỉ primary onehot/uniform v0.6; runtime v0.4 cần PR riêng | Giá trị phi có dấu/giá trị nền lưu cục bộ; mức quan trọng/thứ hạng tổng hợp, Top-10 và độ ổn định từng cặp. Xác suất lớp=1; cùng B/E và 23 cột gốc; kiểm sai số cộng tính và đánh giá hội tụ sau này; không tính CI coi các cặp là độc lập. |
 | Điều phối viên + hai thành viên | Task 10B–12, sau khi được cho phép chạy chính trong tương lai | Sản phẩm lưu từ A/B đã rà soát, 10 seeds chính theo thiết kế hiện hành, tài liệu nghiên cứu | Tái tạo bảng/hình và nguồn gốc lần chạy→khách hàng→chỉ số; rà soát nhận định khoa học và bất định. Không tuyên bố mô hình thắng từ pilot. |
 
 Giao diện nằm trong [artifacts.json](../schemas/artifacts.json), kèm
@@ -44,7 +44,7 @@ Thành viên A nhận selection/models/calibrators đã lưu, kiểm nguồn và
 test cuối vẫn cần quyết định riêng sau giai đoạn 6. Thành viên B dùng SHAP/stability v0.4 với B128/E512/10 permutations đã duyệt;
 SE jackknife chỉ thăm dò, chưa có thiết kế CI stability 95%. Giữ phiên bản cấu trúc dữ liệu hoặc chuyển đổi rõ các phần sử dụng nếu giao diện thay đổi.
 
-## Hợp đồng local cần triển khai trước main
+## Hợp đồng local cần triển khai trước main v0.6
 
 Phân vai theo chức năng, có thể giao cho hai bạn; không bắt buộc ánh xạ sáu tác
 giả vào ba vai trò. Người rà soát phải khác người viết. Điều phối viên tổ chức
@@ -67,12 +67,7 @@ review; lần sửa này không gửi phân công hoặc tự phê duyệt/merge
   căn hàng và SHAP cộng tính <=1e-5. Nếu khác môi trường không đạt thì dừng và
   ghi nguyên nhân, không tự dùng test để debug. Hợp đồng này đã kiểm trong dev, chưa mở main/test.
 
-RQ2 main là pipelines thắng CV; uniform supplementary chọn trong điểm CV cũ
-và cố định 10 seed, reuse khi winner uniform hoặc fit/calibrate riêng khi
-balanced. Báo tách nhánh, đếm riêng tối đa 30 base fits thêm và calibrator fits;
-không SHAP nhánh phụ. B chỉ SHAP main winners. Ba refit hậu CV dùng debug và
-devSHAP không phải 30 bootstrap main. Giao diện schema pilot hiện có chưa chứa
-các cờ/nhánh mới: phải version/migrate trước main, kiểm consumer trước bàn giao.
+RQ2 main dùng pipelines onehot/uniform, params tune riêng từng họ; balanced bổ sung tune riêng từ saved CV theo K04 và cố định10seed. Cùng draw/calibration/evaluation IDs; từng nhánh fit estimator và hai calibrators độc lập, không reuse giữa weights dù params trùng. Báo raw/Platt/isotonic ROC-AUC/AP/Brier/ECE tách nhánh, tối đa30 balanced base fits ngoài30 primary; 60 primary và tối đa60 supplemental calibrator fits. B chỉ SHAP primary uniform. Schema v2 hiện có thuộc runtime v0.4; phải kiểm/migrate consumers và branch semantics v0.6 trước main. Ba refit debug/devSHAP lịch sử không phải30 bootstrap main.
 
 B xuất theo K12: fixed Top5/10 chính cùng S_k+ exact-zero phụ, flags zero,
 nonzero/constant/undefined, NA reasons, valid pair counts. A/B giữ metric từng

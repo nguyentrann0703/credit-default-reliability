@@ -1,6 +1,6 @@
 # Chạy công cụ chuẩn bị tại máy cục bộ
 
-**Thiết kế hiện hành [v0.5](../EXPERIMENTAL_DESIGN.md), implementation vẫn v0.4:** owner chốt onehot chung, weight chính pending. Lệnh CV/dev và config bên dưới mô tả v0.4 lịch sử; không chạy lại để áp v0.5. `config.py` chỉ chấp nhận protocol_version0.4; giữ nguyên runtime config. Cần cập nhật selector/code, đối chiếu K06 và kiểm dev mới sau weight decision; chưa triển khai main CLI/preregistration/test. [Phụ lục PAY](pay_encoding_cv.md) có script tái lập chỉ đọc evidence, 0 fit/predict/SHAP mới.
+**Thiết kế hiện hành [v0.6](../EXPERIMENTAL_DESIGN.md), runtime vẫn v0.4:** owner Item120 duyệt onehot/uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng theo K04, cố định10seed. 30 primary và tối đa30 supplemental base fits riêng, calibrators độc lập từng nhánh; không reuse giữa weights/SHAP phụ/hybrid10seed. Quyết định sau CV/dev trước test. Lệnh CV/dev/config bên dưới mô tả v0.4 lịch sử; `config.py` chỉ chấp nhận protocol_version0.4, không sửa config để vượt gate hoặc chạy lại để áp v0.6. Cần PR selector/reuse saved selection và kiểm dev mới; main CLI chưa có, Item116/preregistration/main/test riêng chưa mở. [Phụ lục PAY](pay_encoding_cv.md) giữ bytes/provenance bảng; script chỉ đọc evidence, 0 fit/predict/SHAP mới.
 
 Đã kiểm trên macOS arm64 với Python **3.11.15**, `.venv` riêng của worktree. Chưa kiểm
 tổ hợp Python/OS khác. `pyproject.toml` khai báo Python tối thiểu 3.11; điều này không
