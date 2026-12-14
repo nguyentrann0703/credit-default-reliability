@@ -57,6 +57,8 @@ không diễn giải trung bình của mã định danh nhóm.
 
 ## Tiền xử lý đề xuất và giới hạn
 
+**Nhãn lịch sử Table4:** CSV `table4_preprocessing_summary.csv` bên dưới giữ nguyên bytes của đề xuất v0.4 cũ (kể cả status/ba PAY candidates/diagnostic chưa chạy tại thời điểm ấy), không phải current main spec hoặc trạng thái triển khai hiện nay. Thiết kế hiện hành [v0.6](../EXPERIMENTAL_DESIGN.md) đã chốt onehot/uniform chung primary, balanced bổ sung RQ1/RQ2; runtime vẫn v0.4. Đoạn đề xuất bên dưới là lịch sử audit, không ghi đè scientific evidence để hợp thiết kế mới.
+
 [Đầu vào Table 3](table3_dataset_characteristics.csv) chứa đặc điểm thực đo của dữ liệu gốc;
 [đầu vào Table 4](table4_preprocessing_summary.csv) liệt kê các phép biến đổi **đề xuất**,
 chưa được duyệt. Pilot chuẩn hóa các trường số và mã hóa one-hot ba cột định danh nhóm
