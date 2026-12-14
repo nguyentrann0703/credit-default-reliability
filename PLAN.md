@@ -107,7 +107,7 @@ Số thứ tự Table/Figure được giữ theo mô tả gốc. Table 1 ở ph�
 
 ## 4. Các chi tiết kỹ thuật cần ghi rõ trước giai đoạn tương ứng
 
-**[HỒ SƠ QUYẾT ĐỊNH]** Bảng dưới giữ danh mục K gốc. Trạng thái hiện hành: owner đã duyệt phương pháp K01–K13 tại thiết kế v0.2; [v0.4](EXPERIMENTAL_DESIGN.md) bổ sung đặc tả I1–I5 theo phương án được giao. B128/E512/10 permutations đã owner duyệt; diagnostic nhóm hồ sơ trùng đã được giao bổ sung, chưa chạy. Preregistration/main/test chưa mở; không coi ô công việc chưa đánh dấu là phủ nhận quyết định đã ghi.
+**[HỒ SƠ QUYẾT ĐỊNH]** Bảng dưới giữ danh mục K gốc. Owner đã duyệt K01–K13 ở v0.2; v0.4 bổ sung I1–I5, diagnostic30 đã chạy/review và pipeline/CV570/dev đã có. [Thiết kế v0.5](EXPERIMENTAL_DESIGN.md), 14/12/2026, ghi owner LinkedItem119 chốt onehot chung và [phụ lục TRAIN-CV matched weight so hybrid](docs/pay_encoding_cv.md) từ saved570fits, sau CV/dev trước test. Weight chính pending riêng; vai trò K06 cần đối chiếu sau. Code/config/evidence v0.4 giữ nguyên, cần cập nhật selector/code và kiểm dev mới sau weight decision; chưa triển khai main CLI. B128/E512/10 permutations không đổi. Preregistration/main/test chưa mở; không đánh dấu toàn bộ Task xong từ tác vụ docs/bảng phụ.
 
 | Mã | Cần xác định | Mốc cần hoàn tất | Điều kiện lựa chọn bám PDF |
 |---|---|---|---|

@@ -1,6 +1,8 @@
-# Thiết kế thực nghiệm — phiên bản 0.4
+# Thiết kế thực nghiệm — phiên bản 0.5
 
-**Ngày 13/12/2026, chủ sở hữu đã duyệt phương pháp K01–K13.** Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Chủ sở hữu đã chốt B = 128 khách nền trước đó, duyệt E = 512 và 10 lượt hoán vị ngày 13/12/2026, đồng thời giao bổ sung diagnostic nhóm hồ sơ trùng. Đặc tả v0.4 giữ các sửa I1–I5 đã được review đạt ở v0.3. Cập nhật triển khai14/12: diagnostic30 đã chạy/review, pipeline đã có CV570 và kiểm dev; xem [PROGRESS](PROGRESS.md) cho bằng chứng thực. Main10/test cuối chưa chạy. Việc khóa preregistration và cho phép chạy thí nghiệm chính là các bước riêng; đợt implementation không đổi phương pháp.
+**Ngày 14/12/2026, owner chốt one-hot chung cho sáu PAY ở cả ba họ và bổ sung bảng TRAIN-CV onehot so với hybrid (Orca LinkedItem119).** Đây là sửa thiết kế sau khi đã xem CV/dev, trước test, dựa trên mục tiêu kiểm soát biểu diễn đầu vào chung cho RQ; không phải quyết định trước khi xem mọi dữ liệu phát triển. Không suy ra giảng viên đã duyệt riêng sửa đổi này. **Trọng số cho phân tích chính còn chờ owner quyết định riêng**; chưa chốt uniform chung hoặc chọn weight riêng từng họ, chưa có cấu hình main v0.5 hoàn chỉnh.
+
+Phạm vi nghiên cứu bám [đề cương đã duyệt](PROPOSAL.md). Owner đã duyệt K01–K13 ngày 13/12/2026; B128/E512/10 lượt hoán vị giữ nguyên, cùng mọi split, seed, hiệu chuẩn và bootstrap không liên quan PAY. Diagnostic30 đã chạy/review; 570 CV fits và dev đã đo là **v0.4 lịch sử**, giữ nguyên bytes. [configs/experiment.json](configs/experiment.json) và code vẫn là executable spec v0.4 cho driver dev, chưa triển khai quyết định v0.5. Không đổi runtime config để vượt kiểm version trong CLI. Cần cập nhật selector/code và kiểm dev mới sau quyết định weight, trước preregistration/main/test; cập nhật này không triển khai main CLI. Main2101–2110/test cuối chưa chạy, preregistration chưa khóa.
 
 ## Phạm vi và câu hỏi nghiên cứu
 
@@ -72,16 +74,13 @@ Giữ tệp gốc để đối chiếu và dùng ID để ghép kết quả theo
 
 Học phép chuẩn hóa biến số và danh mục one-hot chỉ từ phần train của mỗi fold hoặc mẫu bootstrap đang fit. One-hot các cột `SEX`, `EDUCATION`, `MARRIAGE`. Danh mục chưa gặp lúc fit được biểu diễn bằng toàn số 0 trong nhóm cột tương ứng và được ghi nhận khi đánh giá.
 
-Với cả sáu cột **trạng thái trả nợ** (`PAY_0`, `PAY_2` đến `PAY_6`), thử ba cách biểu diễn. Các cột số tiền `PAY_AMT1` đến `PAY_AMT6` vẫn là biến số.
+**Phân tích chính v0.5 cố định one-hot** cho cả sáu cột trạng thái trả nợ (`PAY_0`, `PAY_2` đến `PAY_6`) ở LR/tree/XGB, học mức quan sát riêng từng tháng chỉ trên fold-train/bootstrap đang fit. Giữ mọi mã quan sát, không gộp, không tự suy nghĩa cho −2 hoặc 0. `PAY_AMT1` đến `PAY_AMT6` vẫn là biến số tiền, không phải cột PAY categorical. Chuẩn hóa biến liên tục; mọi cột one-hot giữ 0/1 không chuẩn hóa. SHAP vẫn che 23 cột gốc trước pipeline, không đổi thành số dummy columns (K08/K09/K12).
 
-1. **Dạng số gốc** giữ mã nguyên và chuẩn hóa như biến số.
-2. **One-hot** học các mức quan sát được riêng cho từng tháng.
-3. **Kết hợp** biểu diễn mỗi tháng bằng phần dương `max(PAY, 0)` và ba cờ riêng cho các mã −2, −1, 0. Chỉ chuẩn hóa sáu phần dương; giữ nguyên 18 cờ 0/1. Giữ mã gốc để đối chiếu, không gán ý nghĩa suy đoán cho −2 hoặc 0.
+Trong v0.4 đã chạy, numeric giữ mã nguyên và chuẩn hóa; hybrid dùng `max(PAY,0)` được chuẩn hóa cùng ba cờ −2/−1/0 không chuẩn hóa mỗi tháng; onehot như trên. Numeric chỉ còn bằng chứng lịch sử. Hybrid chỉ dùng trong [bảng phụ TRAIN-CV](docs/pay_encoding_cv.md), matched weight và tune lại params từng condition theo K04; không là nhánh main hoặc nhánh SHAP/calibration mới.
 
-Ghép mỗi cách mã hóa với hai cách huấn luyện: trọng số đều hoặc trọng số lớp nghịch tần suất tính trên phần dữ liệu đang fit. Tập calibration và các tập đánh giá dùng trọng số đều và tỷ lệ lớp tự nhiên. K04 chọn một tổ hợp cho từng họ mô hình.
+**Cơ sở phương pháp:** one-hot chung kiểm soát cách biểu diễn đầu vào khi đối chiếu ba họ, không bảo đảm tối ưu hoặc công bằng tuyệt đối giữa các inductive biases. Hybrid áp giả định tuyến tính theo mức trễ dương cho log-odds của LR; cây có thể tách threshold ordinal gọn, trong khi one-hot có thể cần nhiều splits để gộp mức. Vì vậy giữ bảng phụ minh bạch về độ nhạy RQ1 theo encoding kèm retuning, thay vì gọi encoding chung là bằng chứng tốt nhất. [UCI chính thức](https://archive.ics.uci.edu/dataset/350/default%2Bof%2Bcredit%2Bcard%2Bclients) cung cấp metadata, không đủ diễn giải mọi mã raw; [sklearn 1.7, preprocessing](https://scikit-learn.org/1.7/modules/preprocessing.html) mô tả biểu diễn categorical/encoder; [Lin và Wang (2025), §3.1](https://www.mdpi.com/2227-9091/13/12/238) có tiền lệ one-hot payment status; [Tschalzev et al. (2024)](https://proceedings.neurips.cc/paper_files/paper/2024/file/ae00e5ce7142d02e30a8235ede1ec6fc-Paper-Datasets_and_Benchmarks_Track.pdf) lưu ý preprocessing/HPO có thể đổi so sánh mô hình dạng bảng. Các nguồn hỗ trợ rationale, không chứng minh one-hot tối ưu cho nghiên cứu này.
 
-Mọi biến số gốc được chuẩn hóa (gồm sáu PAY ở numeric); mọi cột one-hot không
-chuẩn hóa. Cả ba họ ở chế độ balanced đều tính
+**Weight chính pending:** hai chế độ đã có bằng chứng là uniform hoặc balanced nghịch tần suất lớp. Chưa tự chọn lại weight từ bảng phụ hoặc áp uniform chung. Tập calibration/đánh giá tiếp tục trọng số đều, tỷ lệ lớp tự nhiên. Cả ba họ ở chế độ balanced đều tính
 `compute_sample_weight('balanced', y_fit)` trên đúng fold-train hoặc bootstrap
 draw đang fit: `w_i=N/(2*N_class_i)`, tổng trọng số bằng N. Uniform dùng trọng
 số 1. Truyền một lần vào `estimator.fit(..., sample_weight=w)`; không đồng thời
@@ -96,22 +95,20 @@ tỷ lệ và nhóm cột bị all-zero, không âm thầm bỏ khách hay fit l
 Trên train_pool17872 đã dành riêng đúng B128, tạo **5 fold phân tầng dùng chung**
 bằng `StratifiedKFold(n_splits=5, shuffle=True, random_state=57721)`.
 Mỗi tổ hợp học trên bốn fold và chấm trên fold còn lại, luân phiên đủ năm lượt.
-Kết hợp mọi cấu hình trong bảng với ba cách mã hóa PAY và hai chế độ trọng số.
+Lưới tham số và luật chọn giữ nguyên; **v0.5 chỉ cố định PAY onehot**, params vẫn tune riêng từng họ. Không dùng kết quả dev/test để sửa lưới. Chính sách weight phải được quyết định riêng và ghi lại trước khi xác định phạm vi selector chính; bảng phụ không chọn weight.
 
-| Họ mô hình | Lưới siêu tham số | Cấu hình mô hình | Lần fit CV |
-|---|---|---:|---:|
-| Logistic Regression | C ∈ {0.01, 0.1, 1, 10, 100} | 5 | 150 |
-| Cây quyết định nông | Độ sâu {2, 3, 4} × số khách tối thiểu ở lá {20, 50} | 6 | 180 |
-| XGBoost | Độ sâu {2, 3} × tốc độ học {0.05, 0.10} × số cây {100, 200} | 8 | 240 |
-| **Tổng** | **19 × 3 cách PAY × 2 chế độ trọng số × 5 fold** | **19** | **570** |
+| Họ mô hình | Lưới siêu tham số | Cấu hình mô hình | Fit CV v0.4 đã đo | Subset onehot × 2 weights đã có |
+|---|---|---:|---:|---:|
+| Logistic Regression | C ∈ {0.01, 0.1, 1, 10, 100} | 5 | 150 | 50 |
+| Cây quyết định nông | Độ sâu {2, 3, 4} × số khách tối thiểu ở lá {20, 50} | 6 | 180 | 60 |
+| XGBoost | Độ sâu {2, 3} × tốc độ học {0.05, 0.10} × số cây {100, 200} | 8 | 240 | 80 |
+| **Tổng** | **19 params × PAY × weight × 5 fold** | **19** | **570 = 19×3×2×5** | **190 = 19×1×2×5** |
 
-Chọn riêng trong từng họ. Lấy tất cả tổ hợp có ROC-AUC trung bình cách mức cao nhất tối đa 0,0001. Trong nhóm này, chọn AP trung bình cao nhất. Nếu hòa, ưu tiên C nhỏ hơn với LR; cây nông hơn rồi số khách tối thiểu ở lá lớn hơn với cây đơn; ít cây hơn, độ sâu nhỏ hơn rồi tốc độ học nhỏ hơn với XGBoost. Nếu vẫn hòa, ưu tiên PAY theo **numeric, onehot, hybrid**, trọng số theo **uniform, balanced**, cuối cùng candidate index ổn định. Index được tạo trước CV theo grid trong JSON (thứ tự model params, PAY, weight; vòng weight trong cùng), lưu cùng điểm từng fold. Thứ tự ordinal này là quyết định triển khai routine của coordinator ngày 13/12/2026, không phải phê duyệt riêng của giảng viên. Lỗi fold hoặc cảnh báo convergence phải được lưu và surfaced để xử lý trước khi chọn; không âm thầm bỏ candidate hoặc lấy trung bình trên ít hơn năm fold.
+Trong phạm vi lựa chọn đã xác định, lấy tất cả candidates có mean ROC-AUC cách max tối đa **0,0001**; chọn **mean AP cao nhất** trong nhóm này, sau đó complexity: C nhỏ hơn cho LR; depth nhỏ hơn rồi leaf lớn hơn cho tree; ít estimators hơn, depth nhỏ hơn rồi learning rate nhỏ hơn cho XGB; cuối cùng candidate index ổn định. Code selector v0.4 dùng guard số học `1e-4 + 1e-15`, bảng phụ tái dùng đúng ngữ nghĩa đó, không làm tròn trước chọn. PAY và weight cố định trong mỗi condition phụ nên ordinal PAY/weight không ảnh hưởng. Index gốc v0.4 theo JSON order params → PAY numeric/onehot/hybrid → weight uniform/balanced giữ nguyên để truy vết, không đánh số lại subset. Lỗi fold/convergence phải surfaced; đủ năm fold hữu hạn trước chọn.
 
-Sau CV, ba refit trên toàn train_pool của **cả ba winners** dùng validation/debug
-và dev-SHAP; không đưa ba refit này vào 30 bootstrap fits chính (3 họ × 10 seed).
-Riêng CV chỉ thực hiện một lần, đủ **570 fits**. Đối chiếu uniform ở K06 có tối
-đa 30 base fits bổ sung, đếm riêng; các fit calibrator cũng ghi riêng, không tính
-là base fits hay CV. Không có SHAP cho nhánh uniform phụ.
+**Bảng phụ exploratory TRAIN-CV:** chọn riêng params trong mỗi `(model, encoding∈{onehot,hybrid}, weight∈{uniform,balanced})`, không gộp weights khi so encoding. Cùng pool17872, năm folds seed57721, scoring raw class1/unweighted validation, preprocessing còn lại và grid từng họ như CV đã đo. Báo **12 conditions**, params/index/ID cụ thể, AUC/AP mean ± SD mẫu ddof=1 từ năm fold; thêm sáu deltas **hybrid − onehot** matched model/weight. Đây là chênh lệch encoding **kèm retuned params**, có điều kiện theo lưới/tuning; không phải isolated causal effect khi cố định params. Folds không độc lập, không t-test hoặc test CI theo folds. Bảng chỉ hỗ trợ thảo luận RQ1 CV, không phải test/main results; không calibration hoặc SHAP10seed hybrid, không kết luận đã kiểm robustness RQ2/RQ3. Xem [phụ lục, script, nguồn/hash](docs/pay_encoding_cv.md).
+
+**Lịch sử và việc cần làm:** v0.4 đã chạy đủ **570 fits** (114 candidates), chọn encoding/weight trong từng họ; các winners mixed encoding và dev refits/SHAP cũ vẫn là v0.4, không phải cấu hình main v0.5. Subset onehot × hai weights có sẵn **190 fold fits**, không phải 190 fits mới và không thay số lịch sử 570. Nếu owner sau này chọn uniform-only, subset tương ứng 95 fits; **chưa áp quyết định này**. Tác vụ này chỉ chọn lại conditional params từ candidate/fold scores đã lưu, **0 fit/refit/predict/SHAP/CV mới**. Sau weight decision, cần cập nhật selector/code, kiểm tái sử dụng evidence và chạy dev check mới theo ủy quyền trước main. Ngân sách 30 bootstrap base fits (3×10 seeds), calibrator fits đếm riêng giữ nguyên; phạm vi/chi phí nhánh uniform K06 còn pending đối chiếu với weight decision.
 
 ### K05 — Số vòng XGBoost
 
@@ -131,15 +128,9 @@ Lưu và đánh giá cả ba phiên bản (gốc, Platt, isotonic) trên cùng I
 Ép `p_default` sang float64 trước xuất/tính chỉ số; kiểm hữu hạn, [0,1] và ánh
 xạ class1, không dùng nhãn cứng hoặc nhầm cột xác suất.
 
-RQ2 chính so sánh **các pipeline thắng CV**, gồm lựa chọn encoding và trọng số,
-không quy chất lượng raw probability thành bản chất riêng của thuật toán.
-Đối chiếu phụ đồng nhất uniform cho cả ba họ: từ các ứng viên uniform **đã có
-điểm trong 570 fits**, chọn tốt nhất theo cùng luật AUC/AP và tie-break K04,
-cố định cấu hình qua 10 seed. Nếu winner chính là uniform thì reuse fit và
-calibrators chính; nếu balanced thì fit nhánh uniform riêng trên cùng draw,
-fit Platt/isotonic riêng trên cùng calibration. Báo raw/Platt/isotonic và các
-chỉ số RQ2 riêng theo nhánh, không trộn nguồn kết luận; tối đa 30 base fits
-thêm và không thêm CV. RQ3 chỉ giải thích main CV winners.
+RQ2 chính v0.5 so sánh pipeline với PAY onehot chung, params tune riêng theo K04; weight chính còn pending. Không quy chất lượng raw probability thành bản chất riêng của thuật toán. RQ3 chỉ giải thích pipelines chính sau khi được chốt đầy đủ.
+
+**K06 đối chiếu uniform đã được duyệt ở v0.4, vai trò v0.5 pending:** trước đây chọn ứng viên uniform tốt nhất từ 570 fits theo K04, cố định qua 10 seed; reuse main fit/calibrators nếu winner uniform, nếu balanced thì fit uniform trên cùng draw/calibration; báo raw/Platt/isotonic riêng, tối đa 30 base fits thêm, không CV thêm/SHAP phụ. Đây là mô tả thiết kế cũ và evidence dev cũ. Khi weight chính được quyết định, cần đối chiếu lại phạm vi/roles/reuse/budget của K06 với onehot chung và ghi rõ trước thực thi; không tự hủy đối chiếu cũ hoặc invent final winners. **Bảng PAY phụ ở K04 là TRAIN-CV riêng**, không thay nhánh calibration uniform và không mở nhánh hybrid10seed.
 
 Balanced có thể thay đổi mặt bằng xác suất và tương tác điều chuẩn. Dự đoán
 hằng tối ưu weighted logloss với balanced bằng 0,5; điều này **không** suy ra
@@ -219,10 +210,9 @@ NA bằng 0. Trung bình cặp dùng các cặp hợp lệ và ghi mẫu số th
 jackknife SE khi mọi trung bình cần thiết xác định, đồng thời ghi cờ nếu số
 cặp hợp lệ khác 45/36 danh định.
 
-### Quy tắc tổng hợp bảng và hình (v0.4; implementation được kiểm bằng dữ liệu dev)
+### Quy tắc tổng hợp bảng và hình (giữ công thức v0.4; nhánh chính/phụ chờ weight policy v0.5)
 
-- **Table 5/6:** metric mean/SD từ 10 điểm seed theo K13, tách main và uniform
-  supplementary. Figure không thay thế AUC/AP chính.
+- **Table 5/6:** metric mean/SD từ 10 điểm seed theo K13; vai trò main/uniform supplementary phải đối chiếu K06 sau weight decision. Figure không thay thế AUC/AP chính. Bảng TRAIN-CV PAY là phụ lục riêng, không điền thay các bảng kết quả này.
 - **Figure 2:** mỗi seed là đường ROC/PR mờ. Mean curve trên grid cố định
   `linspace(0,1,1001)` của FPR (ROC) hoặc recall (PR). Gọi `roc_curve(..., drop_intermediate=False)`. ROC: sort FPR tăng,
   gộp FPR trùng bằng max TPR, nội suy tuyến tính. PR: đảo/sort recall tăng,
@@ -314,7 +304,7 @@ aggregation đúng và outcome report bất kể điểm. Lưu assignments/check
 
 ## Lịch sử quyết định
 
-Các dòng v0.1–v0.3 giữ trạng thái tại thời điểm lịch sử; trạng thái hiện hành ở v0.4.
+Các dòng v0.1–v0.4 giữ trạng thái tại thời điểm lịch sử; thiết kế hiện hành v0.5, implementation vẫn v0.4.
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
@@ -322,5 +312,6 @@ Các dòng v0.1–v0.3 giữ trạng thái tại thời điểm lịch sử; tr�
 | 0.2 | 13/12/2026 | Chủ sở hữu duyệt từng mục K01–K13 trong Item 108 của Orca. Cập nhật quyết định, lưới CV, phép kiểm SHAP và cách báo cáo độ bất định. |
 | 0.3 | 13/12/2026 | Xử lý review I1–I5 theo phương án owner đã đồng ý: recipe B/E; sample weights và uniform đối chiếu; zeros trong stability; thông số đơn trị và quy tắc xuất/handoff. Ordinal tie-break là quyết định routine của coordinator. B128 đã chốt; E512/10 permutations và sensitivity nhóm hồ sơ trùng còn chờ, preregistration/main/test chưa mở. Chưa chạy lại gì; cần triển khai/kiểm trên dev trước CV/lô chính. Bằng chứng pilot/dev cũ giữ nguyên. |
 | 0.4 | 13/12/2026 | Owner duyệt E512/10 permutations và bổ sung diagnostic hồ sơ trùng; B128 đã duyệt trước. Coordinator đặc tả row/group CV trên pool17872, fixed benchmark configs, 30 fits riêng, OOF và giới hạn diễn giải; chốt minor RNG/ties/ROC/importance plot từ review. Chỉ sửa docs/config, chưa chạy diagnostic/main/test; preregistration chưa khóa. Không có kết quả chính cần chạy lại; triển khai và kiểm dev là bước sau. |
+| 0.5 | 14/12/2026 | Owner LinkedItem119 chốt one-hot PAY chung, bảng phụ TRAIN-CV matched weight so hybrid, sau khi đã xem CV/dev nhưng trước test. Lý do: kiểm soát biểu diễn đầu vào cho so sánh RQ, không bảo đảm tối ưu. Weight chính chưa chốt; K06 roles cần đối chiếu sau. Bảng phụ tính lại từ 570 fits v0.4 đã lưu, 0 fit mới; code/config/evidence measured giữ nguyên. Cần cập nhật selector/code và kiểm dev mới sau weight decision; không relabel dev cũ hoặc mở main CLI/preregistration/test. Không thay K01/K02/K05/K07–K13 hay B/E/permutations/calibration/bootstrap. |
 
 Mọi điều chỉnh tiếp theo cần ghi ngày, người quyết định, lý do, cấu hình bị ảnh hưởng và đầu ra cần chạy lại trước khi xem điểm test. Nguồn phương pháp S1–S7 nằm trong [ghi chú nguồn](docs/protocol_sources.md). Xem thêm [hướng dẫn pipeline](docs/pipeline_guide.md) và [hướng dẫn bàn giao](docs/handoff.md).

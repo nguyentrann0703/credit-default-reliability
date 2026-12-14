@@ -4,6 +4,8 @@ Nghiên cứu dự kiến đánh giá đồng thời khả năng phân biệt, c
 
 **Trạng thái ngày 14/12/2026:** đã triển khai pipeline v0.4 có gate dev, CV train-only đủ 570 fits và kiểm tích hợp dev theo ủy quyền; xem [hướng dẫn](docs/pipeline_guide.md) và [nhật ký](PROGRESS.md) để biết kiểm chứng thực chạy. Diagnostic hồ sơ trùng đã chạy/review riêng; entrypoint mới đối chiếu split bằng 0 fit. B128/E512/10 lượt hoán vị đã owner duyệt. Preregistration chưa khóa; main 2101–2110 và test cuối chưa chạy. Trang HTML học khái niệm dùng số liệu giả lập, không phải kết quả nghiên cứu.
 
+**Quyết định thiết kế v0.5 ngày 14/12:** owner chốt one-hot chung cho sáu PAY ở cả ba họ và [bảng phụ TRAIN-CV so hybrid](docs/pay_encoding_cv.md) từ bằng chứng đã lưu; trọng số chính còn chờ quyết định riêng. Code/config và CV/dev đã đo vẫn v0.4 lịch sử, chưa là cấu hình main v0.5. Cần cập nhật selector/code và kiểm dev mới sau weight decision; không mở main CLI/preregistration/test trong cập nhật này.
+
 Ba câu hỏi nghiên cứu (bản dịch tiếng Việt; [nguyên văn tiếng Anh](./PROPOSAL.md#rq-original-english) để đối chiếu, không phải cách đặt câu hỏi mới được phê duyệt):
 
 1. **RQ1:** Logistic Regression, Shallow Decision Tree và XGBoost có khả năng phân biệt trong dự báo như thế nào khi so sánh với nhau?
@@ -17,7 +19,7 @@ Ba câu hỏi nghiên cứu (bản dịch tiếng Việt; [nguyên văn tiếng 
 | [PROGRESS.md](./PROGRESS.md) | Nhật ký thực tế, bằng chứng tiến độ và bước tiếp theo |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | Cách chia Task, làm nhánh, kiểm tra và rà soát PR trong nhóm |
 | [AGENTS.md](./AGENTS.md) / [CLAUDE.md](./CLAUDE.md) | Hướng dẫn agent theo phạm vi và trạng thái thực tế của dự án |
-| [EXPERIMENTAL_DESIGN.md](./EXPERIMENTAL_DESIGN.md) | Thiết kế v0.4, quyết định đã duyệt và các cổng còn mở trước giai đoạn 6 |
+| [EXPERIMENTAL_DESIGN.md](./EXPERIMENTAL_DESIGN.md) | Thiết kế v0.5, onehot chung đã chốt; weight và các cổng còn mở trước giai đoạn 6 |
 | [Audit dữ liệu](./docs/data_audit_report.md) | Thống kê đo từ bytes gốc; từ điển dữ liệu và đầu vào Table 3/4 |
 | [Hướng dẫn pipeline](./docs/pipeline_guide.md) | Môi trường thực chạy, kiểm thử, lệnh pilot và sản phẩm lưu |
 | [Bàn giao](./docs/handoff.md) | Vai trò đề xuất cho điều phối viên và hai thành viên; chưa gửi phân công |
@@ -35,7 +37,7 @@ credit-default-reliability/
   PROPOSAL.md
   PLAN.md
   PROGRESS.md
-  EXPERIMENTAL_DESIGN.md # v0.4, phương pháp đã duyệt; chưa khóa
+  EXPERIMENTAL_DESIGN.md # v0.5, onehot chung; weight pending, chưa khóa
   configs/              # đặc tả main chưa thực thi và pilot thực thi được
   data/manifest.json    # XLS gốc được ignore, chỉ cục bộ
   docs/                 # audit, từ điển dữ liệu, hướng dẫn schema, bàn giao
