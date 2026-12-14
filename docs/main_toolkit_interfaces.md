@@ -18,6 +18,4 @@ Config main giữ scientific spec v0.6 bất biến, seeds2101–2110, represent
 config rehearsal seeds1101/1102 representative1101, scope development_only.
 Authorization là JSON operator xác nhận sau owner quyết định: status approved, protocol_status locked,
 bindings đúng draft, actions gồm train/explain/evaluate_test tương ứng, approved_by và approved_at có giá trị. Chấm test yêu cầu thêm model_manifest_sha256 ràng buộc gói models đã nghiệm thu. Cấu hình main chỉ đánh giá test và rehearsal chỉ đánh giá dev_eval.
-Task này chỉ tạo draft pending cho dữ liệu thật. Fixture synthetic không thể mở quyền cho checksum XLS thật.
-
-Đăng Khôi và Phúc Lâm là hai thành viên nhận bàn giao; mapping vai trò A/B chờ owner phân công.
+CLI tiếp tục xuất draft `pending` / `unlocked` theo hợp đồng Item123. [Bản khóa phương pháp](PROTOCOL_LOCK.md) lưu cùng bindings và có `actions: []`. Phúc Lâm phụ trách A (train) và Đăng Khôi phụ trách B (SHAP). Cả hai chờ quyết định thực thi riêng của chủ sở hữu.

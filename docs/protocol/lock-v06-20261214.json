@@ -1,0 +1,209 @@
+{
+  "protocol_version": "0.6",
+  "protocol_status": "locked",
+  "lock_scope": "internal_before_main_and_final_test_after_observed_audit_cv_dev",
+  "locked_by": "chủ sở hữu dự án, xác nhận trực tiếp trong chat",
+  "locked_at": "2026-12-14T16:30:46+07:00",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "roles": {
+    "A": {
+      "name": "Phúc Lâm",
+      "responsibility": "train_and_calibrate"
+    },
+    "B": {
+      "name": "Đăng Khôi",
+      "responsibility": "raw_uniform_shap_and_stability"
+    },
+    "owner": {
+      "responsibility": "decide_final_test_and_synthesis"
+    }
+  },
+  "main_execution_authorized": false,
+  "final_test_authorized": false,
+  "actions": [],
+  "item123_merge_commit": "1dd6098901bf61c97adf9f81920f89e1411c7817",
+  "plan_source_commit": "808d1649242c0a38b2ba739b2203020a86b0ef29",
+  "plan_source_git_dirty": false,
+  "plan_snapshot_sha256": "3c2b1c25a273cb5ea364abbb6f3a73f90b3b2a6e0534d86cdb16828dd58fe9d8",
+  "plan_environment_platform": "macOS-26.3-arm64-arm-64bit",
+  "main_config_status": "pending",
+  "tracked_file_sha256": {
+    "EXPERIMENTAL_DESIGN.md": "f864e2483ee5ba11b57fb12f9d85f4320a73010b38928a08421d8f632597bb54",
+    "configs/main-v06.json": "7bd24fd6e302a72b4bebe58312a352dc970db3d406bc1b88c7be90baddfed8a8",
+    "configs/experiment-v06.json": "2a785bc481aa4280ae9d4285176bb59c16023017f26d0dde2526a2f9318f6838",
+    "data/manifest.json": "2059d12bacfa93847c26e3be05ceb039ea9f91ed662835f1906e5794dc3bd217",
+    "requirements.lock": "4a13b50496b6fdab8e0a7d5815ce2aabd31b120777ec62f27df5cc9639dc705f",
+    "pyproject.toml": "0e71b420afb1b4190b4e44b5d3be23454cee1226006221cba62dafd8a0abef03"
+  },
+  "bindings_sha256": "39fd69e5bcbdea40b580f3ab2b532412579c5bf2dcda7d31e12c751ff8b1ba6e",
+  "bindings": {
+    "dataset_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+    "dataset_manifest_sha256": "2059d12bacfa93847c26e3be05ceb039ea9f91ed662835f1906e5794dc3bd217",
+    "protocol_sha256": "f864e2483ee5ba11b57fb12f9d85f4320a73010b38928a08421d8f632597bb54",
+    "spec_sha256": "1a5200f34efcfd8c97dc2ffd454c90d8ae6928d4fccc66be1cebf6a2d7b39948",
+    "config_sha256": "0d071cb887f71d642918b09b97b25e712643284ecccafe27f27401bd48fa29b0",
+    "selection_sha256": "f4c323923227811f28338108ab12a308825ddfe02ac8857263c24b9cb862cd70",
+    "selection_id": "c1ee8a0c1e62974af0114ba898c534d0425529b452d780a112cb2ccf08e92343",
+    "code_sha256": "9929781f60208e6a2a3716319fc2c7aa3e1059271062f803e11ee949e276fbd8",
+    "python": "3.11.15",
+    "versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.7.2",
+      "xgboost": "3.1.2",
+      "shap": "0.49.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.8.0",
+      "xlrd": "2.0.2",
+      "matplotlib": "3.10.8"
+    },
+    "scope": "main",
+    "seeds": [
+      2101,
+      2102,
+      2103,
+      2104,
+      2105,
+      2106,
+      2107,
+      2108,
+      2109,
+      2110
+    ],
+    "representative_seed": 2101,
+    "ordered_id_sha256": {
+      "train": "8735e888c16e898772c21c411b73fe497f62fae66a51adb2773c41c5ab519958",
+      "calibration": "de49873f8ad1f1c5006642e7aa2b5e07bc2487a19b1a64fe53c53ec84e17d293",
+      "dev_eval": "4c1c909907432a4b7fcf9483b5b294d4ada726d8e6939eab43423088512f6b73",
+      "test": "46feba4beaba3e7916e0ac4f56003128bc5b4baeb7ac6355adc04aab21f3c691",
+      "pool": "fde48d31f21a25a202d9b608169aebaff3c53a953228124cab54f8747acda632",
+      "B": "163273b5e1c902739464310794d973c6ecf202cc840c7178bc92f23219092d9b",
+      "E": "02aa7230f0ddaf367a4258a9e47e91c111fc148b6e5a0b35dff03e2ab31e70a9"
+    }
+  },
+  "historical_cv": {
+    "cv_id": "1065c0dc2ff5385f5a8cbc041f1e6885b306d566fc05bcfd1d57f69add3efd9f",
+    "cv_fits": 570,
+    "source_artifact_sha256": {
+      "context.json": "17c54370ed9f485ec0c90b2933ee8cc9e91a79c49ab93750dcd4b869bcc65f96",
+      "selection.json": "c3f594e6dcda036b4dfed049caaac0d7d84afe854d141d1d9fe6fce7acd0d303",
+      "candidates.json": "aedd248cf688036d2c185355a364960d1426e7329dbec4bcab83dc0200cef639",
+      "scores.csv": "f76256e3a6103bfad0b3acaaae37e85c36bf279a777154d28cef89efb53157ef"
+    },
+    "source_commit": "1da491c2226c5a5f52ec52ebf947bb7e792e4278"
+  },
+  "candidates": {
+    "uniform": {
+      "lr": {
+        "model": "lr",
+        "params": {
+          "C": 0.1
+        },
+        "pay": "onehot",
+        "weight": "uniform",
+        "index": 8,
+        "candidate_id": "5598daeefb9027b3eabbdf6993e3d5a8b707400fee29112300586e9bdcf29e32",
+        "roc_auc": 0.7680861499482129,
+        "average_precision": 0.5398884158209636,
+        "brier": 0.13686225559579973,
+        "ece": 0.017998178822373534
+      },
+      "tree": {
+        "model": "tree",
+        "params": {
+          "max_depth": 4,
+          "min_samples_leaf": 50
+        },
+        "pay": "onehot",
+        "weight": "uniform",
+        "index": 32,
+        "candidate_id": "b000d6d936fd2e23271e2abc12603291e11b688ad80d0c6d4508389fb54b1545",
+        "roc_auc": 0.732841307219058,
+        "average_precision": 0.47639796238180365,
+        "brier": 0.14064986192824042,
+        "ece": 0.014552750321077687
+      },
+      "xgb": {
+        "model": "xgb",
+        "params": {
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "n_estimators": 200
+        },
+        "pay": "onehot",
+        "weight": "uniform",
+        "index": 32,
+        "candidate_id": "08b70a5aa8430862c838a9ba3a63c999a580a72bdd12b09fc78e8adb80bf708f",
+        "roc_auc": 0.7807334110306885,
+        "average_precision": 0.5523714526783176,
+        "brier": 0.13499630784069963,
+        "ece": 0.018451240938132895
+      }
+    },
+    "balanced": {
+      "lr": {
+        "model": "lr",
+        "params": {
+          "C": 0.1
+        },
+        "pay": "onehot",
+        "weight": "balanced",
+        "index": 9,
+        "candidate_id": "515c334f3774e0569c05e711eea7970dbadf13d015a30150d36cd78e39011f98",
+        "roc_auc": 0.7679173525248808,
+        "average_precision": 0.5383760600957014,
+        "brier": 0.18544949183275494,
+        "ece": 0.2165047211174794
+      },
+      "tree": {
+        "model": "tree",
+        "params": {
+          "max_depth": 4,
+          "min_samples_leaf": 50
+        },
+        "pay": "onehot",
+        "weight": "balanced",
+        "index": 33,
+        "candidate_id": "48ad8b02df4638d1b359e516d3c874f23c714a69481e00bdf1797f0f38c3c8fb",
+        "roc_auc": 0.7373799196819849,
+        "average_precision": 0.47655853927587516,
+        "brier": 0.19226606310977076,
+        "ece": 0.22273854975226506
+      },
+      "xgb": {
+        "model": "xgb",
+        "params": {
+          "max_depth": 3,
+          "learning_rate": 0.05,
+          "n_estimators": 200
+        },
+        "pay": "onehot",
+        "weight": "balanced",
+        "index": 33,
+        "candidate_id": "700b26e943e0e6f30ccd208f91fa4a4f1942964de73361b033909cc208f0c86b",
+        "roc_auc": 0.7797415388455909,
+        "average_precision": 0.5512446731983064,
+        "brier": 0.18123110086628397,
+        "ece": 0.20720553360270771
+      }
+    }
+  },
+  "plans": {
+    "base_fits": 60,
+    "calibrator_fits": 120,
+    "shap_runs": 30,
+    "stability_pairs_per_model": 45,
+    "evaluation_partition": "test"
+  },
+  "protocol_budgets": {
+    "uniform_base_fits": 30,
+    "balanced_base_fits": 30,
+    "threads": 4,
+    "background_n": 128,
+    "reference_n": 512,
+    "shap_permutations": 10,
+    "test_n": 6000,
+    "customer_bootstrap_n": 1000
+  }
+}

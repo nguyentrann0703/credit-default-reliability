@@ -1,6 +1,6 @@
 # Chạy công cụ chuẩn bị tại máy cục bộ
 
-**Thiết kế và driver dev [v0.6](../EXPERIMENTAL_DESIGN.md):** owner Item120 duyệt onehot/uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng theo K04. Driver `research_v06` chỉ mở `select` và `dev`1101/1102; giữ runtime/config/schema v0.4 và pilot riêng. PR #12 đã merge và chủ sở hữu đã nghiệm thu Item116. CLI batch Item123 có [hướng dẫn riêng](main_run_guide.md) cho các stage và bàn giao. Preregistration/main/test thật chưa mở. [Phụ lục PAY](pay_encoding_cv.md) giữ bytes/provenance lịch sử.
+**Thiết kế và driver dev [v0.6](../EXPERIMENTAL_DESIGN.md):** owner Item120 duyệt onehot/uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng theo K04. Driver `research_v06` chỉ mở `select` và `dev`1101/1102; giữ runtime/config/schema v0.4 và pilot riêng. PR #12 đã merge và chủ sở hữu đã nghiệm thu Item116. CLI batch Item123 có [hướng dẫn riêng](main_run_guide.md) cho các stage và bàn giao. PR #14 đã merge; phương pháp v0.6 đã [khóa nội bộ](PROTOCOL_LOCK.md), main và test thật chờ ủy quyền riêng. [Phụ lục PAY](pay_encoding_cv.md) giữ bytes/provenance lịch sử.
 
 ## Dev v0.6 — hợp đồng và lệnh
 

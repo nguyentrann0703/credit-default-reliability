@@ -1,10 +1,10 @@
 # Bàn giao bộ chạy chính v0.6
 
-Người nhận là **Đăng Khôi** và **Phúc Lâm**. Chủ sở hữu sẽ phân công hai vai trò A/B. Item116 đã nghiệm thu dev sau PR #12. Item123 chuẩn bị lệnh và bàn giao trên dev 1101/1102. Preregistration vẫn chờ khóa, main 2101–2110 và test 6.000 khách đang đóng.
+**Phúc Lâm (A)** huấn luyện và hiệu chuẩn. **Đăng Khôi (B)** nhận nguyên gói A để tính SHAP raw uniform và độ ổn định. Chủ sở hữu giữ quyết định chấm test và tổng hợp. Item116 đã nghiệm thu dev sau PR #12. Item123 đã diễn tập trên dev 1101/1102 và merge PR #14 sau rà soát Neon medium. [Phương pháp v0.6 đã khóa nội bộ](PROTOCOL_LOCK.md). Main 2101–2110 và test 6.000 khách chờ ủy quyền riêng.
 
 ## Chuẩn bị trên máy cục bộ
 
-Checkout commit đã được rà soát trong PR Item123. Giữ lịch sử Git đầy đủ để đối chiếu blob tại hai commit CV/design. Dùng cùng Python 3.11.15 và lock package trên cả hai máy. Môi trường đã kiểm là macOS arm64. Các lệnh dưới đây dùng Bash hoặc Zsh và công cụ dùng khóa tệp POSIX.
+Checkout commit sạch đã merge bản khóa, đối chiếu nguồn với hồ sơ khóa. Giữ lịch sử Git đầy đủ để đối chiếu blob tại hai commit CV/design. Dùng cùng Python 3.11.15 và lock package trên cả hai máy. Môi trường đã kiểm là macOS arm64. Các lệnh dưới đây dùng Bash hoặc Zsh và công cụ dùng khóa tệp POSIX.
 
 ```sh
 uv venv --python 3.11.15 .venv
@@ -42,13 +42,13 @@ inputs=(--config "$CFG" --data "$RAW" --selection "$SELECTION" --cv "$CV")
 batch plan "${inputs[@]}" --output "$RUN/plan"
 ```
 
-`plan` xuất `protocol-draft.json` với trạng thái `pending`, bindings của dữ liệu, khoa học, cấu hình, selection, mã nguồn, môi trường, ID theo thứ tự, sáu candidate và ngân sách dự kiến. Có thể chạy lệnh này bây giờ để kiểm đầu vào. Tạo thư mục plan mới nếu cần kiểm lại. Bốn lệnh sau dành cho đợt được chủ sở hữu cho phép.
+`plan` xuất `protocol-draft.json` với trạng thái `pending`, bindings của dữ liệu, khoa học, cấu hình, selection, mã nguồn, môi trường, ID theo thứ tự, sáu candidate và ngân sách dự kiến. Có thể chạy lệnh này bây giờ để kiểm đầu vào. Tạo thư mục plan mới nếu cần kiểm lại. Đối chiếu `bindings`, `candidates` và `plans` với bản khóa trước khi bàn giao.
 
-## Sau khi chủ sở hữu khóa protocol
+## Khi chủ sở hữu ủy quyền thực thi
 
-Tạo draft mới bằng `plan` tại commit đã merge trước khi chủ sở hữu khóa protocol. Draft trong bằng chứng diễn tập giữ hashes tại thời điểm đo, kể cả hash văn bản thiết kế. Chủ sở hữu xác nhận `bindings` của draft mới; file JSON ủy quyền cục bộ lấy nguyên đối tượng này. Khi đã quyết định thực thi, ghi `status: "approved"`, `protocol_status: "locked"`, `approved_by` là người xác nhận, `approved_at` theo ISO-8601 có múi giờ và `actions: ["train", "explain"]`. Giữ nguyên config main. Lưu bản ghi quyết định tại `$RUN/main-authorization.json` ngoài Git.
+Tạo draft mới bằng `plan` tại commit sạch đã merge bản khóa. So toàn bộ `bindings` với bản khóa v0.6 và báo chủ sở hữu nếu có sai khác. Draft trong bằng chứng diễn tập giữ các hash tại thời điểm đo. Sau khi chủ sở hữu ra quyết định thực thi, lấy nguyên `bindings` đã đối chiếu cho JSON ủy quyền cục bộ và ghi `status: "approved"`, `protocol_status: "locked"`, `approved_by` là người xác nhận, `approved_at` theo ISO-8601 có múi giờ và `actions: ["train", "explain"]`. Giữ nguyên config main. Lưu bản ghi quyết định tại `$RUN/main-authorization.json` ngoài Git.
 
-### A · Huấn luyện và hiệu chuẩn
+### A · Phúc Lâm · Huấn luyện và hiệu chuẩn
 
 ```sh
 batch train "${inputs[@]}" --authorization "$RUN/main-authorization.json" --output "$RUN/models"
@@ -56,13 +56,13 @@ batch train "${inputs[@]}" --authorization "$RUN/main-authorization.json" --outp
 
 A chuyển nguyên thư mục `models/` cho B theo kênh lưu trữ riêng được nhóm chọn, cùng giá trị `manifest_sha256` của `models/manifest.json`, commit mã nguồn, config và selection đã dùng. Gói gồm pipeline đã fit, hai calibrators riêng mỗi fit, `fit-records.json`, dữ liệu tiền xử lý và `ordered-ids-private.json`. Trong `draws-private.npz`, mỗi khóa là seed, mỗi vị trí mảng là `draw_index` theo thứ tự dùng chung cho sáu fit. Kỳ vọng main có 30 base uniform, 30 base balanced, 120 calibrators trên calibration 3.000 khách với tỷ lệ tự nhiên. Kiểm `reload_max_error ≤ 1e-12` trên dev_eval, kế toán attempts và số CV mới bằng 0.
 
-### B · SHAP và độ ổn định
+### B · Đăng Khôi · SHAP và độ ổn định
 
 ```sh
 batch explain "${inputs[@]}" --authorization "$RUN/main-authorization.json" --models "$RUN/models" --output "$RUN/explanations"
 ```
 
-B đối chiếu manifest nguồn do A giao trước khi dùng. Chỉ nạp joblib từ thành viên tin cậy. CLI kiểm mã băm, provenance, candidates và ordered draws trước khi nạp. B bàn giao nguyên thư mục `explanations/` với manifest liên kết gói A, `shap-records.json`, `importance.csv`, `stability.csv` và `stability_summary.csv`. Kỳ vọng 30 SHAP raw uniform, B128/E512 cố định, 10 permutations, 23 đơn vị đặc trưng gốc và sai số cộng tính tối đa `1e-5`. E luôn lấy từ dev_eval. Mỗi mô hình có 45 cặp nominal dùng chung seeds và mỗi lần bỏ một seed còn 36 cặp nominal. Báo riêng số hợp lệ và số NA. Jackknife SE chỉ thăm dò có điều kiện trên B/E.
+B đối chiếu manifest nguồn của đúng gói A bàn giao. Phạm vi của B chỉ gồm raw uniform, với 0 refit và 0 SHAP balanced. Chỉ nạp joblib từ thành viên tin cậy. CLI kiểm mã băm, provenance, candidates và ordered draws trước khi nạp. B bàn giao nguyên thư mục `explanations/` với manifest liên kết gói A, `shap-records.json`, `importance.csv`, `stability.csv` và `stability_summary.csv`. Kỳ vọng 30 SHAP raw uniform, B128/E512 cố định, 10 permutations, 23 đơn vị đặc trưng gốc và sai số cộng tính tối đa `1e-5`. E luôn lấy từ dev_eval. Mỗi mô hình có 45 cặp nominal dùng chung seeds và mỗi lần bỏ một seed còn 36 cặp nominal. Báo riêng số hợp lệ và số NA. Jackknife SE chỉ thăm dò có điều kiện trên B/E.
 
 ### Chủ sở hữu · Chấm và tổng hợp
 
