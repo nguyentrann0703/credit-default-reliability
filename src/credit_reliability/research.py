@@ -50,10 +50,13 @@ def run_fit(train,cal,dev,B,E,candidate,config,output,seed,do_shap=True,permutat
             if sha256(output/name)!=digest: raise ValueError('Fit artifact hash mismatch')
         return record
     start=time.perf_counter()
+    attempts=[];completed_base=0;completed_calibrators=0;shap_attempts=0;stage='base_fit'
     try:
         model,attempts=fit_resolved(train,candidate,config.spec['model_seed'],config.threads)
+        completed_base=1;stage='calibration'
         fitted=time.perf_counter()
         variants=fit_calibrators(model,cal[FEATURES],cal[TARGET])
+        completed_calibrators=2;stage='prediction_serialization_reload'
         calibrated=time.perf_counter()
         probabilities={name:predict(dev[FEATURES]) for name,predict in variants.items()}
         model_path=output/'model.joblib'
@@ -70,6 +73,7 @@ def run_fit(train,cal,dev,B,E,candidate,config,output,seed,do_shap=True,permutat
         if reload_error>1e-12: raise ValueError('Reload equivalence failed')
         shap_start=time.perf_counter()
         if do_shap:
+            stage='shap';shap_attempts=1
             phi,base,residual=explain(variants['raw'],B,E,config.spec['explainer_seed'],permutations)
             reference_probability=p_default(model,E[FEATURES])
             residuals=base+phi.sum(axis=1)-reference_probability
@@ -77,6 +81,7 @@ def run_fit(train,cal,dev,B,E,candidate,config,output,seed,do_shap=True,permutat
                 raise ValueError('SHAP base/residual contract failed')
         else:
             phi=np.empty((0,len(FEATURES)));base=np.empty(0);residuals=np.empty(0);reference_probability=np.empty(0);residual=None
+        stage='artifact_write'
         arrays=dict(dev_ids=dev.ID.to_numpy(dtype=np.int64),y=dev[TARGET].to_numpy(dtype=np.int64),
             **probabilities,reference_ids=E.ID.to_numpy(dtype=np.int64),reference_X=E[FEATURES].to_numpy(),
             feature_names=np.array(FEATURES),phi=phi,base=base,residuals=residuals,reference_probability=reference_probability)
@@ -101,7 +106,9 @@ def run_fit(train,cal,dev,B,E,candidate,config,output,seed,do_shap=True,permutat
         return record
     except Exception as exc:
         save_json(output/'failure.json',dict(fit_id=fit_id,status='failed',error=f'{type(exc).__name__}: {exc}',
-            attempts=getattr(exc,'attempts',[])))
+            attempts=getattr(exc,'attempts',attempts),completed_base_fits=completed_base,
+            completed_calibrator_fits=completed_calibrators,shap_attempts=shap_attempts,
+            stage=stage,test_scored=False,calibrator_completion_unknown=stage=='calibration'))
         raise
 
 
@@ -260,6 +267,8 @@ def main():
     parser.add_argument('--output',required=True);parser.add_argument('--selection')
     parser.add_argument('--retry-failed',action='store_true',help='Archive failed CV records, retry only failed folds; completed folds are reused')
     args=parser.parse_args();cfg=ResearchConfig.read(args.config)
+    if cfg.spec['protocol_version']!='0.4':
+        parser.error('Use research_v06 select/dev for v0.6; legacy CV replay is closed for this config')
     frame=load(args.data);source_hash=sha256(args.data)
     if args.stage=='cv':
         _,pool,_,_=research_panels(frame,cfg.spec)

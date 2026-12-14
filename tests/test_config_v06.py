@@ -25,3 +25,11 @@ def test_v06_rejects_scientific_config_mutation(path,value):
     for k in keys[:-1]: target=target[k]
     target[keys[-1]]=value
     with pytest.raises(ValueError): ResearchConfig.from_dict(d)
+
+
+def test_legacy_cli_cannot_replay_cv_with_v06_config(tmp_path):
+    import subprocess,sys,os
+    p=subprocess.run([sys.executable,'-m','credit_reliability.research','cv','--config','configs/dev-v06.json',
+        '--data',str(tmp_path/'missing.xls'),'--output',str(tmp_path/'run')],capture_output=True,text=True,env=dict(os.environ,PYTHONPATH='src'))
+    assert p.returncode!=0 and 'research_v06' in p.stderr and 'FileNotFoundError' not in p.stderr
+    assert not (tmp_path/'run').exists()

@@ -1,6 +1,56 @@
 # Chạy công cụ chuẩn bị tại máy cục bộ
 
-**Thiết kế hiện hành [v0.6](../EXPERIMENTAL_DESIGN.md), runtime vẫn v0.4:** owner Item120 duyệt onehot/uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng theo K04, cố định10seed. 30 primary và tối đa30 supplemental base fits riêng, calibrators độc lập từng nhánh; không reuse giữa weights/SHAP phụ/hybrid10seed. Quyết định sau CV/dev trước test. Lệnh CV/dev/config bên dưới mô tả v0.4 lịch sử; `config.py` chỉ chấp nhận protocol_version0.4, không sửa config để vượt gate hoặc chạy lại để áp v0.6. Cần PR selector/reuse saved selection và kiểm dev mới; main CLI chưa có, Item116/preregistration/main/test riêng chưa mở. [Phụ lục PAY](pay_encoding_cv.md) giữ bytes/provenance bảng; script chỉ đọc evidence, 0 fit/predict/SHAP mới.
+**Thiết kế và driver dev [v0.6](../EXPERIMENTAL_DESIGN.md):** owner Item120 duyệt onehot/uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng theo K04. Driver `research_v06` chỉ mở `select` và `dev`1101/1102; giữ runtime/config/schema v0.4 và pilot riêng. Main CLI chưa có; Item116/preregistration/main/test riêng chưa mở. [Phụ lục PAY](pay_encoding_cv.md) giữ bytes/provenance lịch sử.
+
+## Dev v0.6 — hợp đồng và lệnh
+
+`configs/dev-v06.json` đọc `experiment-v06.json`, được kiểm toàn bộ scientific config,
+không chỉ version. `schemas/artifacts-v3.json` dùng branch `uniform` primary và
+`balanced` supplemental. Cả hai onehot sáu PAY, fit/calibrate độc lập kể cả params
+trùng; cùng ordered draw/cal3000/dev3000, model seed31415; uniform có B128/E512/10
+permutations, balanced không SHAP. Dev đầy đủ:12 base fits,24 calibrators,6 SHAP,
+0 full-pool debug refits. Không chấp nhận main/test seeds hoặc thay budget.
+
+```sh
+PYTHONPATH=src .venv/bin/python -m credit_reliability.research_v06 select --config configs/dev-v06.json --data /path/to/uci_credit_default.xls --cv results/runs/cv-v04-20261214 --output results/runs/selection-v06-new.json
+PYTHONPATH=src .venv/bin/python -m credit_reliability.research_v06 dev --config configs/dev-v06.json --data /path/to/uci_credit_default.xls --selection results/runs/selection-v06-new.json --output results/runs/dev-v06-new
+.venv/bin/python scripts/verify_dev_v06.py --raw /path/to/uci_credit_default.xls --cv results/runs/cv-v04-20261214 --dev results/runs/dev-v06-new --report /path/to/private-report/verification.json
+.venv/bin/python -m pytest -q
+```
+
+`derive_selection(cv_dir,config,pool,source_hash)` kiểm measured context/570
+checkpoints, hashes, raw/pool content/ordered IDs, folds, grid114 và scores/means
+so với Git evidence tại design base863cc061. Toàn bộ dependency fit/scoring gồm
+tuning/models/preprocessing/split/data/calibration/evaluation/artifacts và lock/
+pyproject phải byte-equal measured source1da491c; versions/Python phải khớp.
+Config_id dev mới khác CV cũ được ghi trong compatibility; không miễn kiểm
+dependency. K04 chọn sáu subsets model/onehot/weight, giữ IDs/indices gốc,0 CV mới.
+Selection ràng buộc config dev; không có cơ chế chuyển sang main/test trong PR này.
+
+Bootstrap gọi chung một lần cho18 panels;1000 customer draws seed271835,
+per-seed metric rồi seed mean; canonical sorted panel keys, explicit
+`balanced/model/variant-uniform/model/variant`. Hash positions `<i8` chung và
+linear percentiles được lưu. Đây là conditional uncertainty trên dev, không CI
+hiệu năng test hoặc suy luận giữa hai quy trình với chỉ hai dev seeds.
+
+Table5/6 và Figure2/3 chính chỉ uniform; `supplemental-*` chỉ balanced. Table7/8,
+Figure4/5/importance chỉ uniform. Figure2 raw ROC/PR, PR descending seed traces
+post-step và ascending mean grid pre-step; Figure3 đủ raw/Platt/isotonic.
+Verifier độc lập không import implementation metrics/selector/bootstrap; kiểm
+all1000 draws/deltas, reload trusted local joblib trên dev/E, reliability,
+SHAP/importance/stability, source lineage và all-artifact hashes; không fit/test.
+
+Resume chỉ nhận context/code/environment/data/selection đúng và complete records
+có self-hash cùng đủ bốn serialized/scientific payload hashes. Manifest có self-hash.
+Folder fit dở/lỗi bị chặn trước mọi fit tiếp; giữ nguyên failure metadata và dùng
+run mới sau chẩn đoán, không tự retry hoặc đưa failure/tmp vào success evidence.
+Lỗi sau calibration ghi cả completed base/calibrator counts và SHAP attempts;
+lỗi giữa calibration ghi completion unknown để không giả số fit đã xong.
+RSS là high-water toàn tiến trình macOS, timings từng model trong fit-records;
+không diễn giải RSS thành memory riêng từng estimator. Source phải clean committed
+trước real run; exporter/verifier sửa sau chạy phải ghi source riêng, không relabel.
+
+## Tương thích lịch sử
 
 Đã kiểm trên macOS arm64 với Python **3.11.15**, `.venv` riêng của worktree. Chưa kiểm
 tổ hợp Python/OS khác. `pyproject.toml` khai báo Python tối thiểu 3.11; điều này không

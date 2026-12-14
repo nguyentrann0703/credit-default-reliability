@@ -1,0 +1,301 @@
+{
+  "schema_version": "3.0",
+  "legacy": "artifacts-v2.json and artifacts.json remain immutable v0.4/pilot contracts; v3 is v0.6 dev only",
+  "scope": "development only; partition dev_eval; final test prediction/SHAP forbidden",
+  "types": {
+    "branch": "enum uniform|balanced; uniform primary RQ1-RQ3; balanced supplemental RQ1/RQ2",
+    "seed": "integer training resample seed, authorized dev 1101|1102",
+    "row_id": "integer original ID; customer-level artifacts local only",
+    "draw_index": "zero-based integer ordered bootstrap occurrence",
+    "probability": "float64 finite [0,1], class 1",
+    "NA": "JSON null or CSV empty, only where specified; unexpected NaN/Inf rejected"
+  },
+  "artifacts": {
+    "predictions.csv": {
+      "key": [
+        "run_id",
+        "model",
+        "seed",
+        "branch",
+        "variant",
+        "row_id",
+        "partition",
+        "class_id"
+      ],
+      "columns": [
+        "run_id",
+        "model",
+        "seed",
+        "branch",
+        "variant",
+        "row_id",
+        "partition",
+        "class_id",
+        "y_true",
+        "p_default"
+      ],
+      "constraints": [
+        "identical ordered dev customer panels in every model/seed/branch/variant",
+        "no missing/duplicate key; truth aligned by ID"
+      ]
+    },
+    "draws.csv": {
+      "columns": [
+        "seed",
+        "draw_index",
+        "row_id"
+      ],
+      "key": [
+        "seed",
+        "draw_index"
+      ],
+      "recipe": "class0 then class1; single default_rng(seed); original within-class pool order"
+    },
+    "ordered-ids-private.json": {
+      "fields": [
+        "train",
+        "calibration",
+        "dev_eval",
+        "test",
+        "B",
+        "E",
+        "train_pool"
+      ],
+      "hash": "SHA256 <i8 C-order IDs; B/E fixed protocol hashes; test membership only"
+    },
+    "shap_values.csv": {
+      "key": [
+        "run_id",
+        "model",
+        "seed",
+        "branch",
+        "row_id",
+        "feature"
+      ],
+      "columns": [
+        "run_id",
+        "model",
+        "seed",
+        "branch",
+        "row_id",
+        "feature",
+        "phi",
+        "base_value",
+        "residual",
+        "variant",
+        "class_id",
+        "output_space"
+      ],
+      "constraints": [
+        "uniform primary only; raw class1 probability identity",
+        "23 original units; full signed phi, base and residual",
+        "abs residual <=1e-5"
+      ]
+    },
+    "fits/*/arrays.npz": {
+      "fields": [
+        "dev_ids",
+        "y",
+        "raw",
+        "platt",
+        "isotonic",
+        "reference_ids",
+        "reference_X",
+        "feature_names",
+        "phi",
+        "base",
+        "residuals",
+        "reference_probability"
+      ],
+      "supplement": "empty phi/base/residuals: no SHAP supplement",
+      "load": "allow_pickle=False"
+    },
+    "fits/*/complete.json": {
+      "required": [
+        "fit_id",
+        "status",
+        "candidate",
+        "config_id",
+        "seed",
+        "train_hash",
+        "calibration_hash",
+        "dev_hash",
+        "B_hash",
+        "E_hash",
+        "data_content_hash",
+        "code_sha256",
+        "attempts",
+        "parameters",
+        "artifacts",
+        "reload_max_error",
+        "test_scored",
+        "record_sha256",
+        "weight_sha256",
+        "weight_sum",
+        "class_counts",
+        "calibration_weight"
+      ],
+      "reload": "all dev class1 predictions atol1e-12 rtol0 after trusted local joblib load; each artifact SHA256"
+    },
+    "stability.csv": {
+      "key": [
+        "model",
+        "run_a",
+        "run_b"
+      ],
+      "measures": [
+        "spearman",
+        "jaccard_5",
+        "jaccard_10",
+        "jaccard_positive_5",
+        "jaccard_positive_10"
+      ],
+      "flags_per_endpoint": [
+        "n_nonzero",
+        "vector_constant",
+        "spearman_undefined",
+        "undefined_reason",
+        "top_5_has_zero",
+        "top_5_zero_count",
+        "boundary_tie_count_5",
+        "top_10_has_zero",
+        "top_10_zero_count",
+        "boundary_tie_count_10"
+      ],
+      "nullable": [
+        "spearman when constant",
+        "positive Jaccard when both positive sets empty"
+      ],
+      "empty": "one seed writes headers, zero rows; never an unreadable empty file"
+    },
+    "stability_summary.csv": {
+      "key": [
+        "model",
+        "measure"
+      ],
+      "required": [
+        "seed_count",
+        "mean",
+        "valid_pairs",
+        "na_pairs",
+        "nominal_pairs",
+        "leave_valid_pairs",
+        "leave_means",
+        "jackknife_se",
+        "se_na_reason",
+        "interpretation"
+      ],
+      "NA": "no valid pair or undefined leave-one mean, including R=2 jackknife"
+    },
+    "conditional-dev-bootstrap.json": {
+      "required": [
+        "label",
+        "n",
+        "seed",
+        "seed_units",
+        "percentile_method",
+        "intervals",
+        "panel_order",
+        "cross_weight_sign",
+        "cross_weight_keys",
+        "customer_draws_sha256"
+      ],
+      "constraints": [
+        "1000 shared customer draws; 271835; class0 then class1",
+        "per-seed metric then seed mean; paired differences",
+        "linear percentile 2.5/97.5; fixed model conditional dev only",
+        "18 panels sorted lexicographically; one shared 1000 draws across all models/weights/seeds/variants",
+        "explicit cross-weight balanced - uniform independent of dict insertion order"
+      ]
+    },
+    "CV": {
+      "fold_key": [
+        "cv_id",
+        "candidate_id",
+        "fold"
+      ],
+      "expected": "114 candidates, 570 complete folds; all errors and convergence retries retained; no incomplete candidate selection",
+      "resume": "config/content/source/environment identity and record SHA256; atomic checkpoint, completed fits reused; --retry-failed archives failures"
+    },
+    "exports": {
+      "tables": [
+        "table5.csv",
+        "table6.csv",
+        "table7.csv",
+        "table8.csv",
+        "supplemental-table5.csv",
+        "supplemental-table6.csv"
+      ],
+      "figures": [
+        "figure2",
+        "figure3",
+        "figure4-lr",
+        "figure4-tree",
+        "figure4-xgb",
+        "figure5",
+        "importance",
+        "supplemental-figure2",
+        "supplemental-figure3"
+      ],
+      "formats": [
+        "png",
+        "svg"
+      ],
+      "provenance": "export-provenance.json; development labels, source run, actual seed count; dev representative1101 preselected",
+      "branch_roles": "table5/6 figure2/3 uniform primary; supplemental-* balanced; table7/8 figure4/5 importance uniform only"
+    },
+    "manifest.json": {
+      "required": [
+        "schema_version",
+        "status",
+        "mode",
+        "protocol_status",
+        "run_id",
+        "config",
+        "config_id",
+        "source_sha256",
+        "provenance",
+        "B_sha256",
+        "E_sha256",
+        "pool_sha256",
+        "partition_counts",
+        "train_pool_n",
+        "seed_count",
+        "seeds",
+        "post_cv_debug_refits",
+        "calibrator_fits",
+        "shap_runs",
+        "test_scored",
+        "test_predict_calls",
+        "artifact_sha256",
+        "primary_base_fits",
+        "supplemental_base_fits",
+        "base_fit_attempts",
+        "new_cv_fits",
+        "manifest_sha256",
+        "selection_id",
+        "selection_sha256",
+        "max_rss_bytes"
+      ],
+      "artifact_paths": "relative; all measured/serialized/export files, excluding self"
+    },
+    "selection.json": {
+      "required": [
+        "selection_id",
+        "config_id",
+        "cv_id",
+        "cv_fits",
+        "new_cv_fits",
+        "branches",
+        "context",
+        "compatibility"
+      ],
+      "constraints": [
+        "CV570 historical immutable anchor at design-base Git commit",
+        "raw/pool ordered IDs/content, folds/grid114, means, checkpoint hashes and scores checked",
+        "transitive fitting/scoring dependency files byte-equal to measured source",
+        "no new CV; K04 within model/onehot/weight, original IDs/indices retained"
+      ]
+    }
+  }
+}
