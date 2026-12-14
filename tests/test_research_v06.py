@@ -56,6 +56,17 @@ def test_two_branch_driver_fits_independently_and_never_predicts_test(tmp_path,m
     def forbidden(*a,**kw): raise AssertionError('unexpected repeated fit')
     monkeypatch.setattr(legacy,'fit_resolved',forbidden)
     r.run_dev(f,cfg,selection,tmp_path/'run','synthetic')
+    extra=tmp_path/'run'/'extra.txt'
+    extra.touch()
+    with pytest.raises(ValueError,match='artifact set'):
+        r.run_dev(f,cfg,selection,tmp_path/'run','synthetic')
+    extra.unlink()
+    # Simulate an interruption just before the final bundle manifest.
+    (tmp_path/'run'/'manifest.json').unlink()
+    resumed=r.run_dev(f,cfg,selection,tmp_path/'run','synthetic')
+    assert resumed['new_base_fits']==0 and resumed['reused_base_fits']==12
+    assert resumed['base_fit_attempts']==result['base_fit_attempts']
+    assert all(row['reused'] for row in read_json(tmp_path/'run'/'fit-records.json'))
     path=tmp_path/'run'/records[-1]['path']/'complete.json'
     d=read_json(path);d['candidate']['weight']='uniform'
     from credit_reliability.artifacts import save_json

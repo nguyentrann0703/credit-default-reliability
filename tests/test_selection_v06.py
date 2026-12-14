@@ -63,3 +63,12 @@ def test_dependency_mismatch_and_changed_pool_fail_closed(real_inputs,monkeypatc
         p=original();p['source_files']['src/credit_reliability/models.py']='changed';return p
     monkeypatch.setattr(s,'provenance',changed)
     with pytest.raises(ValueError,match='dependency'): s.derive_selection('results/runs/cv-v04-20261214',cfg,pool,source)
+
+
+def test_cv_fold_recipe_reads_spec_values():
+    from sklearn.model_selection import StratifiedKFold
+    from credit_reliability.selection_v06 import fold_splitter
+    spec={'cv_seed':37,'tuning':{'cv_folds':3,'shuffle':True,'random_state':37}}
+    splitter=fold_splitter(spec)
+    assert isinstance(splitter,StratifiedKFold)
+    assert (splitter.n_splits,splitter.shuffle,splitter.random_state)==(3,True,37)
