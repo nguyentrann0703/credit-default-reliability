@@ -2,75 +2,64 @@ name: Task
 description: Đầu việc nghiên cứu, code hoặc tài liệu với đầu ra và cách nghiệm thu rõ ràng.
 title: "[Task] "
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Một issue cho một đầu ra có thể nghiệm thu. Đọc [PLAN](https://github.com/nguyentrann0703/credit-default-reliability/blob/main/PLAN.md) và [CONTRIBUTING](https://github.com/nguyentrann0703/credit-default-reliability/blob/main/CONTRIBUTING.md).
-        Trước khi bắt đầu, ghi một người phụ trách và một người nhận tiếp/review; không cần có sẵn dataset hay run ID cho việc tài liệu.
-  - type: input
-    id: plan-task
-    attributes:
-      label: Task / mục trong PLAN
-      description: Ghi số Task, mục hoặc URL; việc chung ngoài PLAN có thể ghi không áp dụng và lý do.
-      placeholder: "Task 3 — Data Dictionary; hoặc chung — hướng dẫn repo"
-    validations:
-      required: false
-  - type: dropdown
-    id: rq
-    attributes:
-      label: RQ liên quan
-      description: Chọn RQ chính; ghi thêm trong mục tiêu nếu liên quan nhiều RQ.
-      options:
-        - RQ1
-        - RQ2
-        - RQ3
-        - Chung / không áp dụng
-    validations:
-      required: false
   - type: textarea
     id: goal
     attributes:
-      label: Mục tiêu và lý do
-      placeholder: Đầu ra này giải quyết điều gì và giúp ai thực hiện bước tiếp theo?
+      label: Mục tiêu
+      description: Nêu một mục tiêu có thể nghiệm thu và lý do thực hiện. Điền Task hoặc mục trong PLAN và các RQ liên quan. Với việc chung, ghi “Chung / không áp dụng” và lý do.
+      value: |
+        <!-- Viết mục tiêu và lý do tại đây. -->
+
+        #### Liên hệ kế hoạch và câu hỏi nghiên cứu
+
+        - PLAN —
+        - RQ —
     validations:
       required: true
-  - type: input
-    id: handoff
-    attributes:
-      label: Người phụ trách → người nhận tiếp / reviewer
-      placeholder: Tên hoặc GitHub handle; có thể bổ sung trước khi bắt đầu.
-    validations:
-      required: false
   - type: textarea
     id: inputs
     attributes:
-      label: Đầu vào và phụ thuộc
-      description: Link tài liệu, issue, quyết định còn mở hoặc dữ liệu cần thiết; ghi không áp dụng nếu không có.
+      label: Đầu vào
+      description: Liệt kê tài liệu, dữ liệu, cấu hình hoặc hiện vật cần dùng. Ghi “Không có” nếu không cần đầu vào.
     validations:
       required: false
   - type: textarea
+    id: work
+    attributes:
+      label: Công việc
+      description: Viết checklist các bước thực hiện, mỗi mục bắt đầu bằng một động từ.
+      placeholder: "- [ ] Kiểm tra ..."
+    validations:
+      required: true
+  - type: textarea
     id: outputs
     attributes:
-      label: Đầu ra dự kiến
-      description: Nêu file/tài liệu; thêm schema hoặc artifact khi liên quan. Không cần run ID cho docs-only.
-      placeholder: "Ví dụ: CONTRIBUTING.md; hoặc docs/data_dictionary.md với tên biến, ý nghĩa, kiểu và mã giá trị."
+      label: Đầu ra
+      description: Nêu tên tệp, báo cáo hoặc hiện vật bàn giao và cấu trúc cần có. Ghi vị trí lưu riêng nếu đầu ra không đưa vào Git.
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
-      label: Done when — tiêu chí và cách kiểm
-      description: Viết checklist có thể kiểm chứng; ghi cách kiểm từng đầu ra. Task chỉ Done sau PR được review và merge.
+      label: Tiêu chí hoàn thành
+      description: Viết checklist có thể kiểm chứng và nêu cách kiểm từng đầu ra. Nếu có PR, đính kèm bằng chứng kiểm và chờ người khác phê duyệt trước khi merge.
       placeholder: |
-        - [ ] Đầu ra ... đáp ứng ...; kiểm bằng ...
-        - [ ] Tài liệu/bàn giao được cập nhật nếu liên quan.
-        - [ ] PR có bằng chứng kiểm, được reviewer khác approve và đã merge.
+        - [ ] Xác nhận ... bằng cách ...
+        - [ ] Cập nhật tài liệu hoặc bàn giao nếu liên quan.
+        - [ ] PR có bằng chứng kiểm, đã được người khác phê duyệt và đã merge.
     validations:
       required: true
   - type: textarea
     id: exclusions
     attributes:
-      label: Giới hạn phạm vi / không làm
-      description: Nêu việc để sau, giả định chưa chốt hoặc blocker; phân biệt pilot và thực nghiệm chính nếu có.
+      label: Giới hạn phạm vi
+      description: Nêu việc để sau, giới hạn chia sẻ hiện vật và giới hạn thực thi. Phân biệt pilot và thực nghiệm chính khi liên quan.
     validations:
       required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Phụ thuộc
+      description: Liệt kê issue phải hoàn tất và quyết định hoặc ủy quyền cần có. Dẫn issue đã tạo bằng `#<số thật>`. Ghi “Không có” nếu không phụ thuộc.
+    validations:
+      required: true
