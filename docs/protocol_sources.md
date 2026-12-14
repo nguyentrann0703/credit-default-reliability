@@ -18,3 +18,7 @@ Không gọi danh mục PDF chưa xác minh là đã xác minh.
 Ghi công dữ liệu: Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine
 Learning Repository. DOI [10.24432/C55S3H](https://doi.org/10.24432/C55S3H), CC BY 4.0.
 Giấy phép dữ liệu không cấp giấy phép phần mềm cho kho mã này.
+
+## Bổ sung v0.5 — truy cập 14/12/2026
+
+Đã đối chiếu metadata UCI chính thức, mục categorical preprocessing của [scikit-learn 1.7](https://scikit-learn.org/1.7/modules/preprocessing.html), §3.1 của [Lin và Wang (2025)](https://www.mdpi.com/2227-9091/13/12/238) và abstract/framework của [Tschalzev et al. (2024), A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data](https://proceedings.neurips.cc/paper_files/paper/2024/file/ae00e5ce7142d02e30a8235ede1ec6fc-Paper-Datasets_and_Benchmarks_Track.pdf). Lin/Wang có tiền lệ one-hot payment status; tài liệu sklearn giải thích categorical encoding; benchmarking nêu preprocessing/HPO ảnh hưởng so sánh mô hình. Đây là rationale cho kiểm soát biểu diễn chung và báo cáo phụ lục tuning-conditional, không chứng minh onehot tối ưu/công bằng tuyệt đối. Không chép cách tác giả khác diễn giải mã raw chưa có căn cứ vào từ điển dữ liệu dự án; không gọi lần đọc có giới hạn này là hoàn tất Task2.

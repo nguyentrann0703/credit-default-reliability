@@ -2,7 +2,7 @@
 
 **Tên đầy đủ:** *Beyond Discrimination: An Empirical Evaluation of Predictive Performance, Probability Calibration, and Explanation Stability in Credit Default Prediction*
 
-**Trạng thái ngày 13/12/2026:** đề cương và chuẩn bị tài liệu; chưa có kết quả thực nghiệm trong dự án.
+**Trạng thái ngày 14/12/2026:** đã có pipeline/CV train-only/dev v0.4; chưa có kết quả main/test cuối. Thiết kế [v0.5](EXPERIMENTAL_DESIGN.md) ghi quyết định owner one-hot PAY chung và [phụ lục TRAIN-CV so hybrid](docs/pay_encoding_cv.md), sau khi xem CV/dev, trước test. Trọng số chính còn pending; không suy ra phê duyệt riêng của giảng viên hoặc đã khóa preregistration. Nội dung đề cương bên dưới giữ phạm vi gốc.
 
 Bản Markdown này chuyển nội dung từ dàn ý PDF 12 trang mà chủ sở hữu xác nhận đã được duyệt. Phần diễn giải tiếng Việt giúp người đọc hiểu độc lập; không có nghĩa giảng viên đã duyệt riêng từng diễn giải trong Markdown. PDF gốc `02_Mo_ta.pdf` được giữ cục bộ làm nguồn gốc đối chiếu, không phải tài liệu bắt buộc để hiểu đề cương trên GitHub. Bố cục mục 1–5, phụ lục và số Table/Figure được giữ theo nguồn. Đây là kế hoạch nghiên cứu, không phải bài báo đã có mô hình hoặc kết quả.
 

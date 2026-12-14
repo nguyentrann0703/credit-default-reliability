@@ -1,5 +1,7 @@
 # Bàn giao nhóm — đã chuẩn bị, chưa gửi
 
+**Thiết kế v0.5, 14/12/2026:** owner chốt one-hot chung cho sáu PAY ở ba họ và [phụ lục TRAIN-CV onehot/hybrid](pay_encoding_cv.md). Weight chính pending riêng; không lấy winners mixed encoding v0.4 làm main mới. Các hiện vật/nhánh selected/uniform bên dưới là v0.4 lịch sử. Cần weight decision, đối chiếu K06 roles, cập nhật selector/code và dev check mới trước main; không triển khai main CLI hoặc mở preregistration/test ở tác vụ này. B128/E512/10 permutations và 23 đơn vị SHAP gốc giữ nguyên.
+
 Chưa được cung cấp tên thành viên. Các phân vai này là đề xuất để điều phối viên
 xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai thành viên.
 
