@@ -1,6 +1,6 @@
 # Chạy công cụ chuẩn bị tại máy cục bộ
 
-**Thiết kế và driver dev [v0.6](../EXPERIMENTAL_DESIGN.md):** owner Item120 duyệt onehot/uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng theo K04. Driver `research_v06` chỉ mở `select` và `dev`1101/1102; giữ runtime/config/schema v0.4 và pilot riêng. Main CLI chưa có; Item116/preregistration/main/test riêng chưa mở. [Phụ lục PAY](pay_encoding_cv.md) giữ bytes/provenance lịch sử.
+**Thiết kế và driver dev [v0.6](../EXPERIMENTAL_DESIGN.md):** owner Item120 duyệt onehot/uniform chung primary RQ1–RQ3, balanced bổ sung RQ1/RQ2 tune params riêng theo K04. Driver `research_v06` chỉ mở `select` và `dev`1101/1102; giữ runtime/config/schema v0.4 và pilot riêng. PR #12 đã merge và chủ sở hữu đã nghiệm thu Item116. CLI batch Item123 có [hướng dẫn riêng](main_run_guide.md) cho các stage và bàn giao. Preregistration/main/test thật chưa mở. [Phụ lục PAY](pay_encoding_cv.md) giữ bytes/provenance lịch sử.
 
 ## Dev v0.6 — hợp đồng và lệnh
 
@@ -25,7 +25,7 @@ tuning/models/preprocessing/split/data/calibration/evaluation/artifacts và lock
 pyproject phải byte-equal measured source1da491c; versions/Python phải khớp.
 Config_id dev mới khác CV cũ được ghi trong compatibility; không miễn kiểm
 dependency. K04 chọn sáu subsets model/onehot/weight, giữ IDs/indices gốc,0 CV mới.
-Selection ràng buộc config dev; không có cơ chế chuyển sang main/test trong PR này.
+Selection lịch sử ràng buộc config dev v0.6. CLI batch kiểm lại selection với đúng config đó rồi ràng buộc kết quả vào config execution riêng.
 
 Bootstrap gọi chung một lần cho18 panels;1000 customer draws seed271835,
 per-seed metric rồi seed mean; canonical sorted panel keys, explicit
@@ -42,7 +42,7 @@ SHAP/importance/stability, source lineage và all-artifact hashes; không fit/te
 
 Resume chỉ nhận context/code/environment/data/selection đúng và complete records
 có self-hash cùng đủ bốn serialized/scientific payload hashes. Manifest có self-hash.
-Folder fit dở/lỗi bị chặn trước mọi fit tiếp; giữ nguyên failure metadata và dùng
+Tập tệp và mã băm của manifest hoàn chỉnh phải khớp toàn bộ. Lượt resume một phần ghi fit newly fitted/reused và attempts cộng dồn riêng. Folder fit dở/lỗi bị chặn trước mọi fit tiếp; giữ nguyên failure metadata và dùng
 run mới sau chẩn đoán, không tự retry hoặc đưa failure/tmp vào success evidence.
 Lỗi sau calibration ghi cả completed base/calibrator counts và SHAP attempts;
 lỗi giữa calibration ghi completion unknown để không giả số fit đã xong.

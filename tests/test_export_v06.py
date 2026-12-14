@@ -14,6 +14,8 @@ def test_synthetic_export_tables_and_all_actual_plot_files(tmp_path,monkeypatch)
     original_save=Figure.savefig
     def capture(figure,path,*args,**kwargs):
         if str(path).endswith('figure2.png'):
+            table = 'Supplemental Table 5' if 'supplemental-' in str(path) else 'Table 5'
+            assert figure._suptitle.get_text().endswith(f'AUC/AP chính ở {table}')
             plotted.extend([[line for line in ax.lines] for ax in figure.axes])
         return original_save(figure,path,*args,**kwargs)
     monkeypatch.setattr(Figure,'savefig',capture)

@@ -16,11 +16,11 @@ def curve_grids(y,p):
         fpr=fpr,tpr=tpr,recall=recall,precision=precision)
 
 
-def make_figure2(prediction, seed_count, branches=('main','uniform')):
+def make_figure2(prediction, seed_count, branches=('main','uniform'), *, table_name='Table 5', label=None):
     """Build ROC/PR from saved probabilities without fitting or exporting other outputs."""
     import matplotlib.pyplot as plt
     import pandas as pd
-    label=f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính'
+    label=label or f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính'
     colors={'lr':'#0072B2','tree':'#D55E00','xgb':'#009E73'}
     styles={'lr':'-','tree':'--','xgb':'-.'}
     curve_rows=[]
@@ -45,11 +45,11 @@ def make_figure2(prediction, seed_count, branches=('main','uniform')):
             axes[row,0].set(xlabel='Tỷ lệ dương giả',ylabel='Tỷ lệ dương thật',title=f'{branch}: ROC gốc')
             axes[row,1].set(xlabel='Độ bao phủ (Recall)',ylabel='Độ chính xác (Precision)',title=f'{branch}: PR gốc')
             for ax in axes[row]: ax.set_xlim(0,1);ax.set_ylim(0,1.02);ax.legend(loc='lower right')
-        fig.suptitle('Figure 2 — '+label+'\nNét mờ: từng seed; nét đậm: lưới cố định 1001 điểm; AUC/AP chính ở Table 5')
+        fig.suptitle('Figure 2 — '+label+f'\nNét mờ: từng seed; nét đậm: lưới cố định 1001 điểm; AUC/AP chính ở {table_name}')
     return fig,pd.DataFrame(curve_rows)
 
 
-def export_research(output,tables,config):
+def export_research(output,tables,config,*,partition='dev_eval',explanation_root=None,source_run=None):
     """Reusable K13 exports, always labeled with actual source/run and seed quantity."""
     import matplotlib
     matplotlib.use('Agg')
@@ -59,12 +59,18 @@ def export_research(output,tables,config):
     from .data import FEATURES
     from .artifacts import save_json
     output=Path(output)
+    source_run=output.name if source_run is None else source_run
     destination=output/'exports';destination.mkdir(exist_ok=True)
     seed_count=len(config.seeds)
     v06=config.spec['protocol_version']=='0.6'
     primary='uniform' if v06 else 'main'
     branch_groups=[('',['uniform']),('supplemental-',['balanced'])] if v06 else [('', ['main','uniform'])]
-    label=f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính'
+    test_scored=partition=='test'
+    scope='main' if test_scored else 'development_only'
+    label=(f'CHÍNH — {seed_count} seeds · tập test' if test_scored else
+           f'PHÁT TRIỂN — {seed_count} seeds; dev_eval; không phải kết quả chính')
+    shap_label=(f'CHÍNH — {seed_count} seeds · tham chiếu E cố định từ dev_eval'
+                if test_scored else label)
     colors={'lr':'#0072B2','tree':'#D55E00','xgb':'#009E73'}
     styles={'lr':'-','tree':'--','xgb':'-.'}
     metrics=tables['metrics']
@@ -72,7 +78,7 @@ def export_research(output,tables,config):
     table56=metrics.groupby(['branch','model','variant'],sort=False)[measures].agg(['mean','std','count'])
     table56.columns=['_'.join(k) for k in table56.columns]
     table56=table56.reset_index()
-    table56.insert(0,'source_run',output.name);table56.insert(0,'scope','development_only')
+    table56.insert(0,'source_run',source_run);table56.insert(0,'scope',scope)
     for prefix,branches in branch_groups:
         selected=table56[table56.branch.isin(branches)]
         selected.to_csv(destination/f'{prefix}table5.csv',index=False,float_format='%.17g')
@@ -80,10 +86,10 @@ def export_research(output,tables,config):
     table7=tables['importance'].groupby(['model','feature'],sort=False).mean_abs_shap.agg(['mean','std','count']).reset_index()
     table7['rank']=table7.groupby('model')['mean'].rank(method='average',ascending=False)
     table7=table7.sort_values(['model','mean','feature'],ascending=[True,False,True])
-    table7.insert(0,'source_run',output.name);table7.insert(0,'scope','development_only')
+    table7.insert(0,'source_run',source_run);table7.insert(0,'scope',scope)
     table7.to_csv(destination/'table7.csv',index=False,float_format='%.17g')
     table8=tables['stability_summary'].copy()
-    table8.insert(0,'source_run',output.name);table8.insert(0,'scope','development_only')
+    table8.insert(0,'source_run',source_run);table8.insert(0,'scope',scope)
     table8.to_csv(destination/'table8.csv',index=False,float_format='%.17g')
     tables['importance'].drop_duplicates(['model','seed']).drop(columns=['feature','mean_abs_shap','rank']).to_csv(destination/'stability-flags.csv',index=False)
     tables['reliability'].to_csv(destination/'per-seed-reliability.csv',index=False,float_format='%.17g')
@@ -95,7 +101,8 @@ def export_research(output,tables,config):
     with plt.rc_context({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False}):
         for prefix,branches in branch_groups:
             role=('Primary uniform' if prefix=='' else 'Supplemental balanced') if v06 else ''
-            fig,curve_rows=make_figure2(tables['predictions'],seed_count,branches)
+            fig,curve_rows=make_figure2(tables['predictions'],seed_count,branches,
+                table_name='Supplemental Table 5' if prefix else 'Table 5',label=label)
             fig.suptitle(role+' — '+fig._suptitle.get_text())
             save(fig,prefix+'figure2')
             curve_rows.to_csv(destination/f'{prefix}curve-grids.csv',index=False,float_format='%.17g')
@@ -117,13 +124,14 @@ def export_research(output,tables,config):
             fig.suptitle(role+' — Figure 3 — '+label+'\n10 khoảng K07; khoảng rỗng là ngắt nét; số khách mỗi khoảng ở per-seed-reliability.csv')
             save(fig,prefix+'figure3')
         for model in ['lr','tree','xgb']:
-            path=output/'fits'/f's{config.representative_seed}-{model}-{primary}'/'arrays.npz'
-            arrays=np.load(path,allow_pickle=False)
-            explanation=shap.Explanation(values=arrays['phi'],base_values=arrays['base'],
-                data=arrays['reference_X'],feature_names=FEATURES)
+            root=Path(explanation_root) if explanation_root is not None else output
+            path=root/'fits'/f's{config.representative_seed}-{model}-{primary}'/'arrays.npz'
+            with np.load(path,allow_pickle=False) as arrays:
+                explanation=shap.Explanation(values=arrays['phi'],base_values=arrays['base'],
+                    data=arrays['reference_X'],feature_names=FEATURES)
             ax=shap.plots.beeswarm(explanation,max_display=23,show=False,plot_size=(10,10),color_bar_label='Giá trị đặc trưng')
             ax.set_xlabel('SHAP trên xác suất vỡ nợ gốc (class 1)')
-            ax.set_title(f'Figure 4 — {model.upper()} — seed {config.representative_seed} chọn trước\n'+label,fontsize=10)
+            ax.set_title(f'Figure 4 — {model.upper()} — seed {config.representative_seed} chọn trước\n'+shap_label,fontsize=10)
             fig=ax.figure;fig.subplots_adjust(top=.91,bottom=.08,left=.24)
             save(fig,f'figure4-{model}')
         fig,axes=plt.subplots(1,3,figsize=(16,8),layout='constrained')
@@ -131,7 +139,7 @@ def export_research(output,tables,config):
             values=table7[table7.model.eq(model)].head(10).iloc[::-1]
             ax.barh(values.feature,values['mean'],xerr=values['std'].fillna(0),color=colors[model],capsize=2)
             ax.set(xlabel='Trung bình seed của mean |SHAP|',title=model.upper(),xlim=(0,None))
-        fig.suptitle('Mức quan trọng — '+label+'\nTop 10 từ Table 7; thanh sai số: ±1 SD giữa seeds (ddof=1), không phải CI')
+        fig.suptitle('Mức quan trọng — '+shap_label+'\nTop 10 từ Table 7; thanh sai số: ±1 SD giữa seeds (ddof=1), không phải CI')
         save(fig,'importance')
         fig,axes=plt.subplots(5,3,figsize=(12,17),layout='constrained')
         measures_stability=['spearman','jaccard_5','jaccard_10','jaccard_positive_5','jaccard_positive_10']
@@ -152,25 +160,32 @@ def export_research(output,tables,config):
                 ax.set(xticks=range(len(seeds)),xticklabels=seeds,yticks=range(len(seeds)),yticklabels=seeds,
                        title=f'{model.upper()} / {measure}\n{int(pairs[measure].notna().sum())}/{len(pairs)} cặp hợp lệ')
                 ax.tick_params(labelsize=8);fig.colorbar(im,ax=ax,shrink=.7)
-        fig.suptitle('Figure 5 — '+label+'\nCặp dùng chung seeds; không độc lập. Jackknife SE thăm dò ở Table 8; hai seeds: SE=NA')
+        se_note=' Hai seeds: SE=NA.' if seed_count==2 else ''
+        fig.suptitle('Figure 5 — '+shap_label+'\nCặp dùng chung seeds; không độc lập. Jackknife SE thăm dò ở Table 8.'+se_note)
         save(fig,'figure5')
     descriptions={
         'figure2':'ROC và PR gốc từng seed và trung bình trên lưới; bảng AUC/AP tính riêng từng seed.',
         'figure3':'Reliability từng seed ở 10 khoảng cố định; mọi khoảng rỗng và số khách giữ trong CSV.',
-        'figure4':'Beeswarm có dấu trên cùng 512 khách E; seed diagnostic chọn trước, không chọn seed tốt nhất.',
+        'figure4':('Beeswarm có dấu trên cùng 512 khách E, dùng seed đại diện đã định trước.'
+                   if test_scored else 'Beeswarm có dấu trên cùng 512 khách E; seed diagnostic chọn trước, không chọn seed tốt nhất.'),
         'figure5':'Ma trận đối xứng tất cả cặp seed sẵn có cho Spearman, Top5/10 fixed và positive.',
         'importance':'Mean seed của mean_E absolute SHAP; thanh sai số ±SD ddof1.'}
-    save_json(destination/'export-provenance.json',dict(scope='development_only',run_id=output.name,
+    save_json(destination/'export-provenance.json',dict(scope=scope,run_id=source_run,
         protocol_version=config.spec['protocol_version'],primary_branch=primary,
         supplemental_branch='balanced' if v06 else 'uniform',
         seed_count=seed_count,seeds=list(config.seeds),representative_seed=config.representative_seed,
         table7_statistic='mean_seed(mean_E(abs(phi))) and sample SD ddof1',
-        descriptions=descriptions,test_scored=False))
-    lines=[f"# Báo cáo tích hợp phát triển v{config.spec['protocol_version']}",'',label,'',f'Run: `{output.name}`; seeds {list(config.seeds)}.',
-        'Preregistration chưa khóa; main 2101–2110 và test cuối chưa chạy. Các số này chỉ kiểm pipeline, không trả lời RQ.',
+        descriptions=descriptions,test_scored=test_scored,evaluation_partition=partition,shap_reference_partition='dev_eval'))
+    phase='thực nghiệm chính' if test_scored else 'tích hợp phát triển'
+    purpose=('RQ1 và RQ2 dùng test đã chấm. RQ3 dùng nền B và tham chiếu E cố định, E lấy từ dev_eval.'
+             if test_scored else 'Các số phát triển này chỉ kiểm pipeline, không trả lời RQ.')
+    inference=('Bootstrap khách test cho khoảng 95% có điều kiện trên các mô hình đã fit. '
+               'Mỗi mô hình có 45 cặp seed phụ thuộc và jackknife SE thăm dò có điều kiện trên B/E.'
+               if test_scored else 'Hai seed chỉ có một cặp/mô hình: stability mô tả, jackknife SE không xác định. Bootstrap dev chỉ có điều kiện trên mô hình đã fit.')
+    lines=[f"# Báo cáo {phase} v{config.spec['protocol_version']}",'',label,'',f'Run: `{source_run}`; seeds {list(config.seeds)}.',
+        purpose,
         '','[Table 5](table5.csv), [Table 6](table6.csv), [Table 7](table7.csv), [Table 8](table8.csv).',
-        '','Hai seed chỉ có một cặp/mô hình: stability mô tả, jackknife SE không xác định. Bootstrap dev chỉ có điều kiện trên mô hình đã fit.',
-        'Bản xuất chưa nhắm tạp chí cụ thể; hình/bảng cuối cần dữ liệu main đã được phép và review.','']
+        '',inference,'']
     for name in ['figure2','figure3','figure4-lr','figure4-tree','figure4-xgb','importance','figure5']:
         desc=descriptions['figure4' if name.startswith('figure4') else name]
         lines.extend([f'![{desc}]({name}.png)','',desc,''])

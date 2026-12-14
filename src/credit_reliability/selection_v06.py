@@ -27,6 +27,13 @@ def historical(path):
     return subprocess.check_output(['git','show',DESIGN_BASE+':'+path],cwd=Path(__file__).resolve().parents[2])
 
 
+def fold_splitter(spec):
+    tuning=spec['tuning']
+    if tuning['random_state']!=spec['cv_seed']:
+        raise ValueError('CV seed declarations differ')
+    return StratifiedKFold(tuning['cv_folds'],shuffle=tuning['shuffle'],random_state=spec['cv_seed'])
+
+
 def derive_selection(cv_dir,config,pool,source_hash):
     if config.spec['protocol_version']!='0.6': raise ValueError('v0.6 config required')
     cv=Path(cv_dir).resolve()
@@ -57,9 +64,10 @@ def derive_selection(cv_dir,config,pool,source_hash):
     if len(by_id)!=114: raise ValueError('Duplicate candidates')
     scores=pd.read_csv(cv/'scores.csv',float_precision='round_trip').set_index('fit_id')
     paths=list((cv/'folds').glob('*.json'))
-    if len(paths)!=570 or len(scores)!=570 or not scores.index.is_unique:
+    expected_fits=len(grid)*config.spec['tuning']['cv_folds']
+    if len(paths)!=expected_fits or len(scores)!=expected_fits or not scores.index.is_unique:
         raise ValueError('Complete CV570 required')
-    folds=list(StratifiedKFold(5,shuffle=True,random_state=57721).split(pool,pool[TARGET]))
+    folds=list(fold_splitter(config.spec).split(pool,pool[TARGET]))
     expected_paths=set()
     for candidate in grid:
         values=[]
@@ -92,7 +100,7 @@ def derive_selection(cv_dir,config,pool,source_hash):
     branches={b:{m:select([r for r in summaries if r['model']==m and r['pay']=='onehot' and r['weight']==b])
         for m in ('lr','tree','xgb')} for b in ('uniform','balanced')}
     result=dict(schema_version='3.0',protocol_version='0.6',status='complete',config_id=config.config_id,
-        cv_id=context['cv_id'],cv_fits=570,new_cv_fits=0,test_scored=False,branches=branches,
+        cv_id=context['cv_id'],cv_fits=expected_fits,new_cv_fits=0,test_scored=False,branches=branches,
         cv_directory=str(cv),context=context,compatibility=dict(design_base=DESIGN_BASE,
         fit_dependencies_byte_equal=True,dependency_hashes=dependency_hashes,
         data_content_checked=True,fold_order_checked=True,historical_grid_checked=True,

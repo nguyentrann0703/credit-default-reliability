@@ -13,11 +13,21 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Bộ tài liệu GitHub | Đã chuẩn bị trong lần cập nhật 13/12/2026 | PROPOSAL, PLAN, PROGRESS, README và .gitignore |
 | Tổng quan nghiên cứu liên quan | Mới có danh mục nguồn tham khảo ban đầu từ đề cương | Chưa có bằng chứng tổng hợp/đọc đủ 15–25 bài và Table 2 hoàn chỉnh |
 | Dữ liệu và kiểm tra dữ liệu | Đã audit bytes gốc UCI ở worktree chuẩn bị | Bản kê/checksum, từ điển dữ liệu 25 cột, audit tổng hợp và đầu vào Table 3/4; dữ liệu gốc được ignore |
-| Quy trình thực nghiệm/preregistration | Thiết kế và driver dev v0.6 onehot/uniform primary, balanced bổ sung đã kiểm theo Item121; chưa khóa/đăng ký | [Thiết kế](EXPERIMENTAL_DESIGN.md), [evidence v0.6](results/evidence/pipeline-v06-20261214/report.md); B128/E512/10 permutations giữ nguyên; main/test chưa mở |
-| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | Có CV570/dev v0.4 lịch sử và run dev v0.6 full sizes, chờ Neon medium review | 77 tests;23.071 independent checks;12 base/24 calibrators/6 SHAP,0 CV mới; main10/test cuối chưa chạy; không phải kết quả RQ |
-| Kho mã GitHub mới | Kho riêng tư; PR8 và PR9 đã merge, xác minh GitHub state ngày14/12 | `nguyentrann0703/credit-default-reliability`; bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
+| Quy trình thực nghiệm/preregistration | PR #12 đã merge, owner nghiệm thu Item116, CLI batch Item123 đã diễn tập dev | [Thiết kế](EXPERIMENTAL_DESIGN.md), [hướng dẫn bàn giao](docs/main_run_guide.md). Chưa khóa preregistration hoặc mở main/test thật |
+| Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md). 86 tests, 20.093 kiểm độc lập. Main 10 seeds và test cuối chưa chạy |
+| Kho mã GitHub mới | Kho riêng tư, pipeline dev v0.6 đã merge qua PR #12 | `nguyentrann0703/credit-default-reliability`. Bản ghi sáu tệp bên dưới là lịch sử khởi tạo |
 
-## Ghi nhận 14/12/2026 — Triển khai và kiểm dev v0.6 theo Item121
+## Ghi nhận 14/12/2026 — Chuẩn bị bộ chạy chính và bàn giao Item123
+
+Chủ sở hữu đã nghiệm thu dev Item116 sau PR #12. Item123 sửa bốn điểm Minor từ Neon medium review PR #12 và tách CLI thành `plan`, `train`, `explain`, `evaluate`, `report`. Gói A lưu model/calibrators và ordered draws, gói B kiểm manifest từ A trước khi giải thích uniform. Đánh giá test tương lai cần ủy quyền riêng ràng buộc đúng manifest A.
+
+Đã diễn tập toàn luồng trên dev 1101/1102 từ source sạch `14655d8b9c7a9cee516f09b2d58f3d958b3b9de7`, run `item123-rehearsal-20261214`. Đo 12 base fits, 24 calibrators, 6 SHAP uniform với B128/E512/10 permutations, 0 CV mới, 0 dự đoán trên test. Verifier đối chiếu 20.093 điều kiện, gồm reload dev/B/E, chỉ số, SHAP, stability, 1.000 lượt bootstrap chung 18 panels và hình/bảng. Replay bốn stage giữ manifest nguyên byte, bản sao gói có file lạ hoặc joblib đổi bytes bị từ chối. Corrected Supplemental Figure 2 từ artifacts cũ có lineage riêng và giữ nguyên grid số.
+
+Đăng Khôi và Phúc Lâm nhận chung [hướng dẫn](docs/main_run_guide.md), A/B chờ chủ sở hữu phân công. Coordinator nhận PR để Neon medium review. Protocol chính là nháp pending, main 2101–2110 và final test chưa chạy. Hạng mục Related Work 15–25 bài và Table 2 vẫn mở. [Bảng kiểm và giới hạn](results/evidence/main-toolkit-20261214/report.md).
+
+**Sau review PR #14:** Neon medium đã hoàn tất review chính. Bản sửa ba Minor cập nhật trạng thái thiết kế, dùng mã `đợt-chạy/stage` cho các bản xuất batch mới và kiểm tra khóa, tập ID, nhãn theo từng panel dự báo dev/test. Figure 4 ghi rõ seed đại diện định trước cho bản chính. Bộ kiểm sau sửa đạt 96 bài, với các ca âm dùng dữ liệu giả lập. Bằng chứng diễn tập và draft pending tại commit đo giữ nguyên. Tạo draft mới tại commit merge trước khi khóa. Bản sửa đang chờ Neon medium rà soát lại, main/test thật vẫn chưa chạy.
+
+## Ghi nhận lịch sử 14/12/2026 — Triển khai và kiểm dev v0.6 theo Item121
 
 **Đã làm:** nhánh mới từ main863cc061; config `*-v06.json`, artifacts-v3 và selector riêng
 kiểm raw/pool content/ordered IDs/folds/grid114/scores/570 checkpoint hashes và dependency bytes

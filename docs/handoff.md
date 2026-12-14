@@ -1,9 +1,8 @@
 # Bàn giao nhóm — đã chuẩn bị, chưa gửi
 
-**Thiết kế v0.6, 14/12/2026 (owner Item120):** onehot sáu PAY + uniform primary chung đủ RQ1–RQ3; balanced bổ sung RQ1/RQ2, params tune riêng theo K04 trong mỗi model/onehot/weight từ saved570 và cố định10seed. Cùng train draw/calibration/dev-or-test IDs/model seed; không reuse model/calibrator giữa weights, không SHAP phụ/hybrid10seed. Tối đa30 balanced base fits riêng ngoài30 primary, hai calibrators/basefit. Quyết định sau CV/dev trước test, không claim preregistered trước development hoặc giảng viên duyệt riêng. [Bảng PAY TRAIN-CV](pay_encoding_cv.md) giữ bytes/provenance; selected/uniform artifacts bên dưới là v0.4 lịch sử, không relabel thành v0.6. Selector/config/schema/dev v0.6 riêng đã triển khai theo Item121 và kiểm đủ hai seeds; xem evidence v0.6 bên dưới. Main CLI chưa có. Item116/preregistration/main/test là bước riêng chưa mở. B128/E512/10permutations và23 đơn vị SHAP giữ nguyên.
+**Thiết kế v0.6, 14/12/2026 (owner Item120):** onehot sáu PAY + uniform primary chung đủ RQ1–RQ3; balanced bổ sung RQ1/RQ2, params tune riêng theo K04 trong mỗi model/onehot/weight từ saved570 và cố định10seed. Cùng train draw/calibration/dev-or-test IDs/model seed; không reuse model/calibrator giữa weights, không SHAP phụ/hybrid10seed. Tối đa30 balanced base fits riêng ngoài30 primary, hai calibrators/basefit. Quyết định sau CV/dev trước test, không claim preregistered trước development hoặc giảng viên duyệt riêng. [Bảng PAY TRAIN-CV](pay_encoding_cv.md) giữ bytes/provenance; selected/uniform artifacts bên dưới là v0.4 lịch sử, không relabel thành v0.6. Selector/config/schema/dev v0.6 riêng đã triển khai theo Item121 và kiểm đủ hai seeds; xem evidence v0.6 bên dưới. PR #12 đã merge và chủ sở hữu đã nghiệm thu Item116. Preregistration, main và test thật chờ quyết định riêng. B128/E512/10permutations và23 đơn vị SHAP giữ nguyên.
 
-Chưa được cung cấp tên thành viên. Các phân vai này là đề xuất để điều phối viên
-xác nhận; chưa gửi email, điều phối agent hoặc tin nhắn cho hai thành viên.
+Đăng Khôi và Phúc Lâm là hai người nhận. Chủ sở hữu sẽ phân công A/B. Xem [lệnh, đầu ra và quy trình bàn giao Item123](main_run_guide.md).
 
 **Cập nhật implementation14/12/2026:** pipeline v0.4 đã có driver dev và CV570,
 schema [v2](../schemas/artifacts-v2.json), lệnh/giới hạn tại [hướng dẫn](pipeline_guide.md).
@@ -12,6 +11,8 @@ code/tests/evidence phát triển; không là xác nhận main/test đã chạy.
 của run xem PROGRESS và manifest, không lấy status lịch sử trong spec làm kết quả.
 Coordinator sẽ bố trí reviewer khác implementer, nhận báo cáo và trình owner nghiệm thu;
 không tự gửi phân công, approve hoặc merge.
+
+## Hồ sơ bàn giao lịch sử v0.4
 
 | Người nhận | Nhận hiện vật nào | Kiểm trước khi dùng |
 |---|---|---|
@@ -44,7 +45,7 @@ Thành viên A nhận selection/models/calibrators đã lưu, kiểm nguồn và
 test cuối vẫn cần quyết định riêng sau giai đoạn 6. Thành viên B dùng SHAP/stability v0.4 với B128/E512/10 permutations đã duyệt;
 SE jackknife chỉ thăm dò, chưa có thiết kế CI stability 95%. Giữ phiên bản cấu trúc dữ liệu hoặc chuyển đổi rõ các phần sử dụng nếu giao diện thay đổi.
 
-## Bàn giao kiểm dev v0.6 — Item121
+## Hồ sơ bàn giao kiểm dev v0.6 — Item121
 
 [Evidence tổng hợp](../results/evidence/pipeline-v06-20261214/report.md): source selection/dev/exporter
 `39f84e751825e51551d4bb2f356974afde4da4c1`, verifier sửa riêng ở
@@ -59,8 +60,8 @@ B128/E512/10 permutations,12 base fits/24 calibrators/6 uniform SHAP,0 balanced 
 explicit balanced−uniform deltas.77 tests,23.071 independent checks đạt;9 actual PNGs đã xem.
 Nguồn XLS chỉ đọc, customer IDs/predictions/phi/joblib ignored; Git chỉ aggregate/provenance.
 
-Coordinator nhận PR để Neon medium review; chưa tự approve/merge hoặc nghiệm thu Item116.
-Main CLI/preregistration/2101–2110/testfinal chưa mở. Hai dev seeds chỉ mô tả,
+Tại mốc bàn giao này, PR chờ Neon medium review và Item116 chưa nghiệm thu.
+Main CLI/preregistration/2101–2110/testfinal khi đó chưa mở. Hai dev seeds chỉ mô tả,
 jackknife SE=NA, bootstrap có điều kiện trên models đã fit. Hướng dẫn lệnh và resume ở
 [pipeline guide](pipeline_guide.md); report/handoff ngoài repo tại
 `/Users/nguyentran0703/Downloads/reports/DSAI-pipeline-v06-20261214/` ghi actual PR/base/head.
@@ -70,7 +71,7 @@ future main/legend riêng; M2 chặn incomplete/failure/tmp trước resume, kh�
 M3 defensive jackknife/hybrid scaler metadata giữ backlog vì v0.6 chỉ onehot và caller groupby model;
 M4 verifier mới kiểm duplicate JSON/checkpoint hashes/reload/SHAP/stability. Giữ verifier/evidence v0.4 nguyên byte.
 
-## Hợp đồng local trước main v0.6 — dev đã kiểm, main chưa triển khai
+## Tiêu chí kỹ thuật v0.6 trước Item123
 
 Phân vai theo chức năng, có thể giao cho hai bạn; không bắt buộc ánh xạ sáu tác
 giả vào ba vai trò. Người rà soát phải khác người viết. Điều phối viên tổ chức

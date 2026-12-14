@@ -22,6 +22,12 @@ BRANCHES=('uniform','balanced')
 FIT_FILES={'model.joblib','calibrators.joblib','arrays.npz','preprocessing.json'}
 
 
+def run_files(output):
+    return {str(p.relative_to(output)): p for p in output.rglob('*')
+            if p.is_file() and p != output/'manifest.json'
+            and not any(part.startswith('.') for part in p.relative_to(output).parts)}
+
+
 def export_v06(*args):
     from .reporting import export_research
     return export_research(*args)
@@ -72,8 +78,10 @@ def run_dev(frame,config,selection,output,source_hash):
         previous=read_json(output/'manifest.json')
         if previous.get('manifest_sha256')!=object_hash({k:v for k,v in previous.items() if k!='manifest_sha256'}):
             raise ValueError('Manifest integrity mismatch')
+        files=run_files(output)
+        if set(files)!=set(previous['artifact_sha256']): raise ValueError('Unexpected run artifact set')
         for name,digest in previous['artifact_sha256'].items():
-            if not (output/name).is_file() or sha256(output/name)!=digest: raise ValueError('Run artifact hash mismatch')
+            if sha256(files[name])!=digest: raise ValueError('Run artifact hash mismatch')
         return previous
     output.mkdir(parents=True,exist_ok=True);save_json(output/'context.json',initial)
     save_json(output/'selection.json',selection)
@@ -88,6 +96,7 @@ def run_dev(frame,config,selection,output,source_hash):
                 for branch in BRANCHES:
                     candidate=selection['branches'][branch][model]
                     folder=output/'fits'/f's{seed}-{model}-{branch}'
+                    was_complete=(folder/'complete.json').exists()
                     record=run_fit(train,roles['calibration'],roles['dev_eval'],B,E,candidate,config,folder,seed,
                         do_shap=branch=='uniform',permutations=config.spec['shap']['permutations'])
                     # Integrity protects resume metadata, not only payload files.
@@ -99,7 +108,7 @@ def run_dev(frame,config,selection,output,source_hash):
                             class_counts={str(k):int(v) for k,v in counts.items()},calibration_weight='uniform')
                         record['record_sha256']=object_hash(record);save_json(folder/'complete.json',record)
                     records.append(dict(record,model=model,branch=branch,role='primary' if branch=='uniform' else 'supplemental',
-                        reused=False,path=str(folder.relative_to(output))))
+                        reused=was_complete,path=str(folder.relative_to(output))))
                     arrays=np.load(folder/'arrays.npz',allow_pickle=False)
                     context=dict(run_id=f'{output.name}-s{seed}',model=model,seed=seed,branch=branch)
                     for variant in ('raw','platt','isotonic'):
@@ -130,10 +139,14 @@ def run_dev(frame,config,selection,output,source_hash):
         n=config.bootstrap_n,seed=271835,seed_units=list(config.seeds),percentile_method='linear',intervals=uncertainty,**meta))
     with (output/'bootstrap-statistics.npz').open('wb') as handle: np.savez_compressed(handle,**draws)
     export_v06(output,tables,config)
-    artifacts={str(p.relative_to(output)):sha256(p) for p in sorted(output.rglob('*')) if p.is_file() and p.name!='manifest.json' and not p.name.startswith('.')}
+    artifacts={name:sha256(p) for name,p in sorted(run_files(output).items())}
+    new_records=[r for r in records if not r['reused']]
     manifest=dict(initial,status='complete',partition_counts={k:len(v) for k,v in roles.items()},train_pool_n=len(pool),
         seed_count=len(config.seeds),seeds=list(config.seeds),primary_base_fits=6,supplemental_base_fits=6,
         base_fit_attempts=sum(len(r['attempts']) for r in records),calibrator_fits=24,shap_runs=6,
+        new_base_fits=len(new_records),reused_base_fits=len(records)-len(new_records),
+        new_base_fit_attempts=sum(len(r['attempts']) for r in new_records),
+        new_calibrator_fits=2*len(new_records),new_shap_runs=sum(r['do_shap'] for r in new_records),
         post_cv_debug_refits=0,new_cv_fits=0,test_predict_calls=0,threadpools=pools,
         max_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         elapsed_seconds=time.perf_counter()-started,artifact_sha256=artifacts)

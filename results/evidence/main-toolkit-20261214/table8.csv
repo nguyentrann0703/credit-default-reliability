@@ -1,0 +1,16 @@
+scope,source_run,model,measure,seed_count,mean,valid_pairs,na_pairs,nominal_pairs,leave_valid_pairs,leave_means,jackknife_se,se_na_reason,interpretation
+development_only,report,lr,spearman,2,0.81719367588932812,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,lr,jaccard_5,2,1,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,lr,jaccard_10,2,0.66666666666666663,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,lr,jaccard_positive_5,2,1,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,lr,jaccard_positive_10,2,0.66666666666666663,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,tree,spearman,2,0.30327868852459022,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,tree,jaccard_5,2,0.42857142857142855,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,tree,jaccard_10,2,0.42857142857142855,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,tree,jaccard_positive_5,2,0.42857142857142855,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,tree,jaccard_positive_10,2,0.23076923076923078,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,xgb,spearman,2,0.85968379446640319,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,xgb,jaccard_5,2,0.66666666666666663,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,xgb,jaccard_10,2,0.81818181818181823,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,xgb,jaccard_positive_5,2,0.66666666666666663,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval
+development_only,report,xgb,jaccard_positive_10,2,0.81818181818181823,1,0,1,"[0, 0]","[None, None]",,undefined_leave_one_seed_mean,exploratory conditional on fixed B/E; no stability confidence interval

@@ -1,0 +1,9 @@
+{
+  "mode": "main",
+  "spec_path": "experiment-v06.json",
+  "status": "pending",
+  "seeds": [2101, 2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109, 2110],
+  "threads": 4,
+  "bootstrap_n": 1000,
+  "representative_seed": 2101
+}
