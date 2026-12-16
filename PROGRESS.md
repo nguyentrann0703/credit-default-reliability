@@ -441,3 +441,11 @@ Kiểm tra (cách kiểm, kết quả và giới hạn):
 Trở ngại:
 Tiếp theo:
 ```
+
+## Ghi nhận 16/12/2026 — Item157 P3 xác minh nguồn và Table2 chuẩn bị
+
+Issue #38: source-log.csv36records gồm20mục gốc PROPOSAL, nguồn bổ sung và dataset/docs tách riêng; related_work_matrix.csv24công trình và table2-vi.md liên kết hai chiều. 20công trình trong ma trận đã đọc đoạn toàn văn chỉ rõ,4abstract/preview-only; trong20originals:14selectedfulltext,4abstract,2metadata-only. Không tự gọi đã đọc hết bài hoặc hoàn tất Task2/tổng quan.
+
+Kiểm Crossref metadata và publisher/proceedings/institutional/arXiv theo locator;20webqueries và OpenAlex5discoveryrecords (không screening hết kết quả) lưu ngoài repo. DOI thiếu P20 đã match title/metadata; năm online/volume phân biệt; Hlongwane sửa tên Ramaboa theo correction2025. Đọc ECE method sections Roelofs/Kumar và Hesterbergpreprint nhưng không viện để chứng minh CI run. Thêm Chen/Ballegeer/Lin và integrated2026 để không claim đầu tiên hoặc ép SOTA.
+
+Kiểm CSVrectangular,24unique work/sourcekeys,36logkeys,20originalIDs,scope counts và PROPOSAL nguyên byte; Markdowntable render và link mục tiêu. Giới hạn nguồn: P15PDF403,P17HALAnubis,S29furtherPDFfailed; P16/P20metadata-only không đưa vàoTable2; S31SSRNcandidate chưa xác minh. Gate nguồn partial; coordinator nhận Astrareview sauP4; PR35/37heads giữ nguyên,0MLmới,không finalmanuscript/approve/merge/pushmain.
