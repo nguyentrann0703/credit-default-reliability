@@ -504,3 +504,27 @@ Kiểm CSVrectangular,24unique work/sourcekeys,36logkeys,20originalIDs,scope cou
 PR39/issue38: I2 bổ sung locator Guo§4.2/Eq9 vàKumarv2§4–4.1 sau Sol tự đọc đúng đoạn; M3 bổ sungP10p1 vàP11p3/4000train+1000cal riêng. Source-log timestamp/version/pages, matrix/Table2 đồng bộ. S29primaryAbstract/Highlights đã mở và kiểm trực tiếp; không nâng fulltextscope. P15/P17 publisher/OA thử lại lỗi nên bỏ khỏi ma trận hoạt động, giữ mục gốc/lịch sửreadscope trong log. Ma trận còn22công trình=20selectedfulltext+2abstract(P14/S29); G5tổng thểpartial, không đủ điều kiện claim tổngquan hoàn tất hoặc firstness/SOTA.
 
 Kiểm CSV/keys/locator/scope vàdiff; evidence đọc/timestamp/access-attempts trong correctionrecord ngoài repo. GiữC/E/số đo/CI/protocol,0MLnew; chưa viết báo cáo cuối, chưa ownernghiệmthu156. Coordinator tổ chức Neonmediumrecheck theo chỉ đạo mới, reviewAstra trước giữ lịch sử; không tựapprove/merge/pushmain.
+
+## Ghi nhận 16/12/2026 — Item157 P2 bảng và hình tiếp nối v0.6
+
+Issue #36: thêm artifacts.csv24mappings, table1-data.csv và table4-preprocessing.csv theo audit/thiết kế/source đo C; captions T1–8/F1–5, Figure1/5 SVG và3script trình bày cùng render-receipt.json. Giữ bản đồ/Table4 v0.4 lịch sử, E frozen heatmap và F4 nội bộ. P1 ở PR35 riêng; Table2/P3 còn mở.
+
+Kiểm thực chạy: render.py thành công; tái tạo2SVG+receipt trong thư mục tạm khớp byte3/3, input/script/output hashes, CSV/JSON và privacy markers. Figure5 đọc15mean savedTable8; thiếu/trùng khóa bị chặn. Đã mở localHTML trong Orca, xem Figure1 ở rộng1100px và Figure5, dời legend khỏi điểm Spearman rồi xem lại. Theo mũi tên: test chỉ vào evaluation; B/E chỉ SHAP, calibration chỉ calibratorfit. Nguồn UCI kiểm landing/variableinformation ngày16/12. Không chạyML/fullsuite;0MLmới.
+
+Coordinator nhận review độc lập; owner chưa nghiệmthuItem156, chưa viết finalmanuscript hoặc quyếtđịnh côngbốF4. Giới hạn: renderFigure1 là bố cụcSVG tĩnh vì không có dot; P3sourceverification và gateowner còn mở.
+
+Kiểm P2 bổ sung: lượt kiểm tổng hợp đầu dừng vì bộ quét bắt literal marker trong mã kiểm; git diff --check phát hiện whitespace ở SVG Matplotlib. Shell tiếp tục commit/push nhánh dù hai kiểm chưa đạt; chưa mở PR tại mốc đó. Đã sửa xuất SVG strip cuối dòng và quét private path thực thay vì literal guard; cần lượt kiểm lại trước PR.
+
+Lượt kiểm lại P2 đã đạt: CSV15/14/24hàng rectangular, JSON/SVG parse, hashes script/output khớp, reprotemp3/3byte,3negativecases thiếu/trùng/hash chặn, đích artifact tồn tại tạiGitSHA hoặc local. git diff --check sạch; SVG chỉ chuẩn hóa whitespace không đổi hình học.
+
+## Ghi nhận 16/12/2026 — Item157 sửa I1 và Minor trình bày sau review Astra
+
+PR37/issue36: Figure1 đổi nhãn60fitsriêng theo10drawghép vàcalibration3000chung, không giảđịnh60replicatesđộc lập; tăngfont19SVGunits. Figure5 tăngnhãnmean9→12SVGunits,giữ15means/45dependentpairs/noCIerrorbars/Table8SE. Render lạiSVG+receipts vàkiểm640CSSpx/printwidth170mm; không sửaheatmapfrozen. Table2mapping/captions chuyểnpartial vàpermalinkPR39head59db3be thaypendingcheckpoint;nguồn22hàngbounded,khôngtổngquan hoàn tất.
+
+Recheck chờNeonmedium theo chỉđạo mới; reviewAstra giữlịch sử. PROGRESSheader cậpnhật16/12,cácappend3PRvẫn cóthểconflictkhimerge,cầnngườicóquyềngiữđủmục; khôngtựmerge/dựngsourceđokếthợp.0MLnew,ownerItem156chưanghiệmthu,bảnthảocuốichưaviết.
+
+## Ghi nhận 16/12/2026 — Owner cho phép tích hợp Item156/Item157
+
+Owner yêu cầu squash merge sau Neon medium recheck PASS. PR32, PR33, PR35 và PR39 đã merge theo phụ thuộc; PR37 đang tích hợp phần trình bày cuối. Review độc lập nằm ngoài repo: DSAI-full-run-fix-review-20261216/fix-review-vi.md, DSAI-final-results-review-20261216/final-results-review-vi.md và DSAI-prereport-neon-recheck-20261216/review-vi.md; không giả lập formal GitHub approval. Các ghi chú chờ review ở mốc trước giữ nguyên như lịch sử.
+
+Chỉ xử lý tích hợp branch và PROGRESS, giữ đủ các mục của cả năm PR; source khoa học/tests/config/protocol vẫn khớp frozen C8abc721, bằng chứng E1fc7077 nguyên byte. Mỗi merge kiểm lại GitHub state, threads, checks và nội dung main. Không có checks được cấu hình, không gọi là CI xanh. G5 vẫn partial: 22 công trình, 20 đọc đoạn toàn văn chọn lọc và 2 abstract-only. Không ML mới, chưa viết/nộp báo cáo, không tự khởi công drafting hoặc nghiệm thu Item156. Receipt và kiểm sau merge lưu ngoài repo tại DSAI-prereport-merge-20261216; coordinator xác nhận đóng các mục phù hợp sau khi kiểm xong.
