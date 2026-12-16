@@ -3,7 +3,7 @@
 
 This section describes the evaluation design. Every analytic choice reported here was fixed before the test partition was scored. The protocol (version~0.6) was locked internally by the project owner on 14~December 2026, after the data audit, the historical cross-validation and the development checks, and before the main run and test scoring. It was not preregistered and the lecturer did not approve its technical details separately; the lecturer-approved outline fixes only the research questions, the dataset, the three model families and the evaluation dimensions.
 
-\subsection{Overall research framework}
+\subsection{Overall Research Framework}
 \label{sec:method-framework}
 
 The study asks three research questions on a single dataset. \textbf{RQ1:} How do Logistic Regression, a Shallow Decision Tree and XGBoost compare in terms of predictive discrimination? \textbf{RQ2:} Do models with stronger predictive discrimination also provide better-calibrated probabilities, and how do post-hoc calibration techniques affect probability reliability? \textbf{RQ3:} How stable are SHAP-based global feature explanations across repeated training samples, and how does explanation stability differ among the evaluated models?
@@ -59,7 +59,7 @@ Figure~\ref{fig:framework} summarises the framework. A single stratified split d
 \label{fig:framework}
 \end{figure}
 
-\subsection{Dataset description and preprocessing}
+\subsection{Dataset Description and Preprocessing}
 \label{sec:method-data}
 
 \paragraph{Data.} The study uses the Default of Credit Card Clients dataset of \citet{yeh2009uci}, distributed by the UCI Machine Learning Repository under a CC~BY~4.0 licence (DOI 10.24432/C55S3H). Each row is one credit card client in Taiwan; the 23 predictors cover the credit limit, demographics, six monthly repayment-status indicators (April--September 2005), six bill amounts and six previous payments, and the target indicates default in the following month (1 = default). We use the original file and verify its SHA-256 checksum (\texttt{30c6be3a\ldots 82700933}). Table~\ref{tab:data} gives the audited characteristics. The audit is descriptive; none of it is used to fit a preprocessing step.
@@ -117,7 +117,7 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128
 
 \paragraph{Partitions and their roles.} A fixed stratified split (random seed 271828; row order of the original file preserved) divides the 30{,}000 clients into four partitions that are identical for all models and seeds. \emph{Train} (18{,}000) is used for cross-validated configuration choice and for drawing training samples. A \emph{SHAP background set} B of 128 clients is reserved from Train (nested stratified draws, seeds 271833 and 271933) and removed, leaving a \emph{training pool} of 17{,}872 clients; B is therefore never used to fit a model. \emph{Calibration} (3{,}000) is used only to fit the calibrators. \emph{Development evaluation} (dev\_eval, 3{,}000) was used for development checks, including the sensitivity checks that fixed the SHAP settings, and supplies the \emph{explained set} E of 512 clients (seeds 271834 and 271934). \emph{Test} (6{,}000) is used only for the final evaluation of discrimination and calibration. The initial outline suggested roughly a 60/20/20 allocation as an orientation; the realised proportions are 60/10/10/20 so that the roles of calibration and explanation are separated from selection and testing.
 
-\subsection{Machine learning models}
+\subsection{Machine Learning Models}
 \label{sec:method-models}
 
 Three model families are compared. \emph{Logistic Regression} (LR) is the linear baseline, with regularisation strength controlled by the inverse penalty $C$. The \emph{Shallow Decision Tree} limits depth and leaf size. \emph{XGBoost} \citep{xgbapi} is a gradient-boosted tree ensemble with a fixed number of trees and no early stopping. All three are trained on the same fixed partitions and, for each seed, on the same bootstrap draw.
@@ -126,12 +126,12 @@ Hyper-parameters were chosen once, before the main run, using five-fold stratifi
 
 \paragraph{Sample weighting.} The primary branch (RQ1--RQ3) uses uniform sample weights. A supplementary branch (RQ1 and RQ2 only) uses class-balanced weights computed on the fitting labels, with the same hyper-parameters; it has no SHAP analysis. Calibration and evaluation data always keep uniform weights and the natural class prevalence.
 
-\subsection{Predictive performance evaluation}
+\subsection{Predictive Performance Evaluation}
 \label{sec:method-perf}
 
 Discrimination is measured on the test partition by the area under the ROC curve (ROC-AUC) and by average precision (AP), the step-wise summary of the precision--recall curve for the default class \citep{saito2015}. Both are computed for every model, weighting scheme, probability variant (raw, Platt, isotonic) and seed, using the class-1 probability. Prediction is evaluated over ten training draws, more than the five-seed minimum of the outline, and each metric is computed per seed before averaging; we do not compute a metric on probabilities averaged over seeds. ROC and precision--recall curves for the figures are interpolated on a fixed grid and are not used to define the headline metrics. Neither metric depends on a decision threshold, and no threshold is selected or reported.
 
-\subsection{Probability calibration evaluation}
+\subsection{Probability Calibration Evaluation}
 \label{sec:method-cal}
 
 \paragraph{Metrics.} For test clients $i=1,\dots,N$ with class-1 probability $p_i$ and label $y_i\in\{0,1\}$, the Brier score is
@@ -150,7 +150,7 @@ where $\bar p_m$ and $\bar y_m$ are the mean predicted probability and the obser
 \end{equation}
 with a negligible penalty ($C=10^{6}$). \emph{Isotonic regression} fits a monotone non-decreasing step function to the raw probability, with out-of-bounds inputs clipped to the fitted range. Because isotonic regression produces ties, it can change ranking-based metrics, so all four metrics are reported for all three variants. The calibration partition is also used for no other purpose, and the choice between calibrators is not made on the test partition: both are always reported. With three model families, two weighting schemes and ten draws there are 60 base fits and 120 calibrators.
 
-\subsection{SHAP-based explainability analysis}
+\subsection{SHAP-Based Explainability Analysis}
 \label{sec:method-shap}
 
 Explanations follow \citet{lundberg2017}. To use one algorithm and one output space for all families we explain the fitted pipeline (preprocessing plus model) with the model-agnostic permutation explainer \citep{shapperm}. The output explained is the uncalibrated class-1 probability with the identity link, so that the base value plus the SHAP contributions of a client reproduces the raw probability (additivity tolerance $10^{-5}$). Calibrated outputs are not explained, which separates model variability from the effect of calibration. The explainer uses an independent masker over the 23 original features: when a feature is masked, its one-hot columns are replaced jointly by values from a background client before the preprocessing is applied, so the explanation unit is the original feature. Masking with independent background values can create implausible combinations among correlated variables such as the bill amounts; SHAP values describe model behaviour, not causal effects.
@@ -161,7 +161,7 @@ I_j^{(s)}=\frac{1}{|E|}\sum_{x\in E}\bigl|\phi_j^{(s)}(x)\bigr| ,
 \end{equation}
 and features are ranked in decreasing $I_j^{(s)}$, ties broken by feature name. Table~\ref{tab:shap} reports the mean and sample SD (denominator $n-1$) of $I_j^{(s)}$ over the ten draws. The summary plot in Figure~\ref{fig:shap-summary} shows signed per-client attributions for a representative draw that was fixed in advance (seed 2101), not chosen after inspection.
 
-\subsection{Global explanation stability evaluation}
+\subsection{Global Explanation Stability Evaluation}
 \label{sec:method-stab}
 
 Stability is assessed by retraining each model on ten controlled perturbations of the training sample (below) while keeping E, B, the model seed and the SHAP seed fixed. Changing only an algorithmic seed would not perturb the sample, so it is not used. For every pair of draws $(s,t)$ of the same family, three quantities are computed from the 23 importances. The Spearman rank correlation is the Pearson correlation of the midranks of $I^{(s)}$ and $I^{(t)}$. For $k\in\{5,10\}$, with $T_k^{(s)}$ the set of the $k$ highest-ranked features of draw $s$,
@@ -176,12 +176,12 @@ With ten draws there are 45 pairs per model. Pairs share draws, so they are depe
 \end{equation}
 This is not a confidence interval; no interval for stability is claimed, and the quantity is conditional on the fixed B and E.
 
-\subsection{Experimental design and evaluation procedure}
+\subsection{Experimental Design and Evaluation Procedure}
 \label{sec:method-design}
 
 \paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each model, preprocessor and pair of calibrators is refitted on it. Draws overlap, so the ten fits are not independent replications.
 
-\paragraph{Two notions of uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \citep{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. Binned ECE is non-linear and positively biased in small bins, and its bootstrap distribution can lie wholly above its point estimate; we report this where it happens (for example for the isotonic Tree, whose mean ECE of \V{uniform/tree/isotonic/ece:mean} lies below the interval \V{uniform/tree/isotonic/ece:lo}--\V{uniform/tree/isotonic/ece:hi}) and do not adjust it.
+\paragraph{Training variability and test-sample uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \citep{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. Binned ECE is non-linear and positively biased in small bins, and its bootstrap distribution can lie wholly above its point estimate; we report this where it happens (for example for the isotonic Tree, whose mean ECE of \V{uniform/tree/isotonic/ece:mean} lies below the interval \V{uniform/tree/isotonic/ece:lo}--\V{uniform/tree/isotonic/ece:hi}) and do not adjust it.
 
 \paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from dev\_eval, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored in the authorised main run, after the fitted model package had been checked and accepted, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was reviewed and applied before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
 
