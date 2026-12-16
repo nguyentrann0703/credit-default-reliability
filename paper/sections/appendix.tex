@@ -78,6 +78,20 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \caption{XGB: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance or proof of tree structure.}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
+\caption{Uniform branch: platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:rel-cal-platt}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figure3-panel3.pdf}
+\caption{Uniform branch: isotonic reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:rel-cal-isotonic}
+\end{figure}
+
+\clearpage
 \subsection*{Supplementary Results: Class-Balanced Weighting}
 
 The tables and figures below report the supplementary class-balanced branch (RQ1/RQ2 only). Hyperparameters were selected separately by weighting and happened to coincide. Separate fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
@@ -166,26 +180,17 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \caption{Supplementary balanced branch: isotonic reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
-\caption{Uniform branch: platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes.}
-\label{fig:rel-cal-platt}
-\end{figure}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/figure3-panel3.pdf}
-\caption{Uniform branch: isotonic reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes.}
-\label{fig:rel-cal-isotonic}
-\end{figure}
 
+
+
+\clearpage
 \subsection*{Enlarged SHAP Summary Plots}
 
 \IfFileExists{local/figure4-draw2101-top23-lr-readable.png}{
-\begin{figure}[htbp]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{local/figure4-draw2101-top23-lr-readable.png}
+\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}
 \caption{LR: All 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is PAY\_0, then PAY\_2--PAY\_6. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
 \label{fig:shap-summary-large}
 \end{figure}}{}
@@ -193,13 +198,13 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \IfFileExists{local/figure4-draw2101-top23-tree-readable.png}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{local/figure4-draw2101-top23-tree-readable.png}
+\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}
 \caption{TREE: All 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is PAY\_0, then PAY\_2--PAY\_6. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
 \end{figure}}{}
 
 \IfFileExists{local/figure4-draw2101-top23-xgb-readable.png}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.88\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}
+\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}
 \caption{XGB: All 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is PAY\_0, then PAY\_2--PAY\_6. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
 \end{figure}}{}
