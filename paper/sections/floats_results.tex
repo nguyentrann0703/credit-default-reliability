@@ -65,12 +65,10 @@ Rank & Feature & Mean (SD) & Feature & Mean (SD) & Feature & Mean (SD) \\
 % builds pick up paper/local/figure4-{lr,tree,xgb}.png (git-ignored); otherwise a placeholder prints.
 \begin{figure}[tbp]
 \centering
-\IfFileExists{local/figure4-draw2101-top5-lr-readable.png}{
-\includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-lr-readable.png}\\
-\includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-tree-readable.png}\\
-\includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-xgb-readable.png}
+\IfFileExists{local/figure4-draw2101-top5-composite-polish.png}{
+\includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-composite-polish.png}
 }{\fbox{\parbox{0.9\textwidth}{Signed per-client SHAP panels are withheld in this build. Private local reconstruction files are required.}}}
-\caption{Signed SHAP contributions to raw class-1 default probability for LR, Tree and XGBoost (top to bottom), reconstructed draw 2101. Each panel shows its five largest mean absolute saved attributions; the same rule is applied to all models without an ``other'' group. All 23 predictors appear in the appendix. $B=128$, $E=512$, 10 permutations. This separate post-loss reconstruction is not restored original output; per-client equality with the lost files cannot be verified. Colors encode raw values/codes, without ordinal or causal claims; months are April--September 2005 and monetary units NTD. Local review only; not for redistribution.}
+\caption{Signed SHAP contributions to raw class-1 default probability for LR, Tree and XGBoost (top to bottom), reconstructed draw 2101. Each panel shows its five largest mean absolute saved attributions; the same rule is applied to all models without an ``other'' group. All 23 predictors appear in Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb}. $B=128$, $E=512$, 10 permutations. This separate post-loss reconstruction is not restored original output; per-client equality with the lost files cannot be verified. Colors encode raw values/codes, without ordinal or causal claims; month and monetary units are detailed with the full panels. Local review only; not for redistribution.}
 \label{fig:shap-summary}
 \end{figure}
 
@@ -92,7 +90,7 @@ Model & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-5\\positive} & \s
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{figures/figure5-readable.pdf}
+\includegraphics[width=\textwidth]{figures/figure5-compact-polish.pdf}
 \caption{Explanation stability comparison: mean pairwise rank agreement over the 45 dependent seed pairs for each model and measure (values from Table~\ref{tab:stab}). No error bars are drawn because the pairwise values are dependent.}
 \label{fig:stab}
 \end{figure}

@@ -15,7 +15,7 @@ Working draft of the English paper for the DSAI study. The structure follows the
 
 ## Template
 
-The paper uses the Springer SVMult 5.4 contribution class (`svmult.cls`, bibliography style `spmpsci`). This is a working choice and can be changed. The class is **not** copied into the repository, because its distribution terms were not checked. `build.sh` reads the local template folder through `TEXINPUTS`/`BSTINPUTS` and never modifies it.
+The paper uses the Springer SVMult 5.4 contribution class (`svmult.cls`, bibliography style `spbasic`). This is a working choice and can be changed. The class is **not** copied into the repository, because its distribution terms were not checked. `build.sh` reads the local template folder through `TEXINPUTS`/`BSTINPUTS` and never modifies it.
 
 ## Build
 
@@ -24,7 +24,7 @@ The paper uses the Springer SVMult 5.4 contribution class (`svmult.cls`, bibliog
 sh paper/build.sh          # latexmk -pdf -no-shell-escape → paper/main.pdf (git-ignored)
 ```
 
-This needs TeX Live with `latexmk`, `pdflatex`, `bibtex`, `tikz`, `booktabs`, `natbib`, `rotating`, `pdflscape` and `mathptmx`. It does not need `siunitx`, `multirow` or `helvet`.
+This needs TeX Live with `latexmk`, `pdflatex`, `bibtex`, `tikz`, `booktabs`, `natbib`, `rotating`, `pdflscape` and the Times text fonts. It does not need `siunitx`, `multirow` or `helvet`.
 
 ## Regenerating tables and figures (no ML operations)
 
@@ -55,8 +55,8 @@ Use a separate presentation environment with Matplotlib, NumPy and PyMuPDF; do n
 python paper/scripts/refresh_presentation.py --output paper/figures --receipt /path/to/local/receipt.json
 ```
 
-The script verifies retained vector and Table 7/8 input hashes, splits vector panels at checked whitespace gutters, screens text clipping, and compares rendered crop overlays. It draws stability and importance plots from retained CSVs. Original figures remain unchanged. Figure 2 keeps ROC/PR panels; Figure 3 shows raw reliability, with calibrated panels enlarged in the appendix.
+The script verifies retained vector and Table 7/8 input hashes, splits vector panels at checked whitespace gutters, screens text clipping, and compares rendered crop overlays. It draws stability (`figure5-compact-polish.pdf`) and importance plots from retained CSVs. Original figures remain unchanged. Figure 2 keeps ROC/PR panels; Figure 3 shows raw reliability, with calibrated panels enlarged in the appendix.
 
-Figure 4 body panels use the top five predictors per model by decreasing mean absolute saved SHAP importance for draw 2101, with feature-name tie-breaks and no remainder group; the appendix retains all 23 predictors for each model. New git-ignored files are `paper/local/figure4-draw2101-top{5,23}-{lr,tree,xgb}-readable.png`. Rendering saved arrays fits no model, predicts nothing and computes no SHAP. The original three PNGs and reconstruction receipt remain unchanged.
+Figure 4 body panels use the top five predictors per model by decreasing mean absolute saved SHAP importance for draw 2101, with feature-name tie-breaks and no remainder group; the appendix retains all 23 predictors for each model. The body uses the new git-ignored `paper/local/figure4-draw2101-top5-composite-polish.png`, with three rows, one x axis and one colorbar. Full panels remain `paper/local/figure4-draw2101-top23-{lr,tree,xgb}-readable.png`; the earlier derived top-five PNGs remain unchanged. Appendix F retains labeled withheld placeholders when private files are absent. Rendering saved arrays fits no model, predicts nothing and computes no SHAP. The original three PNGs and reconstruction receipt remain unchanged.
 
 The outline is a reference framework, not a requirement to reproduce every subsection number. Experimental setup is in Methodology, and RQ3 spans importance and stability subsections. The complete RQ list remains in Introduction. A 12-page body is a presentation target; actual PDF length, readable figures and venue rules must be checked independently.
