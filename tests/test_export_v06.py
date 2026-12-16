@@ -25,6 +25,8 @@ def test_synthetic_export_tables_and_all_actual_plot_files(tmp_path,monkeypatch)
     for seed in cfg.seeds:
         for model in ['lr','tree','xgb']:
             phi=rng.normal(size=(12,23))*.001
+            for feature, value in [('PAY_6', .25), ('PAY_0', .25), ('BILL_AMT1', 0.), ('AGE', 0.)]:
+                phi[:, FEATURES.index(feature)] = value
             folder=tmp_path/'fits'/f's{seed}-{model}-uniform';folder.mkdir(parents=True)
             np.savez(folder/'arrays.npz',phi=phi,base=np.full(12,.5),reference_X=rng.normal(size=(12,23)))
             importance=np.abs(phi).mean(axis=0)
@@ -38,11 +40,14 @@ def test_synthetic_export_tables_and_all_actual_plot_files(tmp_path,monkeypatch)
                     preds.extend(dict(**context,row_id=i,y_true=int(a),p_default=b) for i,(a,b) in enumerate(zip(y,p)))
                     scores.append(dict(**context,**metrics(y,p)))
                     bins.extend(dict(**context,**r) for r in reliability(y,p))
-    importance=pd.DataFrame(imps)
+    importance=pd.DataFrame(imps).sort_values('feature', ascending=False)
     pairs,summary=stability_tables(importance)
     export_research(tmp_path,dict(predictions=pd.DataFrame(preds),metrics=pd.DataFrame(scores),
         reliability=pd.DataFrame(bins),importance=importance,stability=pairs,stability_summary=summary),cfg)
     table7=pd.read_csv(tmp_path/'exports'/'table7.csv')
+    lr = table7[table7.model == 'lr']
+    assert list(lr.head(2)[['feature', 'rank']].itertuples(index=False, name=None)) == [('PAY_0', 1), ('PAY_6', 2)]
+    assert list(lr.tail(2)[['feature', 'rank']].itertuples(index=False, name=None)) == [('AGE', 22), ('BILL_AMT1', 23)]
     expected=importance[(importance.model=='lr')&(importance.feature=='AGE')].mean_abs_shap
     row=table7[(table7.model=='lr')&(table7.feature=='AGE')].iloc[0]
     assert np.isclose(row['mean'],expected.mean()) and np.isclose(row['std'],expected.std(ddof=1))
