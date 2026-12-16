@@ -1,0 +1,137 @@
+\section{Supplementary Material}\label{sec:appendix}
+
+\subsection*{Appendix Table 1: Data description}
+
+\begin{table}[htbp]
+\noindent\textbf{Appendix Table 1}\enspace Description of the UCI Default of Credit Card Clients data as used in this study. Counts come from the raw-data audit of the full file before any split; no record was removed or modified.\label{tab:appdata}\par\medskip
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}X X@{}}
+\toprule
+Characteristic & Value & Limitation / handling \\
+\midrule
+Dataset & Default of Credit Card Clients, UCI Machine Learning Repository~\citep{yeh2009uci} & Taiwanese credit-card clients; external validity limited \\
+Unit of observation & One credit-card client record & Distinct IDs do not prove distinct predictor profiles \\
+Period & Predictors April--September 2005; target is default in the following month & Historical population; no temporal validation \\
+Size & 30{,}000 records; 25 columns (ID, 23 predictors, target) & One fixed stratified split \\
+Target & \feat{default payment next month}: 1 = default (6{,}636; 22.12\%), 0 = non-default (23{,}364) & Not a causal outcome definition \\
+Feature groups & Credit limit; demographics (\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE}, \feat{AGE}); repayment status (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}); bill amounts (\feat{BILL\_AMT1}--\feat{6}); previous payments (\feat{PAY\_AMT1}--\feat{6}) & Amounts in New Taiwan dollars; age in years \\
+Undocumented codes & \feat{PAY} $-2$ and $0$; \feat{EDUCATION} 0, 5, 6; \feat{MARRIAGE} 0 & Retained as observed categories; no meaning is assigned \\
+Duplicates & 56 extra rows repeat another row's predictors (35 also the label); 21 predictor profiles carry conflicting labels & Retained (distinct IDs); duplicates may span partitions \\
+Missing values & 0 missing cells & Audit of the entire file \\
+File integrity & Raw XLS SHA-256 \texttt{30c6be3a\ldots82700933} & Raw file kept outside the repository \\
+Source check & Dataset and variable information re-checked 2026-12-16 & UCI landing page date differs from the 2009 citation year \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Supplementary results: primary uniform branch}
+
+Paired contrasts underlying Sections~\ref{sec:res-perf} and~\ref{sec:res-cal}, and the full 23-feature importance profile underlying Section~\ref{sec:res-shap}.
+
+\begin{table}[htbp]
+\caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional customer-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
+\label{tab:contrast-models}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/contrast-models-rows.tex}
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (primary uniform branch). Layout as in Table~\ref{tab:contrast-models}.}
+\label{tab:contrast-cal}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/contrast-cal-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/importance.pdf}
+\caption{Global SHAP importance for all 23 original features (mean over 10 draws of the mean absolute SHAP value on $E$; whiskers $\pm 1$ SD across draws). Whiskers that cross zero for Tree reflect draws in which the feature is never used, not negative importance.}
+\label{fig:importance}
+\end{figure}
+
+\subsection*{Supplementary results: class-balanced weighting}
+
+The tables and figures below report the supplementary class-balanced branch (RQ1/RQ2 only). Hyper-parameters, training draws, calibration data and test resamples are identical to the primary branch; only the sample weights used to fit the base models differ.
+
+\begin{table}[htbp]
+\caption{Supplementary: predictive performance, class-balanced branch. Layout as in Table~\ref{tab:perf}.}
+\label{tab:S1}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Variant & ROC-AUC mean (SD) & ROC-AUC 95\% CI & AP mean (SD) & AP 95\% CI \\
+\midrule
+\rows{generated/tableS1-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Supplementary: probability calibration, class-balanced branch. Layout as in Table~\ref{tab:cal}.}
+\label{tab:S2}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI \\
+\midrule
+\rows{generated/tableS2-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Supplementary: calibrator minus raw contrasts within the class-balanced branch. Layout as in Table~\ref{tab:contrast-models}.}
+\label{tab:S-contrast}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/contrast-cal-balanced-rows.tex}
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Supplementary: balanced minus uniform weighting for the same model and output variant (paired over the shared test resamples).}
+\label{tab:S-weight}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/weight-deltas-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figureS1.pdf}
+\caption{Supplementary: ROC and precision--recall curves of raw scores, class-balanced branch. Layout as in Figure~\ref{fig:roc}.}
+\label{fig:S1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figureS2.pdf}
+\caption{Supplementary: reliability diagrams, class-balanced branch. Raw balanced-weight probabilities lie systematically below the diagonal (predicted probabilities exceed observed default fractions) because weighting raises the implied base rate; the calibrators are fitted on the natural-prevalence calibration partition. Layout as in Figure~\ref{fig:rel}.}
+\label{fig:S2}
+\end{figure}

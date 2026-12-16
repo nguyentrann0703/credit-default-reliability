@@ -19,3 +19,15 @@ __pycache__/
 *.joblib
 *.ubj
 *.pkl
+
+# Paper build outputs and private local review assets
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fdb_latexmk
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.pdf
+/paper/local/
