@@ -449,3 +449,7 @@ Issue #36: thêm artifacts.csv24mappings, table1-data.csv và table4-preprocessi
 Kiểm thực chạy: render.py thành công; tái tạo2SVG+receipt trong thư mục tạm khớp byte3/3, input/script/output hashes, CSV/JSON và privacy markers. Figure5 đọc15mean savedTable8; thiếu/trùng khóa bị chặn. Đã mở localHTML trong Orca, xem Figure1 ở rộng1100px và Figure5, dời legend khỏi điểm Spearman rồi xem lại. Theo mũi tên: test chỉ vào evaluation; B/E chỉ SHAP, calibration chỉ calibratorfit. Nguồn UCI kiểm landing/variableinformation ngày16/12. Không chạyML/fullsuite;0MLmới.
 
 Coordinator nhận review độc lập; owner chưa nghiệmthuItem156, chưa viết finalmanuscript hoặc quyếtđịnh côngbốF4. Giới hạn: renderFigure1 là bố cụcSVG tĩnh vì không có dot; P3sourceverification và gateowner còn mở.
+
+Kiểm P2 bổ sung: lượt kiểm tổng hợp đầu dừng vì bộ quét bắt literal marker trong mã kiểm; git diff --check phát hiện whitespace ở SVG Matplotlib. Shell tiếp tục commit/push nhánh dù hai kiểm chưa đạt; chưa mở PR tại mốc đó. Đã sửa xuất SVG strip cuối dòng và quét private path thực thay vì literal guard; cần lượt kiểm lại trước PR.
+
+Lượt kiểm lại P2 đã đạt: CSV15/14/24hàng rectangular, JSON/SVG parse, hashes script/output khớp, reprotemp3/3byte,3negativecases thiếu/trùng/hash chặn, đích artifact tồn tại tạiGitSHA hoặc local. git diff --check sạch; SVG chỉ chuẩn hóa whitespace không đổi hình học.

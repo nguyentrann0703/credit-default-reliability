@@ -70,6 +70,8 @@ def main():
     fig.subplots_adjust(left=.25, right=.97, top=.78, bottom=.21)
     args.output.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.output / 'figure5.svg', metadata={'Date': None, 'Creator': 'prereport v06 presentation'})
+    svg = args.output / 'figure5.svg'
+    svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')
     plt.close(fig)
 
 

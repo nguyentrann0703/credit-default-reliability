@@ -13,12 +13,12 @@
   },
   "script_sha256": {
     "figure1.py": "4fc9d4333b1497973f745276bd98de94fe1573717b8a8ae7795547e3a3462f80",
-    "figure5.py": "fa5d4d974ac584bb68c12f27e2feb2cb0f77c16b728c93d47131327f55843eb6",
+    "figure5.py": "8ca1988a54cc4bf73e871641e7f1439c8d6267ebc6b2777f5e882fecb52e07f2",
     "render.py": "d606dd008bf6dc0dec6af381e33681b3e008e564093ec0b3266d38c9bed8c237"
   },
   "output_sha256": {
     "figure1.svg": "017aef8b88283a046e0f2e145a724c0adc248a365ed9883aca7684d5ed99608e",
-    "figure5.svg": "f84c610980e05cc83be6ed74e32e775bdb621fad38bcfc59d9f35d586997d3d0"
+    "figure5.svg": "67a7c97a45fb43dcce707d4d48825975b8b4f51b74e6c137cd4c8e296c1db1b2"
   },
   "evidence_commit": "1fc7077d3fd658b6b2c0f20989ee8ae7f6e96667",
   "new_ml_operations": 0,
