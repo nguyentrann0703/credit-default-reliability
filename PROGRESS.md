@@ -17,6 +17,27 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | 96 kiểm thử đạt sau bản sửa PR #14, 20.093 kiểm độc lập trên hiện vật diễn tập đã lưu. Main 10 seeds và test cuối chưa chạy. [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md) |
 | Kho mã GitHub | Kho riêng tư. PR #12 đã merge pipeline dev v0.6. PR #14 đã merge bộ chạy theo stage | [PR #15](https://github.com/nguyentrann0703/credit-default-reliability/pull/15) ghi khóa nội bộ và phân vai, đang hoàn tất bàn giao |
 
+## Ghi nhận 16/12/2026 — Thực nghiệm chính v0.6 đã chấm và xuất bằng chứng
+
+Run `main-v06-20261216-r01` dùng source sạch
+`8abc721fc4c15d05a7404cc8400a723fe89ca3f2` và bản khóa v0.6 cùng amendment
+triển khai đã review trước main. Đã chạy 60 base fits (30 uniform, 30 balanced),
+120 calibrators, 30 SHAP raw uniform và chấm test 6.000 khách sau checkpoint
+A/B, với bản ghi riêng ràng buộc đúng model manifest. Không có CV mới. Tập
+test được dự báo 180 lượt wrapper, xuất 1.080.000 dòng riêng tư và 1.000
+lượt bootstrap khách ghép cặp ở 18 panels.
+
+Saved-only verifier đạt 5.187 phép kiểm, gồm toàn bộ khóa ID/panel, metric
+theo seed và reliability bins. Verifier tái tạo hash của đủ 1.000 draws,
+tính lại metric độc lập ở sáu draws, kiểm đại số toàn bộ 153 paired
+contrasts và 171 bộ CI. [Bằng chứng tổng hợp](results/evidence/main-v06-20261216/README.md)
+giữ các bảng, hình phù hợp và provenance. Figure 3 có bản trình bày lại từ
+saved reliability và giữ nguyên sản phẩm frozen. Figure 4 và đầu ra mức
+khách lưu nội bộ.
+
+**Tiếp theo:** review độc lập kết quả và review kỹ thuật của chủ sở hữu.
+Mốc này chưa hoàn tất các issue nghiên cứu liên quan và chưa soạn bài nộp.
+
 ## Ghi nhận 16/12/2026 — Chuẩn bị chạy chính v0.6
 
 Preflight đối chiếu từ XLS gốc, CV570 và selection đã lưu. Trong
@@ -456,6 +477,34 @@ Trở ngại:
 Tiếp theo:
 ```
 
+## Ghi nhận 16/12/2026 — Item157 P1 hồ sơ diễn giải trước bản thảo
+
+Issue #34: thêm docs/prereport/v06/{contrasts.csv,rank-notes.csv,interpretation-vi.md,claims-checks.json,prepare-claims.py} và mirror kế hoạch. Từ main mới nhất, đọc E tại PR33 SHA1fc7077 và C tại PR32 SHA8abc721; không chép E hoặc sửa hai PR nguồn. P0 kiểm 21/21 artifact hashes và 4/4 manifest bytes khớp. PR32/33 đang mở, chưa báo checks.
+
+Kiểm saved aggregate mới: 60 contrasts với đổi dấu CI, 36 weight deltas, 72 điểm và SD mẫu, 144 nhóm metric/bảng (mean và SD), 684 point/CI chỉ có ECE uniform/tree/isotonic ngoài khoảng; 690 importance keys nối 69 mean/SD Table7. Dung sai tuyệt đối 1e−12. Ba ca âm thiếu/trùng khóa/sai hash bị chặn. Lệnh prepare-claims.py và nguồn hash trong interpretation; không chạy verifier ML/fullsuite. Note Jensen chỉ giới hạn kỳ vọng bootstrap; không sửa review frozen.
+
+Đây là chuẩn bị sau đo, 0 ML mới, chưa bản thảo cuối hoặc nghiệm thu Item156. P2 hình/bảng và P3 nguồn còn tiếp; coordinator nhận review độc lập, implementer không approve/merge. Các trạng thái trước thực nghiệm ở phần lịch sử vẫn giữ nguyên.
+
+## Ghi nhận 16/12/2026 — Item157 sửa I1 sau review Astra
+
+PR35/issue34: diễn đạt fits/calibrators có ID riêng và fit riêng trên cùng10orderedtraindraw ghép cặp,calibration3000 dùng chung; không60statisticalindependentreplicates. Không đổi aggregate/CI/script hoặc thiết kế; quét wording còn lại phân biệt kiểm số độc lập với giả định độc lập thống kê.
+
+Kiểm diff/Markdown và hash các outputsP1 giữ nguyên;0MLnew. Chờ Neonmediumrecheck quaCoordinator theo chỉ đạo mới, reviewAstra giữ lịch sử, chưa viết finalmanuscript/nghiệmthu156/approve/merge.
+
+## Ghi nhận 16/12/2026 — Item157 P3 xác minh nguồn và Table2 chuẩn bị
+
+Issue #38: source-log.csv36records gồm20mục gốc PROPOSAL, nguồn bổ sung và dataset/docs tách riêng; related_work_matrix.csv24công trình và table2-vi.md liên kết hai chiều. 20công trình trong ma trận đã đọc đoạn toàn văn chỉ rõ,4abstract/preview-only; trong20originals:14selectedfulltext,4abstract,2metadata-only. Không tự gọi đã đọc hết bài hoặc hoàn tất Task2/tổng quan.
+
+Kiểm Crossref metadata và publisher/proceedings/institutional/arXiv theo locator;20webqueries và OpenAlex5discoveryrecords (không screening hết kết quả) lưu ngoài repo. DOI thiếu P20 đã match title/metadata; năm online/volume phân biệt; Hlongwane sửa tên Ramaboa theo correction2025. Đọc ECE method sections Roelofs/Kumar và Hesterbergpreprint nhưng không viện để chứng minh CI run. Thêm Chen/Ballegeer/Lin và integrated2026 để không claim đầu tiên hoặc ép SOTA.
+
+Kiểm CSVrectangular,24unique work/sourcekeys,36logkeys,20originalIDs,scope counts và PROPOSAL nguyên byte; Markdowntable render và link mục tiêu. Giới hạn nguồn: P15PDF403,P17HALAnubis,S29furtherPDFfailed; P16/P20metadata-only không đưa vàoTable2; S31SSRNcandidate chưa xác minh. Gate nguồn partial; coordinator nhận Astrareview sauP4; PR35/37heads giữ nguyên,0MLmới,không finalmanuscript/approve/merge/pushmain.
+
+## Ghi nhận 16/12/2026 — Item157 sửa nguồn sau review Astra
+
+PR39/issue38: I2 bổ sung locator Guo§4.2/Eq9 vàKumarv2§4–4.1 sau Sol tự đọc đúng đoạn; M3 bổ sungP10p1 vàP11p3/4000train+1000cal riêng. Source-log timestamp/version/pages, matrix/Table2 đồng bộ. S29primaryAbstract/Highlights đã mở và kiểm trực tiếp; không nâng fulltextscope. P15/P17 publisher/OA thử lại lỗi nên bỏ khỏi ma trận hoạt động, giữ mục gốc/lịch sửreadscope trong log. Ma trận còn22công trình=20selectedfulltext+2abstract(P14/S29); G5tổng thểpartial, không đủ điều kiện claim tổngquan hoàn tất hoặc firstness/SOTA.
+
+Kiểm CSV/keys/locator/scope vàdiff; evidence đọc/timestamp/access-attempts trong correctionrecord ngoài repo. GiữC/E/số đo/CI/protocol,0MLnew; chưa viết báo cáo cuối, chưa ownernghiệmthu156. Coordinator tổ chức Neonmediumrecheck theo chỉ đạo mới, reviewAstra trước giữ lịch sử; không tựapprove/merge/pushmain.
+
 ## Ghi nhận 16/12/2026 — Item157 P2 bảng và hình tiếp nối v0.6
 
 Issue #36: thêm artifacts.csv24mappings, table1-data.csv và table4-preprocessing.csv theo audit/thiết kế/source đo C; captions T1–8/F1–5, Figure1/5 SVG và3script trình bày cùng render-receipt.json. Giữ bản đồ/Table4 v0.4 lịch sử, E frozen heatmap và F4 nội bộ. P1 ở PR35 riêng; Table2/P3 còn mở.
@@ -473,3 +522,9 @@ Lượt kiểm lại P2 đã đạt: CSV15/14/24hàng rectangular, JSON/SVG pars
 PR37/issue36: Figure1 đổi nhãn60fitsriêng theo10drawghép vàcalibration3000chung, không giảđịnh60replicatesđộc lập; tăngfont19SVGunits. Figure5 tăngnhãnmean9→12SVGunits,giữ15means/45dependentpairs/noCIerrorbars/Table8SE. Render lạiSVG+receipts vàkiểm640CSSpx/printwidth170mm; không sửaheatmapfrozen. Table2mapping/captions chuyểnpartial vàpermalinkPR39head59db3be thaypendingcheckpoint;nguồn22hàngbounded,khôngtổngquan hoàn tất.
 
 Recheck chờNeonmedium theo chỉđạo mới; reviewAstra giữlịch sử. PROGRESSheader cậpnhật16/12,cácappend3PRvẫn cóthểconflictkhimerge,cầnngườicóquyềngiữđủmục; khôngtựmerge/dựngsourceđokếthợp.0MLnew,ownerItem156chưanghiệmthu,bảnthảocuốichưaviết.
+
+## Ghi nhận 16/12/2026 — Owner cho phép tích hợp Item156/Item157
+
+Owner yêu cầu squash merge sau Neon medium recheck PASS. PR32, PR33, PR35 và PR39 đã merge theo phụ thuộc; PR37 đang tích hợp phần trình bày cuối. Review độc lập nằm ngoài repo: DSAI-full-run-fix-review-20261216/fix-review-vi.md, DSAI-final-results-review-20261216/final-results-review-vi.md và DSAI-prereport-neon-recheck-20261216/review-vi.md; không giả lập formal GitHub approval. Các ghi chú chờ review ở mốc trước giữ nguyên như lịch sử.
+
+Chỉ xử lý tích hợp branch và PROGRESS, giữ đủ các mục của cả năm PR; source khoa học/tests/config/protocol vẫn khớp frozen C8abc721, bằng chứng E1fc7077 nguyên byte. Mỗi merge kiểm lại GitHub state, threads, checks và nội dung main. Không có checks được cấu hình, không gọi là CI xanh. G5 vẫn partial: 22 công trình, 20 đọc đoạn toàn văn chọn lọc và 2 abstract-only. Không ML mới, chưa viết/nộp báo cáo, không tự khởi công drafting hoặc nghiệm thu Item156. Receipt và kiểm sau merge lưu ngoài repo tại DSAI-prereport-merge-20261216; coordinator xác nhận đóng các mục phù hợp sau khi kiểm xong.
