@@ -1,0 +1,45 @@
+{
+  "evidence_commit": "1fc7077d3fd658b6b2c0f20989ee8ae7f6e96667",
+  "input_sha256": {
+    "conditional-test-bootstrap.json": "6f9917b1b7a3cea197210a20f6eec95ad6c3bc7f0cbbc3146b20c6486e013792",
+    "cross-weight-deltas.csv": "54ee894f367c58f1b98c1df8e8ad910376d7be96b6503eca0ef91a09460de99b",
+    "export-provenance.json": "e370d2a021488be262a41d63cbfeff75d38ea83ff831f2211ce1b58c1c8b2bce",
+    "figure2.png": "51a38ce5eca9bd91deb23866958cb8c9dc924cc6c4d6b51c6e2f949a8132fcaa",
+    "figure3-render-receipt.json": "5802915012004c7974e329523e0f2f6b43fe6b7874eff82bbece90d61d25f0f8",
+    "figure3.png": "9765deb753d7e3a2dd47c6d3939a266767ca11f916ea3db1b499a9f9e4eb85a6",
+    "figure5.png": "834b2c8b16ec1e181a4b4b3a9f92956c9826d0b2aec0a42f8245844f8cdafa07",
+    "final-metrics-ci.csv": "10a0d6ffc169793bd7dfe5ec2b6c2b05f0388747b4c36d51dbdc1d00b48c63e5",
+    "importance.png": "78fdf897b678d4dca903ac2b8e3f2e6272f73ad5721f5eba91b28652952f024a",
+    "interpretation-vi.md": "e48dd7639cd4f52b454785c2462e962dc939736acd2f9a68e5a2055ec9378703",
+    "per-seed-metrics.csv": "ececae0cca8c88317dc8552b937e0562977515f316750d7440a2d3c3dcaee7fd",
+    "render-reliability-figure3.py": "0fd7825a2795bd1f40f5f73552e8320a6a05d11655ca47180e0a9227340244db",
+    "stability-flags.csv": "ed5ae37ff367aa6887a338963583e9d1cf3278c1284bcc749264b24858dd5735",
+    "supplemental-figure2.png": "73e44bc8a80783ad8fa50cb25a863ec5797ad50521efb6fdb7ca7605292f0408",
+    "supplemental-figure3.png": "50b7ea807ea94acd438c2690f0eb50f6be7797efdc648be5596034737c04ac76",
+    "supplemental-table5.csv": "fa6d6adc3b4f60fecad918dfa8554f26955a189244ca0dd9c16677fa419ebb6d",
+    "supplemental-table6.csv": "fa6d6adc3b4f60fecad918dfa8554f26955a189244ca0dd9c16677fa419ebb6d",
+    "table5.csv": "cf334043d20cb08e4ffe6dda245881b6bb4dea4d47d40febfac4c6b2e1202394",
+    "table6.csv": "cf334043d20cb08e4ffe6dda245881b6bb4dea4d47d40febfac4c6b2e1202394",
+    "table7.csv": "a477d4dff1bea12b33c8c58c361cf55fc9f251abb360bdcbb2cd26fba7f35e8c",
+    "table8.csv": "dc968b84b8e8d1009352d1f7457ca1a6546d5dfb9f347e20e90d85e13d2fc312"
+  },
+  "importance_sha256": "130a87b303aadf1869482036e9f8f7bd5d9484351ede1d5411bba8b3445a06db",
+  "contrasts": 60,
+  "importance_keys": 690,
+  "rank_rows": 69,
+  "point_ci_checks": 684,
+  "point_mean_sd_checks": 144,
+  "table_mean_sd_groups": 144,
+  "weight_deltas": 36,
+  "tolerance": 1e-12,
+  "outside": [
+    {
+      "key": "uniform/tree/isotonic",
+      "metric": "ece",
+      "point": 0.006361211213481813,
+      "low": 0.007001949528870112,
+      "high": 0.014033853638845786
+    }
+  ],
+  "new_ml_operations": 0
+}

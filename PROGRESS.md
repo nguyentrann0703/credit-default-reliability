@@ -476,3 +476,17 @@ Kiểm tra (cách kiểm, kết quả và giới hạn):
 Trở ngại:
 Tiếp theo:
 ```
+
+## Ghi nhận 16/12/2026 — Item157 P1 hồ sơ diễn giải trước bản thảo
+
+Issue #34: thêm docs/prereport/v06/{contrasts.csv,rank-notes.csv,interpretation-vi.md,claims-checks.json,prepare-claims.py} và mirror kế hoạch. Từ main mới nhất, đọc E tại PR33 SHA1fc7077 và C tại PR32 SHA8abc721; không chép E hoặc sửa hai PR nguồn. P0 kiểm 21/21 artifact hashes và 4/4 manifest bytes khớp. PR32/33 đang mở, chưa báo checks.
+
+Kiểm saved aggregate mới: 60 contrasts với đổi dấu CI, 36 weight deltas, 72 điểm và SD mẫu, 144 nhóm metric/bảng (mean và SD), 684 point/CI chỉ có ECE uniform/tree/isotonic ngoài khoảng; 690 importance keys nối 69 mean/SD Table7. Dung sai tuyệt đối 1e−12. Ba ca âm thiếu/trùng khóa/sai hash bị chặn. Lệnh prepare-claims.py và nguồn hash trong interpretation; không chạy verifier ML/fullsuite. Note Jensen chỉ giới hạn kỳ vọng bootstrap; không sửa review frozen.
+
+Đây là chuẩn bị sau đo, 0 ML mới, chưa bản thảo cuối hoặc nghiệm thu Item156. P2 hình/bảng và P3 nguồn còn tiếp; coordinator nhận review độc lập, implementer không approve/merge. Các trạng thái trước thực nghiệm ở phần lịch sử vẫn giữ nguyên.
+
+## Ghi nhận 16/12/2026 — Item157 sửa I1 sau review Astra
+
+PR35/issue34: diễn đạt fits/calibrators có ID riêng và fit riêng trên cùng10orderedtraindraw ghép cặp,calibration3000 dùng chung; không60statisticalindependentreplicates. Không đổi aggregate/CI/script hoặc thiết kế; quét wording còn lại phân biệt kiểm số độc lập với giả định độc lập thống kê.
+
+Kiểm diff/Markdown và hash các outputsP1 giữ nguyên;0MLnew. Chờ Neonmediumrecheck quaCoordinator theo chỉ đạo mới, reviewAstra giữ lịch sử, chưa viết finalmanuscript/nghiệmthu156/approve/merge.
