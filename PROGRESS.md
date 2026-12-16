@@ -441,3 +441,11 @@ Kiểm tra (cách kiểm, kết quả và giới hạn):
 Trở ngại:
 Tiếp theo:
 ```
+
+## Ghi nhận 16/12/2026 — Item157 P2 bảng và hình tiếp nối v0.6
+
+Issue #36: thêm artifacts.csv24mappings, table1-data.csv và table4-preprocessing.csv theo audit/thiết kế/source đo C; captions T1–8/F1–5, Figure1/5 SVG và3script trình bày cùng render-receipt.json. Giữ bản đồ/Table4 v0.4 lịch sử, E frozen heatmap và F4 nội bộ. P1 ở PR35 riêng; Table2/P3 còn mở.
+
+Kiểm thực chạy: render.py thành công; tái tạo2SVG+receipt trong thư mục tạm khớp byte3/3, input/script/output hashes, CSV/JSON và privacy markers. Figure5 đọc15mean savedTable8; thiếu/trùng khóa bị chặn. Đã mở localHTML trong Orca, xem Figure1 ở rộng1100px và Figure5, dời legend khỏi điểm Spearman rồi xem lại. Theo mũi tên: test chỉ vào evaluation; B/E chỉ SHAP, calibration chỉ calibratorfit. Nguồn UCI kiểm landing/variableinformation ngày16/12. Không chạyML/fullsuite;0MLmới.
+
+Coordinator nhận review độc lập; owner chưa nghiệmthuItem156, chưa viết finalmanuscript hoặc quyếtđịnh côngbốF4. Giới hạn: renderFigure1 là bố cụcSVG tĩnh vì không có dot; P3sourceverification và gateowner còn mở.

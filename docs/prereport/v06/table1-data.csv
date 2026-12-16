@@ -1,0 +1,16 @@
+characteristic,value,unit,source,limitation
+dataset,Default of Credit Card Clients,dataset,https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients,Taiwan credit clients; external validity limited
+observation,credit card client record,row,https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients,distinct IDs do not prove distinct predictor profiles
+period,April–September 2005 predictors; next-month default target,month,https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients Additional Variable Information,historical population; no temporal validation
+rows,30000,records,docs/table3_dataset_characteristics.csv,one fixed split
+columns,25,columns,docs/data_dictionary.csv,includes ID and target
+predictors,23,original features,docs/data_dictionary.csv,encoded dimensions differ
+target,default payment next month; 1=default; 0=nondefault,binary,docs/data_dictionary.csv,not a causal outcome definition
+class_0,23364,records,docs/table3_dataset_characteristics.csv,raw data audit
+class_1,6636,records,docs/table3_dataset_characteristics.csv,22.12% raw prevalence
+feature_groups,credit limit; demographics; repayment status; bills; previous payments,5 groups,docs/data_dictionary.csv,NTD amounts and age in years
+undocumented_codes,PAY -2/0; EDUCATION 0/5/6; MARRIAGE 0,codes,docs/data_audit_report.md,retain; no invented semantics
+predictor_duplicate_extra_rows,56,rows,docs/table3_dataset_characteristics.csv,different IDs; not automatically same customer
+missing_cells,0,cells,docs/table3_dataset_characteristics.csv,audit entire raw data; no fit
+raw_xls_sha256,30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933,SHA256,data/manifest.json,raw file remains local
+source_check,2026-12-16; dataset information and additional variable information,access date,https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients,UCI landing donation date differs from dataset citation year2009

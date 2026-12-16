@@ -1,0 +1,28 @@
+{
+  "python": "3.12.9",
+  "matplotlib": "3.10.0",
+  "commands": [
+    "python3 docs/prereport/v06/figure1.py --output <output>",
+    "python3 docs/prereport/v06/figure5.py --output <output>"
+  ],
+  "input_sha256": {
+    "EXPERIMENTAL_DESIGN.md": "f864e2483ee5ba11b57fb12f9d85f4320a73010b38928a08421d8f632597bb54",
+    "docs/protocol/lock-v06-20261214.json": "3caa61566004c533478c2606b3cb9954f7ac6d148a7155bfac7f2841b6bb07d9",
+    "1fc7077d3fd658b6b2c0f20989ee8ae7f6e96667:results/evidence/main-v06-20261216/table8.csv": "dc968b84b8e8d1009352d1f7457ca1a6546d5dfb9f347e20e90d85e13d2fc312",
+    "1fc7077d3fd658b6b2c0f20989ee8ae7f6e96667:results/evidence/main-v06-20261216/stability-flags.csv": "ed5ae37ff367aa6887a338963583e9d1cf3278c1284bcc749264b24858dd5735"
+  },
+  "script_sha256": {
+    "figure1.py": "4fc9d4333b1497973f745276bd98de94fe1573717b8a8ae7795547e3a3462f80",
+    "figure5.py": "fa5d4d974ac584bb68c12f27e2feb2cb0f77c16b728c93d47131327f55843eb6",
+    "render.py": "d606dd008bf6dc0dec6af381e33681b3e008e564093ec0b3266d38c9bed8c237"
+  },
+  "output_sha256": {
+    "figure1.svg": "017aef8b88283a046e0f2e145a724c0adc248a365ed9883aca7684d5ed99608e",
+    "figure5.svg": "f84c610980e05cc83be6ed74e32e775bdb621fad38bcfc59d9f35d586997d3d0"
+  },
+  "evidence_commit": "1fc7077d3fd658b6b2c0f20989ee8ae7f6e96667",
+  "new_ml_operations": 0,
+  "reproducibility_command": "python3 docs/prereport/v06/render.py --output <output>",
+  "figure1": "locked protocol roles; static diagram",
+  "figure5": "15 saved means; no CI or SE error bars; frozen heatmap untouched"
+}

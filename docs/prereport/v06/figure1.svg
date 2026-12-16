@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="940" viewBox="0 0 1100 940">
+<title>Figure 1: v0.6 data roles and three research questions</title>
+<desc>Test only enters RQ1/RQ2 evaluation. B128 and E512 enter raw uniform SHAP.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#374151"/></marker></defs>
+<rect width="1100" height="940" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#111827" font-size="15">
+<text x="30" y="30" font-size="22">Figure 1 · Locked v0.6 roles and saved run</text>
+<rect x="390" y="55" width="320" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="550.0" y="78" text-anchor="middle">30,000 rows · stratified fixed split</text>
+<text x="550.0" y="99" text-anchor="middle">23 predictors · target default=1</text>
+<rect x="25" y="155" width="370" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="210.0" y="178" text-anchor="middle">Train 18,000</text>
+<text x="210.0" y="199" text-anchor="middle">B128 reserved; remaining pool 17,872</text>
+<rect x="425" y="155" width="210" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="530.0" y="178" text-anchor="middle">Calibration 3,000</text>
+<text x="530.0" y="199" text-anchor="middle">calibrator fitting only</text>
+<rect x="665" y="155" width="190" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="760.0" y="178" text-anchor="middle">dev_eval 3,000</text>
+<text x="760.0" y="199" text-anchor="middle">E512 fixed subset</text>
+<rect x="885" y="155" width="190" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="980.0" y="178" text-anchor="middle">Test 6,000</text>
+<text x="980.0" y="199" text-anchor="middle">evaluation only</text>
+<polyline points="550,115 550,135 210,135 210,155" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="550,115 550,135 530,135 530,155" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="550,115 550,135 760,135 760,155" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="550,115 550,135 980,135 980,155" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="25" y="255" width="145" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="97.5" y="278" text-anchor="middle">B128 fixed</text>
+<text x="97.5" y="299" text-anchor="middle">SHAP background</text>
+<rect x="200" y="255" width="195" height="60" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="297.5" y="278" text-anchor="middle">Train pool 17,872</text>
+<text x="297.5" y="299" text-anchor="middle">B excluded from fit</text>
+<polyline points="100,215 100,255" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="300,215 300,255" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="210" y="355" width="210" height="80" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="315.0" y="378" text-anchor="middle">Historical TRAIN-CV570</text>
+<text x="315.0" y="399" text-anchor="middle">pool-only 5-fold CV</text>
+<text x="315.0" y="420" text-anchor="middle">onehot / weight subsets</text>
+<rect x="450" y="355" width="245" height="80" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="572.5" y="378" text-anchor="middle">10 paired train resamples</text>
+<text x="572.5" y="399" text-anchor="middle">same draws across families</text>
+<text x="572.5" y="420" text-anchor="middle">and uniform / balanced</text>
+<polyline points="295,315 295,355" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="395,285 572,285 572,355" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="210" y="475" width="210" height="80" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="315.0" y="498" text-anchor="middle">6 locked configurations</text>
+<text x="315.0" y="519" text-anchor="middle">3 families × 2 weights</text>
+<text x="315.0" y="540" text-anchor="middle">selected before main/test</text>
+<polyline points="315,435 315,475" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="450" y="475" width="245" height="80" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="572.5" y="498" text-anchor="middle">60 independent base fits</text>
+<text x="572.5" y="519" text-anchor="middle">30 uniform + 30 balanced</text>
+<text x="572.5" y="540" text-anchor="middle">train-draw preprocessing</text>
+<polyline points="572,435 572,475" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="420,515 450,515" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="750" y="475" width="270" height="80" rx="7" fill="#f3f4f6" stroke="#6b7280"/>
+<text x="885.0" y="498" text-anchor="middle">120 post-hoc calibrators</text>
+<text x="885.0" y="519" text-anchor="middle">Platt + isotonic per base fit</text>
+<text x="885.0" y="540" text-anchor="middle">fixed calibration partition</text>
+<polyline points="695,515 750,515" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="530,215 650,240 725,240 725,455 885,455 885,475" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="450" y="625" width="270" height="80" rx="7" fill="#e5edf6" stroke="#6b7280"/>
+<text x="585.0" y="648" text-anchor="middle">18 test panels × 10 seeds</text>
+<text x="585.0" y="669" text-anchor="middle">raw / Platt / isotonic</text>
+<text x="585.0" y="690" text-anchor="middle">uniform primary; balanced supplement</text>
+<polyline points="572,555 572,625" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="885,555 885,585 685,585 685,625" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="980,215 1060,240 1060,665 720,665" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="25" y="625" width="370" height="80" rx="7" fill="#eaf2e8" stroke="#6b7280"/>
+<text x="210.0" y="648" text-anchor="middle">30 raw uniform SHAP runs</text>
+<text x="210.0" y="669" text-anchor="middle">3 families × 10 train draws</text>
+<text x="210.0" y="690" text-anchor="middle">probability class 1 · 10 permutations</text>
+<polyline points="450,535 430,535 430,595 210,595 210,625" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="97,315 15,335 15,605 70,605 70,625" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="760,215 760,330 180,330 180,580 330,580 330,625" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="25" y="765" width="370" height="90" rx="7" fill="#eaf2e8" stroke="#6b7280"/>
+<text x="210.0" y="788" text-anchor="middle">RQ3 · global explanation stability</text>
+<text x="210.0" y="809" text-anchor="middle">23 original feature units; fixed B/E</text>
+<text x="210.0" y="830" text-anchor="middle">mean |SHAP|, ranks, 45 dependent pairs</text>
+<polyline points="210,705 210,765" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="430" y="765" width="290" height="90" rx="7" fill="#e5edf6" stroke="#6b7280"/>
+<text x="575.0" y="788" text-anchor="middle">RQ1 · discrimination</text>
+<text x="575.0" y="809" text-anchor="middle">ROC-AUC / average precision</text>
+<text x="575.0" y="830" text-anchor="middle">per-seed mean and sample SD</text>
+<rect x="750" y="765" width="325" height="90" rx="7" fill="#e5edf6" stroke="#6b7280"/>
+<text x="912.5" y="788" text-anchor="middle">RQ2 · probability quality</text>
+<text x="912.5" y="809" text-anchor="middle">Brier / fixed-bin ECE / reliability</text>
+<text x="912.5" y="830" text-anchor="middle">raw, Platt, isotonic; no test fitting</text>
+<polyline points="560,705 560,765" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="640,705 640,735 910,735 910,765" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="30" y="895">RQ1/RQ2: 1,000 shared stratified test draws; conditional percentile CI on fitted models.</text>
+<text x="30" y="920">RQ3: exploratory jackknife SE in Table 8; no stability CI. Historical CV is not a new run.</text>
+</g></svg>
