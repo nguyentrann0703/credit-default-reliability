@@ -20,7 +20,7 @@ from .batch_contract import (
 )
 from .calibration import CalibratedPredictor, fit_calibrators, p_default
 from .data import FEATURES, TARGET, XLS_SHA256, load, validate
-from .evaluation import metrics, reliability
+from .evaluation_v06 import metrics, reliability
 from .explainability import explain as explain_arrays
 from .models import fit_weights
 from .preprocessing import unknown_diagnostics
