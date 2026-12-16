@@ -6,7 +6,7 @@ from .evaluation import metrics
 MEASURES=('roc_auc','average_precision','brier','ece')
 
 
-def bootstrap_metrics(y, panels, n=1000, seed=271835):
+def bootstrap_metrics(y, panels, n=1000, seed=271835, *, metric_fn=metrics):
     y=np.asarray(y)
     if y.ndim!=1 or set(np.unique(y))!={0,1} or not panels or type(n) is not int or n<1:
         raise ValueError('Two-class customer panel and positive bootstrap count required')
@@ -23,7 +23,7 @@ def bootstrap_metrics(y, panels, n=1000, seed=271835):
     for b in range(n):
         ids=np.concatenate([g[rng.integers(len(g),size=len(g))] for g in classes])
         for key,panel in panels.items():
-            values=[metrics(y[ids],np.asarray(p,dtype=np.float64)[ids]) for p in panel]
+            values=[metric_fn(y[ids],np.asarray(p,dtype=np.float64)[ids]) for p in panel]
             draws[key][b]=[np.mean([v[m] for v in values],dtype=np.float64) for m in MEASURES]
     for a,b in itertools.combinations(panels,2): draws[f'{a}-{b}']=draws[a]-draws[b]
     summaries={key:{m:dict(low=float(np.percentile(values[:,i],2.5,method='linear')),
