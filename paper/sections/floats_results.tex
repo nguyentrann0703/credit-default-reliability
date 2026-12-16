@@ -65,10 +65,10 @@ Rank & Feature & Mean (SD) & Feature & Mean (SD) & Feature & Mean (SD) \\
 \begin{figure}[tbp]\IfFileExists{local/figure4-lr.png}{\vspace*{-1em}}{}
 \centering
 \IfFileExists{local/figure4-lr.png}{%
-\includegraphics[height=0.285\textheight,width=\textwidth,keepaspectratio]{local/figure4-lr.png}\\
-\includegraphics[height=0.285\textheight,width=\textwidth,keepaspectratio]{local/figure4-tree.png}\\
-\includegraphics[height=0.285\textheight,width=\textwidth,keepaspectratio]{local/figure4-xgb.png}
-\caption{SHAP summary (beeswarm) plots for LR (top), Tree (middle) and XGBoost (bottom): signed SHAP values in class-1 probability units for the 512 explained development clients, representative training draw 2101 (fixed in advance), raw uniform-weight models. Local review copy; not for redistribution.}%
+\includegraphics[height=0.305\textheight,width=\textwidth,keepaspectratio]{local/figure4-lr.png}\\
+\includegraphics[height=0.305\textheight,width=\textwidth,keepaspectratio]{local/figure4-tree.png}\\
+\includegraphics[height=0.305\textheight,width=\textwidth,keepaspectratio]{local/figure4-xgb.png}
+\caption{SHAP summary (beeswarm) plots for LR (top), Tree (middle) and XGBoost (bottom): signed SHAP values in class-1 probability units for the 512 explained development clients, representative training draw 2101 (fixed in advance), raw uniform-weight models. Panels use descriptive feature names: repayment status, bill amount and payment amount are labelled by month, so that ``Repayment status (Sep)'' is \feat{PAY\_0}, ``Bill amount (Aug)'' is \feat{BILL\_AMT2} and ``Payment amount (Sep)'' is \feat{PAY\_AMT1}. \emph{Reconstruction:} after the original run outputs were lost, the three models and their SHAP values for draw 2101 were re-computed under the original locked configuration (run \texttt{figure4-reconstruction-20261216-r01}); these are not the restored original files, and a per-client numerical match with the lost originals could not be verified. Local review copy; not for redistribution.}%
 }{%
 \fbox{\parbox[c][0.32\textheight][c]{0.92\textwidth}{\centering\small
 \textbf{Figure placeholder -- SHAP summary (beeswarm) plots}\\[0.6em]
