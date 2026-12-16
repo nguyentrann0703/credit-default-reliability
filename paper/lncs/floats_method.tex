@@ -1,59 +1,11 @@
 % Figure 1, Table 3 and Table 4 (condensed) for the LNCS version.
-\begin{figure}[tbp]
-\centering
-\resizebox{0.8\textwidth}{!}{%
-\begin{tikzpicture}[
-  >={Stealth[length=1.6mm]},
-  box/.style={draw, rounded corners=1.5pt, fill=gray!8, font=\scriptsize, align=center,
-              inner sep=2pt, minimum height=0.95cm, text width=2.45cm},
-  wide/.style={box, text width=4.3cm},
-  rq/.style={box, fill=blue!7},
-  shp/.style={box, fill=green!8},
-  tag/.style={font=\scriptsize\itshape, inner sep=1pt},
-  arr/.style={->, thick, draw=black!70}
-]
-% top
-\node[box, text width=5.6cm] (raw) at (5.7,0) {Raw data and audit\\30{,}000 clients, 23 predictors, 0 missing cells};
-\node[tag] at (5.7,-1.0) {stratified split (seed 271828)};
-\node[box] (te) at (1.35,-2.4) {\textbf{Test} 6{,}000\\evaluation only};
-\node[box] (ca) at (4.25,-2.4) {\textbf{Calibration} 3{,}000\\calibrator fits only};
-\node[box] (tr) at (7.15,-2.4) {\textbf{Train} 18{,}000\\B128 reserved $\to$ pool 17{,}872};
-\node[box] (de) at (10.05,-2.4) {\textbf{dev\_eval} 3{,}000\\E512 explained set};
-\draw (raw.south) -- ++(0,-0.35) coordinate (m);
-\foreach \n in {te,ca,tr,de} \draw[arr] (m) -| (\n.north);
-% middle
-\node[wide, text width=4.4cm, minimum height=1.7cm] (fit) at (7.15,-4.8)
-  {Train-only preprocessing\\10 stratified bootstrap draws\\$\times$ \{LR, Tree, XGBoost\} $\times$ \{uniform, balanced\}\\= 60 base fits};
-\node[wide, text width=3.6cm, minimum height=1.7cm] (cal) at (2.5,-4.8)
-  {Platt and isotonic\\fitted on the calibration partition\\(120 calibrators)};
-\draw[arr] (tr.south) -- (fit.north);
-\draw[arr] (ca.south) -- (ca |- cal.north);
-\draw[arr] (fit.west) -- (cal.east);
-% lower
-\node[rq, text width=4.3cm, minimum height=1.4cm] (ev) at (2.25,-7.0)
-  {Test evaluation: ROC-AUC, AP, Brier, ECE;\\conditional customer bootstrap (1{,}000)};
-\node[shp, text width=4.4cm, minimum height=1.4cm] (sh) at (7.15,-7.0)
-  {SHAP, uniform raw models\\23 original features; B128, E512\\10 permutations};
-\node[shp, text width=4.4cm, minimum height=1.0cm] (st) at (7.15,-8.8)
-  {Global importance stability\\45 seed pairs per model};
-\node[box, text width=8.9cm] (in) at (4.9,-10.4) {Integrated comparative analysis (RQ1--RQ3)};
-\draw[arr] (cal.south) -- (cal |- ev.north);
-\draw[arr] ([xshift=0.15cm]te.south west) -- ([xshift=0.15cm]te.south west |- ev.north);
-\draw[arr] (fit.south) -- (sh.north);
-\draw[arr] (de.south) |- ([yshift=0.15cm]sh.east);
-\draw[arr] (sh.south) -- (st.north);
-\draw[arr] (ev.south) -- (ev |- in.north);
-\draw[arr] (st.south) -- (st |- in.north);
-\end{tikzpicture}}
-\caption{Proposed research framework (protocol v0.6). Blue boxes mark the discrimination and calibration branches (RQ1, RQ2) and green boxes the explanation branch (RQ3); the test partition enters only the former. B128 and E512 denote the SHAP background and explained sets.}
-\label{fig:framework}
-\end{figure}
+\input{../figures/framework.tex}
 
 \begin{table}[tbp]
-\caption{Dataset characteristics measured on the original file (full description in Appendix Table~1).}
+\caption{Dataset characteristics measured on the original file (full description in Table~\ref{tab:appdata}).}
 \label{tab:data}
 \centering\scriptsize
-\begin{tabular}{@{}lr@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
 \toprule
 Characteristic & Value \\
 \midrule
@@ -64,15 +16,15 @@ Extra rows repeating another row's predictors (of which also the label) & 56 (35
 Predictor profiles with conflicting labels & 21 \\
 Undocumented codes retained & \feat{PAY} $-2$, $0$; \feat{EDUCATION} 0, 5, 6; \feat{MARRIAGE} 0 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \begin{table}[tbp]
-\caption{Data preprocessing summary (condensed; full version in \app{B}, Table~\ref{tab:prep-full}).}
+\caption{Data preprocessing summary (condensed; expanded comparison in \app{B}, Table~\ref{tab:prep-full}).}
 \label{tab:prep}
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}p{2.3cm}Xp{3.1cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}@{}}
 \toprule
 Component & Handling & Fit scope \\
 \midrule

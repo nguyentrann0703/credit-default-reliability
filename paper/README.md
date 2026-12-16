@@ -42,12 +42,12 @@ python3 -I paper/scripts/render_figures.py \
 - `render_figures.py` documents the original saved-aggregate render. Its original curve-grid and reliability CSV inputs are now lost along with the original private models, per-client predictions and per-seed SHAP arrays. Aggregate evidence, retained vector figures and historical verification records remain. Do not infer curves from metric tables.
 - Neither script fits, predicts, calibrates, explains, resamples or evaluates anything. Evidence was measured at source commit `8abc721` and published at evidence commit `1fc7077`.
 
-## Conference version (Springer LNCS, body ≤ 12 pages)
+## Conference Version (Springer LNCS, 12-Page Body Target)
 
-`paper/lncs/` holds the conference version. Its body (§1–§5) is limited to 12 pages; references and the appendix come after it. The version follows the same outline (§1.1–§5.4, Tables 2–8, Figures 1–5) and reuses `generated/`, `figures/`, `references.bib` and the `\V{...}` macros, so every number comes from the same hash-checked evidence.
+`paper/lncs/` holds the shorter version. Its §1–§5 body has a 12-page presentation target; the current readable layout may exceed it, including body floats. References and appendices follow. This target does not establish compliance with an unspecified venue. Both versions reuse the same generated rows and numeric evidence. Experimental setup is in Methodology and Appendix C, and RQ3 spans importance and stability subsections; numbering need not duplicate the outline exactly.
 
 - `lncs/sections/*.tex` hold the shortened prose, rewritten from the long version. `lncs/floats_*.tex` hold the condensed Table 2, Figure 1, Tables 3–4 and the result floats.
-- `lncs/appendix.tex` holds the moved detail: A, the data description; B, the full Table 2 and Table 4; C, extended methodology; D, the paired contrasts and the full importance profile; E, the class-balanced branch; F, the enlarged Figure 4.
+- `lncs/appendix.tex` holds A, data description; B, an expanded comparison of 19 selected works and preprocessing; C, extended methodology; D, paired contrasts and full importance profiles; E, balanced results; F, enlarged private reconstruction panels. Enlarged calibrated reliability panels complement the raw panel in the body.
 - Build: `sh paper/lncs/build.sh`. It runs pdflatex and bibtex with no shell escape. `llncs.cls` and `splncs04.bst` are read from `LNCS_DIR`, by default `~/Downloads/LaTeX2e+Proceedings+Template+ZIP`; they are not vendored.
 - Double-blind: set `\anonymoustrue` in `lncs/main.tex`.
 - Figure 4 is taken from git-ignored `paper/local/` when present, as in the long version.

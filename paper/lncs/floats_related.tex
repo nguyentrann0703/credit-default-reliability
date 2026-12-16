@@ -2,17 +2,17 @@
 % Outline numbering: Appendix Table 1 is unnumbered, so this is Table 2.
 \setcounter{table}{1}
 \begin{table}[tbp]
-\caption{Comparative summary of related credit-scoring studies (condensed; full version with read scope in \app{B}). ``n.r.'': not reported in the inspected sections; ``n.c.'': not checked.}
+\caption{Comparative summary of related credit-scoring studies (condensed; expanded version with read scope in \app{B}). ``n.r.'': not reported in the inspected sections; ``n.c.'': not checked.}
 \label{tab:related}
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\textwidth}{@{}p{2.0cm}p{2.5cm}p{3.0cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Study & Data & Metrics; calibration & Explanation; stability \\
 \midrule
 Bussmann et al.~\cite{bussmann2021} & 15{,}045 European SMEs & ROC; calibration n.r. & Shapley values; similarity across clients, not retraining \\
-Vakrani et al.~\cite{vakrani2026} & UCI German (1{,}000) & Accuracy, F1, ROC-AUC; calibration n.r. & SHAP for XGBoost; macroeconomic stress, not retraining \\
+Vakrani et al.~\cite{vakrani2026} & UCI German (1{,}000) & Accuracy, F1, ROC-AUC; calibration n.r. & SHAP for XGBoost; stress evaluates predictive AUC; SHAP stability n.c. \\
 Emmanuel et al.~\cite{emmanuel2024} & UCI Australian, German, Taiwan & Accuracy, F1, AUC; calibration n.r. & Filter feature selection; stability n.c. \\
 Bulut and Arslan~\cite{bulut2024} & German (1{,}000) & Accuracy, F1, AUC; calibration n.r. & PCA representation; stability n.c. \\
 Kyeong and Shin~\cite{kyeong2022} & Proprietary bank logs & KS, ROC-AUC; calibration n.c. & Functional LR interpretation; stability n.c. \\

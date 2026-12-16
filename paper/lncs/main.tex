@@ -4,9 +4,8 @@
 \documentclass[runningheads]{llncs}
 
 \usepackage[T1]{fontenc}
+% Scalable Computer Modern family; venue-specific typography remains pending.
 \usepackage{lmodern}
-% Times text with Latin Modern math/sans/mono (newtx needs xstring, absent here).
-\renewcommand{\rmdefault}{ptm}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \graphicspath{{../}}
@@ -52,7 +51,7 @@
   \institute{Anonymous Institution}
 \else
   \author{\todo{Author names, order and ORCID iDs to be confirmed by the owner}}
-  \authorrunning{\todo{Authors}}
+  \authorrunning{Local review draft}
   \institute{\todo{Affiliation(s) and corresponding e-mail to be confirmed by the owner}}
 \fi
 
@@ -66,6 +65,7 @@
 \input{sections/results.tex}
 \input{sections/conclusion.tex}
 
+\clearpage
 \begin{credits}
 \subsubsection{\discintname}
 \todo{Disclosure of interests to be provided by the authors.}
