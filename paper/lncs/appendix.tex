@@ -32,9 +32,9 @@ Source check & Dataset and variable information re-checked 2026-12-16 & UCI land
 \end{table}
 
 \subsection*{B. Expanded Related-Work Comparison and Preprocessing Summary}
-Tables~\ref{tab:related-full} and~\ref{tab:related-full-b} give an expanded comparison of 19 selected works and methodological references; three other works are discussed in prose. Read scope remains 22 works, 20 selected-fulltext and two abstract-only, and Table~\ref{tab:prep-full} the full preprocessing summary.
+Tables~\ref{tab:related-full} and~\ref{tab:related-full-b} give an expanded comparison of 19 selected works and methodological references; three other works are discussed in prose. Read scope remains 22 works: selected full-text passages from 20 and abstracts only for two. Table~\ref{tab:prep-full} gives the full preprocessing summary.
 \begin{sidewaystable}
-\caption{Comparative summary of related studies. Entries reflect only the passages that were inspected, as listed in the source log; ``not reported in inspected sections'' does not imply absence from the whole paper, and ``not checked'' means that the item was not extracted. Numerical results are not comparable across studies because data, splits, features and metric definitions differ. The 2024 paper of Hlongwane et al.\ carries a 2025 author-name correction~\cite{hlongwane2025corr}.}\label{tab:related-full}
+\caption{Comparative summary of related studies. Entries reflect only selected full-text passages or, for two works, abstracts; ``not reported in inspected sections'' does not imply absence from the whole paper, and ``not checked'' means that the item was not extracted. Numerical results are not comparable across studies because data, splits, features and metric definitions differ. The 2024 paper of Hlongwane et al.\ carries a 2025 author-name correction~\cite{hlongwane2025corr}.}\label{tab:related-full}
 \scriptsize
 \begin{tabularx}{\textheight}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -107,7 +107,7 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128
 
 \paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each preprocessor and base model is refitted on it. Both calibrators are then fitted separately to that model's predictions and labels on the fixed 3,000-client calibration partition. Draws overlap, so the ten fits are not independent replications.
 
-\paragraph{Training variability and test-sample uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \cite{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. For fixed bins, Jensen's inequality implies that the conditional bootstrap expectation of ECE is at least its observed value. This does not establish the position of any bootstrap draw or percentile, or the direction of bias relative to population miscalibration. We report the observed percentile anomaly without adjustment (for example for the isotonic Tree, whose mean ECE of \V{uniform/tree/isotonic/ece:mean} lies below the interval \V{uniform/tree/isotonic/ece:lo}--\V{uniform/tree/isotonic/ece:hi}) and do not adjust it.
+\paragraph{Training variability and test-sample uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \cite{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. For fixed bins, Jensen's inequality implies that the conditional bootstrap expectation of ECE is at least its observed value. This does not establish the position of any bootstrap draw or percentile, or the direction of bias relative to population miscalibration. We report the observed percentile anomaly without adjustment (specifically for the isotonic Tree, whose mean ECE of \V{uniform/tree/isotonic/ece:mean} lies below the interval \V{uniform/tree/isotonic/ece:lo}--\V{uniform/tree/isotonic/ece:hi}).
 
 \paragraph{Dependent seed pairs and exploratory jackknife.} With ten draws there are 45 pairs per model. Pairs share draws, so they are dependent and must not be treated as 45 independent observations. We report the mean over pairs and, as an exploratory indicator only, a leave-one-seed-out jackknife standard error: with $\bar U_{-i}$ the mean over the 36 pairs that exclude draw $i$ and $\bar U_{\cdot}$ their average,
 \begin{equation}
@@ -119,7 +119,7 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128
 \paragraph{Reproducibility.} Original run \texttt{main-v06-20261216-r01}: 1{,}080{,}000 prediction rows. The environment is Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads. The measured-source commit is \texttt{8abc721} and the evidence commit is \texttt{1fc7077}. Before the subsequent artifact loss, an independent verifier re-read the original saved artifacts and passed 5{,}187 assertions; this is a historical check, not a re-verification of those files now. Hash-checked aggregate tables, retained vector figures and verification records remain, but the original models, per-client predictions, per-seed SHAP arrays and curve/reliability CSVs are no longer retrievable for client-level checks. Figure~\ref{fig:shap-summary} and its enlargement use a separate reconstruction of draw 2101 (three base fits and three SHAP runs; no new CV, calibration or test scoring), excluded from the original ledger of 60 base fits, 120 calibrators and 30 SHAP runs. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
 
 \subsection*{D. Paired Contrasts and Full SHAP Importance}
-The tables and figure in this part refer to the primary uniform branch.
+The tables and figures in this part refer to the primary uniform branch.
 \begin{table}[H]
 \caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional customer-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
 \label{tab:contrast-models}
@@ -151,24 +151,27 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/importance-lr-readable.pdf}
-\caption{LR: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance or proof of tree structure.}
+\caption{LR: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
 \label{fig:importance}
+\label{fig:importance-lr}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/importance-tree-readable.pdf}
-\caption{TREE: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance or proof of tree structure.}
+\caption{Tree: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\label{fig:importance-tree}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/importance-xgb-readable.pdf}
-\caption{XGB: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance or proof of tree structure.}
+\caption{XGBoost: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\label{fig:importance-xgb}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
-\caption{Uniform branch: platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Uniform branch: Platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:rel-cal-platt}
 \end{figure}
 \begin{figure}[htbp]
@@ -180,6 +183,7 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 
 \clearpage
 \subsection*{E. Supplementary Class-Balanced Branch}
+Figures~\ref{fig:S1-roc}--\ref{fig:S1-pr} give ROC and precision--recall curves; Figs.~\ref{fig:S2-raw}--\ref{fig:S2-iso} give raw, Platt and isotonic reliability diagrams.
 The tables and figures below report the supplementary class-balanced branch (RQ1/RQ2 only). Hyperparameters were selected separately by weighting and happened to coincide. Separate fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
 
 \begin{table}[H]
@@ -242,11 +246,13 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel1.pdf}
 \caption{Supplementary balanced branch: ROC. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S1}
+\label{fig:S1-roc}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel2.pdf}
 \caption{Supplementary balanced branch: precision--recall. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\label{fig:S1-pr}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -254,16 +260,19 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel1.pdf}
 \caption{Supplementary balanced branch: raw reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S2}
+\label{fig:S2-raw}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel2.pdf}
-\caption{Supplementary balanced branch: Platt reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: Platt reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:S2-platt}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel3.pdf}
-\caption{Supplementary balanced branch: isotonic reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: isotonic reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:S2-iso}
 \end{figure}
 
 \clearpage
@@ -274,24 +283,24 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 
 
 
-\IfFileExists{../local/figure4-draw2101-top23-lr-readable.png}{
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}
-\caption{LR: All 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is PAY\_0, then PAY\_2--PAY\_6. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\IfFileExists{../local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel withheld in this build. Private local reconstruction files are required.}}}
+\caption{LR: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
 \label{fig:shap-summary-large}
-\end{figure}}{}
+\label{fig:shap-large-lr}
+\end{figure}
 
-\IfFileExists{../local/figure4-draw2101-top23-tree-readable.png}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}
-\caption{TREE: All 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is PAY\_0, then PAY\_2--PAY\_6. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
-\end{figure}}{}
+\IfFileExists{../local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel withheld in this build. Private local reconstruction files are required.}}}
+\caption{Tree: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\label{fig:shap-large-tree}
+\end{figure}
 
-\IfFileExists{../local/figure4-draw2101-top23-xgb-readable.png}{
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}
-\caption{XGB: All 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is PAY\_0, then PAY\_2--PAY\_6. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
-\end{figure}}{}
+\IfFileExists{../local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel withheld in this build. Private local reconstruction files are required.}}}
+\caption{XGBoost: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\label{fig:shap-large-xgb}
+\end{figure}
