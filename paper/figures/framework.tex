@@ -1,0 +1,54 @@
+\begin{figure}[tbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+ >={Stealth[length=1.6mm]},
+ box/.style={draw,rounded corners=1pt,fill=gray!8,font=\small,
+ align=center,inner sep=3pt,text width=2.45cm,minimum height=1.05cm},
+ rq/.style={box,fill=blue!8}, shp/.style={box,fill=green!9},
+ arr/.style={->,thick,draw=black!75},
+ tag/.style={font=\scriptsize,fill=white,inner sep=2pt,align=center}]
+\node[box,text width=6cm] (raw) at (5.7,0)
+ {Raw data and audit\\30{,}000 clients; 23 predictors};
+\node[tag] at (9.1,-.8) {Stratified split (seed 271828)};
+\coordinate (split) at (5.7,-1.25);
+\draw (raw.south) -- (split);
+\node[box] (te) at (1.35,-2.4) {\textbf{Test} (6{,}000)\\Evaluation only};
+\node[box] (ca) at (4.25,-2.4) {\textbf{Calibration} (3{,}000)\\Calibrator fits only};
+\node[box] (tr) at (7.15,-2.4) {\textbf{Train} (18{,}000)\\Pool 17{,}872 + B128};
+\node[box] (de) at (10.05,-2.4) {\textbf{Development set}\\(3{,}000)\\Checks and E512};
+\foreach \n in {te,ca,tr,de} \draw[arr] (split) -| (\n.north);
+\node[box,text width=4.3cm,minimum height=1.65cm] (fit) at (7.15,-4.9)
+ {Training-pool preprocessing\\Stored five-fold CV selection\\10 draws $\times$ 3 families $\times$ 2 weights\\60 raw base models};
+\node[rq,text width=3.6cm,minimum height=1.65cm] (cal) at (2.5,-4.9)
+ {Platt and isotonic\\Fixed calibration clients\\120 calibrated variants};
+\node[shp,text width=1.5cm] (bg) at (10.8,-4.9) {B128\\Excluded from fitting};
+\draw[arr] (tr.south) -- (fit.north);
+\draw[arr] (tr.south east) -- (8.7,-3.25) -| (bg.north);
+\draw[arr] (ca.south) -- (ca |- cal.north);
+\draw[arr] (fit.west) -- (cal.east);
+\node[rq,text width=4.3cm,minimum height=1.5cm] (ev) at (2.25,-7.5)
+ {Test evaluation\\\mbox{ROC-AUC}, AP, Brier, ECE\\1{,}000 conditional test bootstraps};
+\node[shp,text width=4.3cm,minimum height=1.5cm] (sh) at (7.15,-7.5)
+ {SHAP: 30 raw uniform models\\B128 and E512; 23 original features\\10 permutations};
+\draw[arr] (cal.south) -- node[tag,pos=.65] {120 calibrated} (cal |- ev.north);
+\draw[arr] (fit.south west) -- (4.8,-6.1) -- (4.1,-6.1) -- node[tag,pos=.6] {60 raw} (4.1,-6.7);
+\draw[arr] (te.south west) -- (te.south west |- ev.north);
+\draw[arr] (fit.south) -- node[tag] {30 raw uniform} (sh.north);
+\draw[arr] (bg.south) |- ([yshift=.15cm]sh.east);
+\draw[arr] (de.east) -- (12,-2.4) -- (12,-8.5) -- (9.2,-8.5) -- (9.2,-8.3);
+\node[tag] at (11.65,-7) {E512};
+\node[shp,text width=4.3cm] (st) at (7.15,-9.6)
+ {Global importance stability\\45 dependent draw pairs per model};
+\draw[arr] (sh.south) -- (st.north);
+\node[box,text width=8.5cm] (in) at (4.9,-11.2) {Integrated comparative analysis (RQ1--RQ3)};
+\draw[arr] (ev.south) -- (ev |- in.north);
+\draw[arr] (st.south) -- (st |- in.north);
+\end{tikzpicture}}
+\caption{Research data flow. Blue: discrimination/calibration; green: explanation.
+The training pool excludes B128 before historical CV and training draws. All 60 raw
+models and 120 calibrated variants enter test evaluation; only 30 raw uniform models
+enter SHAP, with fixed B128 and development E512. Development also supplied checks
+and explanation-budget sensitivity analyses. Test clients enter evaluation only.}
+\label{fig:framework}
+\end{figure}

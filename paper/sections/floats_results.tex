@@ -32,15 +32,16 @@ Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI 
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{figures/figure2.pdf}
-\caption{ROC (left) and precision--recall (right) curves of the raw uniform-branch scores on the test partition. Thin lines are the 10 training draws; thick lines are pointwise means over draws on a fixed 1{,}001-point grid. The dotted horizontal line in the right panel is the test prevalence. English presentation-only re-render of saved curve-grid aggregates.}
+\includegraphics[width=0.72\textwidth]{figures/figure2-panel1.pdf}\\
+\includegraphics[width=0.72\textwidth]{figures/figure2-panel2.pdf}
+\caption{Raw uniform ROC (top) and precision--recall (bottom) on the test partition. Thin lines: ten training draws; thick lines: grid means. Dotted lines mark chance ROC performance and test prevalence 0.2212 in PR. Panels retain the original vector curves and axes.}
 \label{fig:roc}
 \end{figure}
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=\textwidth]{figures/figure3.pdf}
-\caption{Reliability diagrams on the test partition for raw, Platt and isotonic outputs (primary uniform branch). Each line is one training draw; points are the occupied bins among 10 equal-width bins on $[0,1]$ (empty bins omitted). Sparse high-probability bins contain few clients and produce the visible scatter. English presentation-only re-render of the saved reliability-bin aggregates.}
+\includegraphics[width=0.80\textwidth]{figures/figure3-panel1.pdf}
+\caption{Raw uniform reliability diagram, all three model families and ten draws; occupied bins only. Platt and isotonic panels from the same retained vector source are enlarged in the appendix (Fig.~\ref{fig:rel-cal-platt}, Fig.~\ref{fig:rel-cal-isotonic}). Sparse upper bins have little weight in ECE.}
 \label{fig:rel}
 \end{figure}
 
@@ -62,20 +63,14 @@ Rank & Feature & Mean (SD) & Feature & Mean (SD) & Feature & Mean (SD) \\
 
 % Figure 4 is private (per-client attributions). With the owner's permission, local review
 % builds pick up paper/local/figure4-{lr,tree,xgb}.png (git-ignored); otherwise a placeholder prints.
-\begin{figure}[tbp]\IfFileExists{local/figure4-lr.png}{\vspace*{-1em}}{}
+\begin{figure}[tbp]
 \centering
-\IfFileExists{local/figure4-lr.png}{%
-\includegraphics[height=0.305\textheight,width=\textwidth,keepaspectratio]{local/figure4-lr.png}\\
-\includegraphics[height=0.305\textheight,width=\textwidth,keepaspectratio]{local/figure4-tree.png}\\
-\includegraphics[height=0.305\textheight,width=\textwidth,keepaspectratio]{local/figure4-xgb.png}
-\caption{SHAP summary (beeswarm) plots for LR (top), Tree (middle) and XGBoost (bottom): signed SHAP values in class-1 probability units for the 512 explained development clients, representative training draw 2101 (fixed in advance), raw uniform-weight models. Panels use descriptive feature names: repayment status, bill amount and payment amount are labelled by month, so that ``Repayment status (Sep)'' is \feat{PAY\_0}, ``Bill amount (Aug)'' is \feat{BILL\_AMT2} and ``Payment amount (Sep)'' is \feat{PAY\_AMT1}. \emph{Reconstruction:} after the original run outputs were lost, the three models and their SHAP values for draw 2101 were re-computed under the original locked configuration (run \texttt{figure4-reconstruction-20261216-r01}); these are not the restored original files, and a per-client numerical match with the lost originals could not be verified. Local review copy; not for redistribution.}%
-}{%
-\fbox{\parbox[c][0.32\textheight][c]{0.92\textwidth}{\centering\small
-\textbf{Figure placeholder -- SHAP summary (beeswarm) plots}\\[0.6em]
-Signed SHAP values for the 512 explained development clients, representative draw 2101 (pre-selected), one panel each for LR, Tree and XGBoost.\\[0.6em]
-\todo{The rendered beeswarm plots exist only as private run exports. They are withheld here because they display per-client attributions; insert only with the owner's explicit permission.}}}
-\caption{SHAP summary plots (placeholder). The outline requires a human-readable signed summary; the global importance plot in Figure~\ref{fig:importance} complements but does not replace it.}%
-}
+\IfFileExists{local/figure4-draw2101-top5-lr-readable.png}{
+\includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-lr-readable.png}\\
+\includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-tree-readable.png}\\
+\includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-xgb-readable.png}
+}{\fbox{\parbox{0.9\textwidth}{Signed per-client SHAP panels are withheld in this build. Private local reconstruction files are required.}}}
+\caption{Signed SHAP contributions to raw class-1 default probability for LR, Tree and XGBoost (top to bottom), reconstructed draw 2101. Each panel shows its five largest mean absolute saved attributions; the same rule is applied to all models without an ``other'' group. All 23 predictors appear in the appendix. $B=128$, $E=512$, 10 permutations. This separate post-loss reconstruction is not restored original output; per-client equality with the lost files cannot be verified. Colors encode raw values/codes, without ordinal or causal claims; months are April--September 2005 and monetary units NTD. Local review only; not for redistribution.}
 \label{fig:shap-summary}
 \end{figure}
 
@@ -85,10 +80,10 @@ Signed SHAP values for the 512 explained development clients, representative dra
 \caption{Global explanation stability across 10 training draws (raw uniform scores). Each entry is the mean over the 45 seed pairs (all valid) with the exploratory leave-one-seed-out jackknife SE in parentheses (36 pairs per leave-out). Pairs share draws and are dependent; the SE is not a confidence interval. ``Fixed'' Jaccard compares the top-$k$ sets by rank; ``positive'' keeps only features with importance $>0$. The last column gives the range of features with non-zero importance per draw.}
 \label{tab:stab}
 \centering\scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1.4pt}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
-Model & Spearman & Top-5 fixed & Top-5 positive & Top-10 fixed & Top-10 positive & Non-zero \\
+Model & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-5\\positive} & \shortstack{Top-10\\fixed} & \shortstack{Top-10\\positive} & Non-zero \\
 \midrule
 \rows{generated/table8-rows.tex}
 \bottomrule
@@ -97,7 +92,7 @@ Model & Spearman & Top-5 fixed & Top-5 positive & Top-10 fixed & Top-10 positive
 
 \begin{figure}[tbp]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/figure5.pdf}
+\includegraphics[width=\textwidth]{figures/figure5-readable.pdf}
 \caption{Explanation stability comparison: mean pairwise rank agreement over the 45 dependent seed pairs for each model and measure (values from Table~\ref{tab:stab}). No error bars are drawn because the pairwise values are dependent.}
 \label{fig:stab}
 \end{figure}

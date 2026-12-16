@@ -39,10 +39,24 @@ python3 -I paper/scripts/render_figures.py \
 ```
 
 - `make_tables.py` reads `results/evidence/main-v06-20261216/{final-metrics-ci,cross-weight-deltas,table7,table8,stability-flags}.csv`. Each file is checked against its SHA-256 in `provenance.json`. The script also reads `docs/prereport/v06/contrasts.csv`, checked against a pinned SHA-256.
-- `render_figures.py` reads saved aggregates only. The curve grids are checked against the hashes in `report/manifest.json` and the reliability bins against `figure3_input` in `provenance.json`. Table 7, Table 8 and the stability flags are checked against `provenance.json`. The curve grids and reliability bins live in the private run folder `main-v06-20261216-r01`, outside Git. Point the arguments at that local copy.
+- `render_figures.py` documents the original saved-aggregate render. Its original curve-grid and reliability CSV inputs are now lost along with the original private models, per-client predictions and per-seed SHAP arrays. Aggregate evidence, retained vector figures and historical verification records remain. Do not infer curves from metric tables.
 - Neither script fits, predicts, calibrates, explains, resamples or evaluates anything. Evidence was measured at source commit `8abc721` and published at evidence commit `1fc7077`.
 
 ## Open items
 
-- Figure 4 (signed SHAP beeswarm plots) is a labelled placeholder. The rendered plots are private run exports showing per-client attributions. Insert them only with the owner's explicit permission, and keep local copies under `paper/local/`, which is git-ignored.
+- Figure 4 uses a separate post-loss reconstruction of draw 2101, not restored originals or a verified per-client match to them. Panels and PDFs containing them remain private local review material. Local read/render authorization does not permit public upload or redistribution. A build without the new local files displays a placeholder.
 - Authors, affiliations, ORCID iDs, contributions, funding, competing interests, ethics, code availability and acknowledgements are marked `\todo{...}`. The owner must supply them.
+
+## Saved-Only Presentation Refresh
+
+Use a separate presentation environment with Matplotlib, NumPy and PyMuPDF; do not upgrade the frozen experiment environment. From the repository root:
+
+```sh
+python paper/scripts/refresh_presentation.py --output paper/figures --receipt /path/to/local/receipt.json
+```
+
+The script verifies retained vector and Table 7/8 input hashes, splits vector panels at checked whitespace gutters, screens text clipping, and compares rendered crop overlays. It draws stability and importance plots from retained CSVs. Original figures remain unchanged. Figure 2 keeps ROC/PR panels; Figure 3 shows raw reliability, with calibrated panels enlarged in the appendix.
+
+Figure 4 body panels use the top five predictors per model by decreasing mean absolute saved SHAP importance for draw 2101, with feature-name tie-breaks and no remainder group; the appendix retains all 23 predictors for each model. New git-ignored files are `paper/local/figure4-draw2101-top{5,23}-{lr,tree,xgb}-readable.png`. Rendering saved arrays fits no model, predicts nothing and computes no SHAP. The original three PNGs and reconstruction receipt remain unchanged.
+
+The outline is a reference framework, not a requirement to reproduce every subsection number. Experimental setup is in Methodology, and RQ3 spans importance and stability subsections. The complete RQ list remains in Introduction. A 12-page body is a presentation target; actual PDF length, readable figures and venue rules must be checked independently.
