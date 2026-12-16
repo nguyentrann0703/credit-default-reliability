@@ -558,3 +558,10 @@ Figure1 sửa dataflow; các đường cong còn giữ được tách panel vect
 Kiểm: generator tái tạo11/11 tệp khớp byte; hai hash-negative guards chặn đúng; các câu hỏi RQ nguyên nghĩa/nguyên câu và macro keys hợp lệ. Cả hai build thành công; không overfull, undefined citations/refs, duplicate anchors, missing glyphs hoặc oversized floats. PDF dài55trang, thân kết thúc35; LNCS40trang, thân kết thúc15, vượt mục tiêu12 ba trang. Còn cảnh báo underfull và khoảng trắng được ghi trong audit, không ép font/lề để đạt12. Hai bảng related-work bản dài dùng trang landscape sau khi kiểm PDF phát hiện caption bị cắt; không đổi nội dung bảng.
 
 Checklist31finding + headings, PDF hashes, build logs, renders và receipts ở hồ sơ local `DSAI-paper-sol-fixes-20261216` ngoài Git. Coordinator nhận frozen heads để tổ chức Neon high review; chưa tự approve/merge hoặc nghiệm thu nghiên cứu. Còn chờ owner chốt metadata/declarations, quyền phát hành Figure4 và venue/thể lệ; reviewer cần xem kích thước kỹ thuật/ngoại lệ theo CONTRIBUTING. Không gọi bản thảo submission-ready hoặc hoàn tất toàn bộ Task nghiên cứu.
+
+
+## Ghi nhận 17/12/2026 — Item166 polish sau Neon high
+
+Sửa 4 Important và 8 Minor từ review frozen PR43 73106ed1 / PR46 5ea216fd: dấu AP/AUC, nhãn/tham chiếu mọi panel tách, caption theo đúng mô hình, routing Figure1, phạm vi đọc chọn lọc 20 toàn văn/2 abstract, lỗi biên tập và fallback Appendix F. Figure4 ghép ba hàng từ phi đã lưu, một trục x/colorbar; Figure5 gọn từ CSV với tên dẫn xuất mới. Giữ ảnh/receipt/phi gốc, source C/evidence E/protocol/generated nguyên byte; 0 model load hoặc ML mới.
+
+Hai bản private local và bản sao public không có paper/local đều được build/kiểm riêng. Không ép font/lề, không chuyển sản phẩm thân bài sang phụ lục; mục tiêu LNCS 12 trang chưa đạt. Hồ sơ `DSAI-paper-sol-fixes-20261216/neon-high-polish` ngoài Git ghi PDF/hash/số trang, log, visual tất cả trang, receipt, checklist12finding và delta diff cho Neon high recheck. Ngoại lệ400 được reviewer đồng ý cho frozen heads cũ; delta mới chờ review riêng, không coi là PR approval hoặc quyền merge. Metadata/declarations, quyền phát hành Figure4 và venue vẫn chờ owner.

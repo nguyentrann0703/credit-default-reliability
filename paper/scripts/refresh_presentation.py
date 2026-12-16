@@ -112,7 +112,7 @@ def aggregate_plots(output, provenance):
                 'jaccard_10', 'jaccard_positive_10')
     labels = ('Spearman', 'Top-5 fixed', 'Top-5 positive',
               'Top-10 fixed', 'Top-10 positive')
-    fig, ax = plt.subplots(figsize=(4.8, 3.1), layout='constrained')
+    fig, ax = plt.subplots(figsize=(4.8, 2.55), layout='constrained')
     for i, (model, name, color, marker) in enumerate(zip(MODELS, NAMES, COLORS, 'os^')):
         vals = []
         for measure in measures:
@@ -129,7 +129,7 @@ def aggregate_plots(output, provenance):
     ax.set(xlim=(.40, .91), xlabel='Mean over 45 dependent seed pairs')
     ax.grid(axis='x', alpha=.2)
     ax.legend(loc='lower right', fontsize=8)
-    target = output / 'figure5-readable.pdf'
+    target = output / 'figure5-compact-polish.pdf'
     save(fig, target)
     outputs.append(target)
     return [dict(output=str(p), sha256=digest(p)) for p in outputs]
