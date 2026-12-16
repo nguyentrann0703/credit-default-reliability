@@ -1,0 +1,12 @@
+{
+  "input_sha256": "d368a52f9aed2f21a5af8068a9d7dec73834fbd3d4dafae095e646a0924a6812",
+  "script_sha256": "0fd7825a2795bd1f40f5f73552e8320a6a05d11655ca47180e0a9227340244db",
+  "outputs": {
+    "figure3.png": "9765deb753d7e3a2dd47c6d3939a266767ca11f916ea3db1b499a9f9e4eb85a6",
+    "figure3.svg": "4b2dd34f843fcdece8cd620fe1ac3eed3e68f05f6c814a18dd7f7bf8f328f610",
+    "supplemental-figure3.png": "50b7ea807ea94acd438c2690f0eb50f6be7797efdc648be5596034737c04ac76",
+    "supplemental-figure3.svg": "7941f93f1873093e25829358dc5d03b3edf10bde300f86b0b99d9d6ff76590ba"
+  },
+  "scope": "presentation_only",
+  "plot_points_and_seed_membership_unchanged": true
+}
