@@ -1,6 +1,6 @@
 # DSAI — Nhật ký tiến độ
 
-**Cập nhật đến:** 14/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
+**Cập nhật đến:** 16/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
 
 Thông tin từ trao đổi được phân biệt với bằng chứng tệp tại thời điểm kiểm kê. Không suy ra việc đã làm ngoài thư mục chỉ vì có ghi trong kế hoạch.
 
@@ -453,3 +453,9 @@ Coordinator nhận review độc lập; owner chưa nghiệmthuItem156, chưa vi
 Kiểm P2 bổ sung: lượt kiểm tổng hợp đầu dừng vì bộ quét bắt literal marker trong mã kiểm; git diff --check phát hiện whitespace ở SVG Matplotlib. Shell tiếp tục commit/push nhánh dù hai kiểm chưa đạt; chưa mở PR tại mốc đó. Đã sửa xuất SVG strip cuối dòng và quét private path thực thay vì literal guard; cần lượt kiểm lại trước PR.
 
 Lượt kiểm lại P2 đã đạt: CSV15/14/24hàng rectangular, JSON/SVG parse, hashes script/output khớp, reprotemp3/3byte,3negativecases thiếu/trùng/hash chặn, đích artifact tồn tại tạiGitSHA hoặc local. git diff --check sạch; SVG chỉ chuẩn hóa whitespace không đổi hình học.
+
+## Ghi nhận 16/12/2026 — Item157 sửa I1 và Minor trình bày sau review Astra
+
+PR37/issue36: Figure1 đổi nhãn60fitsriêng theo10drawghép vàcalibration3000chung, không giảđịnh60replicatesđộc lập; tăngfont19SVGunits. Figure5 tăngnhãnmean9→12SVGunits,giữ15means/45dependentpairs/noCIerrorbars/Table8SE. Render lạiSVG+receipts vàkiểm640CSSpx/printwidth170mm; không sửaheatmapfrozen. Table2mapping/captions chuyểnpartial vàpermalinkPR39head59db3be thaypendingcheckpoint;nguồn22hàngbounded,khôngtổngquan hoàn tất.
+
+Recheck chờNeonmedium theo chỉđạo mới; reviewAstra giữlịch sử. PROGRESSheader cậpnhật16/12,cácappend3PRvẫn cóthểconflictkhimerge,cầnngườicóquyềngiữđủmục; khôngtựmerge/dựngsourceđokếthợp.0MLnew,ownerItem156chưanghiệmthu,bảnthảocuốichưaviết.

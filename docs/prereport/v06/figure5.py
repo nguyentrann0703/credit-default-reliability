@@ -45,8 +45,8 @@ def main():
     args = parser.parse_args()
     rows, flags = load('table8.csv'), load('stability-flags.csv')
     validate(rows, flags)
-    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 11, 'svg.hashsalt': 'prereport-v06'})
-    fig, ax = plt.subplots(figsize=(10, 5.8))
+    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 12, 'svg.hashsalt': 'prereport-v06'})
+    fig, ax = plt.subplots(figsize=(10, 6.8))
     markers = {'lr': 'o', 'tree': 's', 'xgb': '^'}
     offsets = {'lr': -.20, 'tree': 0, 'xgb': .20}
     colors = {'lr': '#222222', 'tree': '#777777', 'xgb': '#000000'}
@@ -55,7 +55,7 @@ def main():
         ys = [i + offsets[model] for i in range(5)]
         ax.scatter(values, ys, marker=markers[model], color=colors[model], s=52, label=model.upper())
         for x, y in zip(values, ys):
-            ax.text(x + .013, y, f'{x:.4f}', va='center', fontsize=9)
+            ax.text(x + .013, y, f'{x:.4f}', va='center', fontsize=12)
     ax.set_yticks(range(5), ['Spearman (midranks)', 'Top-5 fixed', 'Top-5 positive (>0)', 'Top-10 fixed', 'Top-10 positive (>0)'])
     ax.invert_yaxis()
     ax.set_xlim(.40, .91)
@@ -64,10 +64,10 @@ def main():
     ax.set_axisbelow(True)
     ax.legend(loc='lower right', bbox_to_anchor=(1, 1.015), frameon=False, ncol=3)
     fig.suptitle('Figure 5 · Raw uniform global SHAP stability', fontsize=16, x=.04, ha='left')
-    fig.text(.04, .88, 'Fixed B128/E512 · 23 original features · 10 permutations · class-1 probability', fontsize=11)
-    fig.text(.04, .07, 'Tree: 7–12 nonzero features; 5/10 seeds have zeros in fixed Top-10.', fontsize=10)
-    fig.text(.04, .025, 'Means only; no error bars. Exploratory leave-one-seed jackknife SE is in Table 8 (not 95% CI).', fontsize=10)
-    fig.subplots_adjust(left=.25, right=.97, top=.78, bottom=.21)
+    fig.text(.04, .88, 'Fixed B128/E512 · 23 original features · 10 permutations · class-1 probability', fontsize=12)
+    fig.text(.04, .07, 'Tree: 7–12 nonzero features; 5/10 seeds have zeros in fixed Top-10.', fontsize=12)
+    fig.text(.04, .025, 'Means only; no error bars. Exploratory jackknife SE: Table 8 (not 95% CI).', fontsize=12)
+    fig.subplots_adjust(left=.25, right=.97, top=.78, bottom=.22)
     args.output.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.output / 'figure5.svg', metadata={'Date': None, 'Creator': 'prereport v06 presentation'})
     svg = args.output / 'figure5.svg'

@@ -12,13 +12,13 @@
     "1fc7077d3fd658b6b2c0f20989ee8ae7f6e96667:results/evidence/main-v06-20261216/stability-flags.csv": "ed5ae37ff367aa6887a338963583e9d1cf3278c1284bcc749264b24858dd5735"
   },
   "script_sha256": {
-    "figure1.py": "4fc9d4333b1497973f745276bd98de94fe1573717b8a8ae7795547e3a3462f80",
-    "figure5.py": "8ca1988a54cc4bf73e871641e7f1439c8d6267ebc6b2777f5e882fecb52e07f2",
+    "figure1.py": "4af53b1991cc43c96336c0373d226a6daab0e427c3831431674f383c88bed8e3",
+    "figure5.py": "bac0031ea2f75a545c885712ce090665f1fb06897614bb4ea54440a53e0f96b0",
     "render.py": "d606dd008bf6dc0dec6af381e33681b3e008e564093ec0b3266d38c9bed8c237"
   },
   "output_sha256": {
-    "figure1.svg": "017aef8b88283a046e0f2e145a724c0adc248a365ed9883aca7684d5ed99608e",
-    "figure5.svg": "67a7c97a45fb43dcce707d4d48825975b8b4f51b74e6c137cd4c8e296c1db1b2"
+    "figure1.svg": "e902c29efac389b7f47f4224e8139852728e22e09b290fdf7ee6942182ecaca6",
+    "figure5.svg": "cb5f9c4a8c491edd0a537bd6dbf008d8d6a481fa715aafec70cfff16c41e457d"
   },
   "evidence_commit": "1fc7077d3fd658b6b2c0f20989ee8ae7f6e96667",
   "new_ml_operations": 0,
