@@ -35,7 +35,7 @@ Mỗi mô hình có 45 cặp phụ thuộc; Table 8 có valid=45, NA=0 ở cả 
 
 ## Cấu hình hai nhánh và phạm vi kiểm
 
-[Lock candidates](../../protocol/lock-v06-20261214.json) chọn riêng theo weight nhưng cả ba họ trùng params: LR C=0,1; Tree max_depth=4/min_samples_leaf=50; XGB max_depth=3/learning_rate=0,05/n_estimators=200. Candidate IDs, fits và calibrators độc lập. Không giải thích chênh lệch bằng “params đổi” hoặc tác động causal thuần trọng số.
+[Lock candidates](../../protocol/lock-v06-20261214.json) chọn riêng theo weight nhưng cả ba họ trùng params: LR C=0,1; Tree max_depth=4/min_samples_leaf=50; XGB max_depth=3/learning_rate=0,05/n_estimators=200. Candidate IDs riêng; 60 base fits được fit riêng theo cấu hình trên cùng 10 ordered train draws ghép cặp giữa họ/nhánh. Các calibrator fit riêng nhưng dùng chung phân hoạch calibration 3.000; không phải 60 lần lặp thống kê độc lập. Không giải thích chênh lệch bằng “params đổi” hoặc tác động causal thuần trọng số.
 
 Receipt saved-only lịch sử ghi 5.187 kiểm, 180 hàng metric panel/seed, hash stream 1.000 draws, đại số 153×1.000 hiệu và 171 bộ CI. Chỉ **6 draws (0,1,17,99,499,999)×18×10** được tính metric độc lập; không nhận đã numerical recompute cả 1.000 draws. Review trước xem 9 PNG; đó không phải lượt kiểm ảnh mới ở Item157.
 

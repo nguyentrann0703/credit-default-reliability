@@ -1,6 +1,6 @@
 # DSAI — Nhật ký tiến độ
 
-**Cập nhật đến:** 14/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
+**Cập nhật đến:** 16/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
 
 Thông tin từ trao đổi được phân biệt với bằng chứng tệp tại thời điểm kiểm kê. Không suy ra việc đã làm ngoài thư mục chỉ vì có ghi trong kế hoạch.
 
@@ -449,3 +449,9 @@ Issue #34: thêm docs/prereport/v06/{contrasts.csv,rank-notes.csv,interpretation
 Kiểm saved aggregate mới: 60 contrasts với đổi dấu CI, 36 weight deltas, 72 điểm và SD mẫu, 144 nhóm metric/bảng (mean và SD), 684 point/CI chỉ có ECE uniform/tree/isotonic ngoài khoảng; 690 importance keys nối 69 mean/SD Table7. Dung sai tuyệt đối 1e−12. Ba ca âm thiếu/trùng khóa/sai hash bị chặn. Lệnh prepare-claims.py và nguồn hash trong interpretation; không chạy verifier ML/fullsuite. Note Jensen chỉ giới hạn kỳ vọng bootstrap; không sửa review frozen.
 
 Đây là chuẩn bị sau đo, 0 ML mới, chưa bản thảo cuối hoặc nghiệm thu Item156. P2 hình/bảng và P3 nguồn còn tiếp; coordinator nhận review độc lập, implementer không approve/merge. Các trạng thái trước thực nghiệm ở phần lịch sử vẫn giữ nguyên.
+
+## Ghi nhận 16/12/2026 — Item157 sửa I1 sau review Astra
+
+PR35/issue34: diễn đạt fits/calibrators có ID riêng và fit riêng trên cùng10orderedtraindraw ghép cặp,calibration3000 dùng chung; không60statisticalindependentreplicates. Không đổi aggregate/CI/script hoặc thiết kế; quét wording còn lại phân biệt kiểm số độc lập với giả định độc lập thống kê.
+
+Kiểm diff/Markdown và hash các outputsP1 giữ nguyên;0MLnew. Chờ Neonmediumrecheck quaCoordinator theo chỉ đạo mới, reviewAstra giữ lịch sử, chưa viết finalmanuscript/nghiệmthu156/approve/merge.
