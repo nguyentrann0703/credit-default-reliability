@@ -1,0 +1,32 @@
+{
+  "scope": "main",
+  "run_id": "main-v06-20261216-r01/report",
+  "protocol_version": "0.6",
+  "primary_branch": "uniform",
+  "supplemental_branch": "balanced",
+  "seed_count": 10,
+  "seeds": [
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110
+  ],
+  "representative_seed": 2101,
+  "table7_statistic": "mean_seed(mean_E(abs(phi))) and sample SD ddof1",
+  "descriptions": {
+    "figure2": "ROC và PR gốc từng seed và trung bình trên lưới; bảng AUC/AP tính riêng từng seed.",
+    "figure3": "Reliability từng seed ở 10 khoảng cố định; mọi khoảng rỗng và số khách giữ trong CSV.",
+    "figure4": "Beeswarm có dấu trên cùng 512 khách E, dùng seed đại diện đã định trước.",
+    "figure5": "Ma trận đối xứng tất cả cặp seed sẵn có cho Spearman, Top5/10 fixed và positive.",
+    "importance": "Mean seed của mean_E absolute SHAP; thanh sai số ±SD ddof1."
+  },
+  "test_scored": true,
+  "evaluation_partition": "test",
+  "shap_reference_partition": "dev_eval"
+}

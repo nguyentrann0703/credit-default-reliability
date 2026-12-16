@@ -84,8 +84,11 @@ def export_research(output,tables,config,*,partition='dev_eval',explanation_root
         selected.to_csv(destination/f'{prefix}table5.csv',index=False,float_format='%.17g')
         selected.to_csv(destination/f'{prefix}table6.csv',index=False,float_format='%.17g')
     table7=tables['importance'].groupby(['model','feature'],sort=False).mean_abs_shap.agg(['mean','std','count']).reset_index()
-    table7['rank']=table7.groupby('model')['mean'].rank(method='average',ascending=False)
+    if not v06:
+        table7['rank']=table7.groupby('model')['mean'].rank(method='average',ascending=False)
     table7=table7.sort_values(['model','mean','feature'],ascending=[True,False,True])
+    if v06:
+        table7['rank']=table7.groupby('model',sort=False).cumcount()+1
     table7.insert(0,'source_run',source_run);table7.insert(0,'scope',scope)
     table7.to_csv(destination/'table7.csv',index=False,float_format='%.17g')
     table8=tables['stability_summary'].copy()

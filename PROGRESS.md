@@ -17,6 +17,41 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | 96 kiểm thử đạt sau bản sửa PR #14, 20.093 kiểm độc lập trên hiện vật diễn tập đã lưu. Main 10 seeds và test cuối chưa chạy. [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md) |
 | Kho mã GitHub | Kho riêng tư. PR #12 đã merge pipeline dev v0.6. PR #14 đã merge bộ chạy theo stage | [PR #15](https://github.com/nguyentrann0703/credit-default-reliability/pull/15) ghi khóa nội bộ và phân vai, đang hoàn tất bàn giao |
 
+## Ghi nhận 16/12/2026 — Thực nghiệm chính v0.6 đã chấm và xuất bằng chứng
+
+Run `main-v06-20261216-r01` dùng source sạch
+`8abc721fc4c15d05a7404cc8400a723fe89ca3f2` và bản khóa v0.6 cùng amendment
+triển khai đã review trước main. Đã chạy 60 base fits (30 uniform, 30 balanced),
+120 calibrators, 30 SHAP raw uniform và chấm test 6.000 khách sau checkpoint
+A/B, với bản ghi riêng ràng buộc đúng model manifest. Không có CV mới. Tập
+test được dự báo 180 lượt wrapper, xuất 1.080.000 dòng riêng tư và 1.000
+lượt bootstrap khách ghép cặp ở 18 panels.
+
+Saved-only verifier đạt 5.187 phép kiểm, gồm toàn bộ khóa ID/panel, metric
+theo seed và reliability bins. Verifier tái tạo hash của đủ 1.000 draws,
+tính lại metric độc lập ở sáu draws, kiểm đại số toàn bộ 153 paired
+contrasts và 171 bộ CI. [Bằng chứng tổng hợp](results/evidence/main-v06-20261216/README.md)
+giữ các bảng, hình phù hợp và provenance. Figure 3 có bản trình bày lại từ
+saved reliability và giữ nguyên sản phẩm frozen. Figure 4 và đầu ra mức
+khách lưu nội bộ.
+
+**Tiếp theo:** review độc lập kết quả và review kỹ thuật của chủ sở hữu.
+Mốc này chưa hoàn tất các issue nghiên cứu liên quan và chưa soạn bài nộp.
+
+## Ghi nhận 16/12/2026 — Chuẩn bị chạy chính v0.6
+
+Preflight đối chiếu từ XLS gốc, CV570 và selection đã lưu. Trong
+[issue #31](https://github.com/nguyentrann0703/credit-default-reliability/issues/31),
+kiểm thử synthetic tái hiện lỗi gán khoảng ECE ngay dưới biên 0,9 và xếp hạng
+đồng điểm Table 7. Bản sửa dùng biên K07 tường minh cho batch và bootstrap
+v0.6, và thứ tự tên biến gốc cho các điểm hòa ở Table 7 theo K13. Bộ kiểm
+local `.venv/bin/python -m pytest -q` đạt 100 bài. Hai thay đổi là sửa triển
+khai trước khi chấm test. Thiết kế, bản khóa và số liệu CV570 lịch sử giữ nguyên.
+
+**Tiếp theo:** review độc lập bản sửa và amendment triển khai, sau đó áp dụng
+các cổng ủy quyền hiện hành cho lô chính và test 6.000 khách. Mốc này chỉ có
+preflight và kiểm thử, chưa đo các kết quả main.
+
 ## Ghi nhận 14/12/2026 — Khóa nội bộ phương pháp v0.6
 
 Chủ sở hữu xác nhận trực tiếp trong chat và phân công Phúc Lâm (A) huấn luyện,
