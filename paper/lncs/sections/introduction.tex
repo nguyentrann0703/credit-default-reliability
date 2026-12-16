@@ -1,0 +1,21 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and Research Motivation}\label{sec:intro-bg}
+Machine learning models for credit default prediction are most often compared by how well they separate defaulting from non-defaulting customers, typically through the area under the ROC curve~\cite{ayari2026}. Discrimination alone, however, does not cover every use. When a predicted default probability enters pricing or provisioning, its numerical value matters as well as the order it induces, and a model can rank customers well while its probabilities are systematically too high or too low~\cite{silvafilho2023,niculescu2005icml}. Explanations raise a similar concern: attribution methods such as SHAP~\cite{lundberg2017} are widely used to justify credit decisions~\cite{bussmann2021}, yet a feature ranking is the output of a fitted model, and one that changes under an equally plausible training sample is a weak basis for discussion. In the credit-scoring studies we inspected, these three properties are rarely examined together, so we evaluate them jointly.
+
+\subsection{Problem Statement and Research Gap}\label{sec:intro-gap}
+The question we address is whether models with stronger discrimination also provide better probabilities and more stable explanations, or whether the three properties can diverge. In the works we inspected, credit studies mostly stop at discrimination, and Section~\ref{sec:rw-gap} states this gap together with its limits. The scope is deliberately narrow: one public dataset and global explanations under resampling of the training data. We do not study local explanations, causal interpretation or regulatory acceptability.
+
+\subsection{Research Objectives and Questions}\label{sec:intro-rq}
+The objective is to compare logistic regression (LR), a shallow decision tree (tree) and XGBoost on discrimination, probability calibration and the stability of global SHAP explanations. Three research questions structure the study.
+\begin{description}[leftmargin=!,labelwidth=1cm,itemsep=1pt,topsep=2pt]
+\item[RQ1] How do Logistic Regression, Shallow Decision Tree, and XGBoost compare in terms of predictive discrimination?
+\item[RQ2] Do models with stronger predictive discrimination also provide better-calibrated probabilities, and how do post-hoc calibration techniques affect probability reliability?
+\item[RQ3] How stable are SHAP-based global feature explanations across repeated training samples, and how does explanation stability differ among the evaluated models?
+\end{description}
+
+\subsection{Research Contributions}\label{sec:intro-contrib}
+The study makes three modest contributions. First, it applies a protocol designed to avoid leakage, in which selection, calibration, explanation and testing use separate data partitions. Second, it provides paired evidence on discrimination and calibration for the three model families, reporting training variability and conditional test-sampling uncertainty separately. Third, it measures the stability of global SHAP rankings under controlled resampling of the training data. The protocol was locked internally before the main run but was not preregistered (\app{C}).
+
+\subsection{Paper Organization}\label{sec:intro-org}
+Section~\ref{sec:related} reviews related work and Section~\ref{sec:method} describes the data, models and evaluation; Section~\ref{sec:results} reports and discusses the results for each research question, and Section~\ref{sec:conclusion} concludes.

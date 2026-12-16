@@ -1,0 +1,48 @@
+\section{Methodology}\label{sec:method}
+
+\subsection{Overall Research Framework}\label{sec:method-framework}
+The study uses one dataset, split once by stratified sampling into four partitions with distinct roles (Fig.~\ref{fig:framework}). Each model family is refitted on ten bootstrap draws of the training pool under two sample weightings, and the post-hoc calibrators are fitted on a separate calibration partition. Discrimination and calibration are measured on the held-out test partition to answer RQ1 and RQ2, while SHAP explanations of the uncalibrated, uniformly weighted models are computed on a fixed explained set to answer RQ3. No stage learns from the test partition.
+
+\input{floats_method.tex}
+
+\subsection{Dataset Description and Preprocessing}\label{sec:method-data}
+We use the UCI Default of Credit Card Clients data~\cite{yeh2009uci} (CC BY 4.0), which describes 30,000 credit card holders in Taiwan, with 23 predictors observed from April to September 2005 and a binary target for default in the following month (Table~\ref{tab:data}; full description in Appendix Table~1).
+
+Preprocessing follows Table~\ref{tab:prep}: categorical and repayment-status variables are one-hot encoded, numeric variables are standardised, and nothing is deleted, imputed or resampled. Each transformer is fitted on the training sample of its stage without sample weights~\cite{sklearnpitfalls}; the full table is in \app{B}.
+
+\subsection{Machine Learning Models}\label{sec:method-models}
+We compare three families: LR ($C=0.1$), a shallow decision tree (depth 4, at least 50 clients per leaf) and XGBoost~\cite{xgbapi} (depth 3, learning rate 0.05, 200 trees, no early stopping). These values were chosen once, before the main run, by five-fold cross-validation on the training pool and are shared by both weightings (grid and rule in \app{C}); the model seed is 31415. The uniform branch (uniform sample weights) is primary and serves RQ1--RQ3; a supplementary class-balanced branch addresses RQ1 and RQ2 only (\app{E}).
+
+\subsection{Predictive Performance Evaluation}\label{sec:method-perf}
+Discrimination is measured by ROC-AUC and average precision (AP), computed from the class-1 probability of the 6,000 test clients for each training draw and then averaged. No decision threshold is chosen, since the study concerns the scores themselves.
+
+\subsection{Probability Calibration Evaluation}\label{sec:method-cal}
+Calibration is assessed with the Brier score, the expected calibration error (ECE) and reliability diagrams. For $n$ test clients with predicted probability $\hat p_i$ and outcome $y_i\in\{0,1\}$,
+\begin{equation}
+\mathrm{Brier}=\frac{1}{n}\sum_{i=1}^{n}(\hat p_i-y_i)^2,\qquad
+\mathrm{ECE}=\sum_{b=1}^{10}\frac{n_b}{n}\,\bigl|\bar y_b-\bar p_b\bigr|,
+\end{equation}
+where the ten bins are equal-width on $[0,1]$ (the last includes 1), $n_b$ is the number of clients in bin $b$, $\bar y_b$ and $\bar p_b$ are its observed default rate and mean predicted probability, and empty bins contribute zero.
+
+Two post-hoc calibrators are applied to every base model. Platt scaling fits a logistic regression on the logit of the clipped probability, $\tilde p=\sigma(a\,\mathrm{logit}(\hat p)+c)$, and isotonic regression fits a monotone step function~\cite{niculescu2005icml,sklearncal}; both are fitted on the 3,000-client calibration partition. Isotonic regression can create ties and thereby change ranking metrics, whereas the strictly increasing Platt map preserves the ranking.
+
+\subsection{SHAP-Based Explainability Analysis}\label{sec:method-shap}
+Explanations use the permutation explainer~\cite{lundberg2017,shapperm} with an independent masker over the 23 original features, so that one-hot groups are masked together. They are expressed on the raw class-1 probability, with a background set $B$ of 128 training clients reserved before any fitting and an explained set $E$ of 512 development clients, using 10 permutations and checking additivity. Only uniformly weighted, uncalibrated models are explained. The global importance of feature $j$ in draw $s$ is
+\begin{equation}
+I_j^{(s)}=\frac{1}{|E|}\sum_{x\in E}\bigl|\phi_j^{(s)}(x)\bigr|,
+\end{equation}
+and Table~\ref{tab:shap} reports its mean and SD over draws. Signed summary plots are drawn for draw 2101, fixed in advance (Fig.~\ref{fig:shap-summary}). The independent masker ignores dependence among features, and the attributions describe the model output rather than any causal effect.
+
+\subsection{Global Explanation Stability Evaluation}\label{sec:method-stab}
+Stability compares the importance vectors of all 45 pairs of the ten draws. For each pair we compute the Spearman correlation of the 23 importances (midranks for ties) and the Jaccard index of the fixed top-$k$ feature sets,
+\begin{equation}
+J_k=\frac{|T_k^{(s)}\cap T_k^{(s')}|}{|T_k^{(s)}\cup T_k^{(s')}|},\qquad k\in\{5,10\},
+\end{equation}
+together with a variant restricted to positive importances, which matters when many are zero. Because the pairs share draws they are dependent, so we attach only an exploratory leave-one-seed-out jackknife standard error, not a confidence interval (formula in \app{C}), in line with Nogueira et al.~\cite{nogueira2018}.
+
+\subsection{Experimental Design and Evaluation Procedure}\label{sec:method-design}
+The stratified split (seed 271828) allocates 18,000 clients to training, 3,000 to calibration, 3,000 to development and 6,000 to testing; removing the 128 background clients leaves a training pool of 17,872. From this pool we take ten stratified bootstrap draws (seeds 2101--2110), giving 60 base fits and 120 calibrators.
+
+Two kinds of uncertainty are reported. The standard deviation over the ten draws describes training variability. The conditional customer bootstrap describes test-sampling variability given the fitted models: it resamples the test clients 1,000 times within class with the models fixed and reports percentile intervals~\cite{hesterberg2015}, using shared resamples so that contrasts are paired (\app{C}). Because binned ECE is biased, some point estimates can lie outside their own interval, and we report such cases without adjustment.
+
+The protocol was locked internally after the audit, cross-validation and development stages and before the main and test runs; it was not preregistered, and a single implementation amendment was made before the main run (\app{C}). The main run is \texttt{main-v06-20261216-r01} (environment and commits in \app{C}).

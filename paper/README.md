@@ -42,6 +42,16 @@ python3 -I paper/scripts/render_figures.py \
 - `render_figures.py` reads saved aggregates only. The curve grids are checked against the hashes in `report/manifest.json` and the reliability bins against `figure3_input` in `provenance.json`. Table 7, Table 8 and the stability flags are checked against `provenance.json`. The curve grids and reliability bins live in the private run folder `main-v06-20261216-r01`, outside Git. Point the arguments at that local copy.
 - Neither script fits, predicts, calibrates, explains, resamples or evaluates anything. Evidence was measured at source commit `8abc721` and published at evidence commit `1fc7077`.
 
+## Conference version (Springer LNCS, body ≤ 12 pages)
+
+`paper/lncs/` holds the conference version. Its body (§1–§5) is limited to 12 pages; references and the appendix come after it. The version follows the same outline (§1.1–§5.4, Tables 2–8, Figures 1–5) and reuses `generated/`, `figures/`, `references.bib` and the `\V{...}` macros, so every number comes from the same hash-checked evidence.
+
+- `lncs/sections/*.tex` hold the shortened prose, rewritten from the long version. `lncs/floats_*.tex` hold the condensed Table 2, Figure 1, Tables 3–4 and the result floats.
+- `lncs/appendix.tex` holds the moved detail: A, the data description; B, the full Table 2 and Table 4; C, extended methodology; D, the paired contrasts and the full importance profile; E, the class-balanced branch; F, the enlarged Figure 4.
+- Build: `sh paper/lncs/build.sh`. It runs pdflatex and bibtex with no shell escape. `llncs.cls` and `splncs04.bst` are read from `LNCS_DIR`, by default `~/Downloads/LaTeX2e+Proceedings+Template+ZIP`; they are not vendored.
+- Double-blind: set `\anonymoustrue` in `lncs/main.tex`.
+- Figure 4 is taken from git-ignored `paper/local/` when present, as in the long version.
+
 ## Open items
 
 - Figure 4 (signed SHAP beeswarm plots) is a labelled placeholder. The rendered plots are private run exports showing per-client attributions. Insert them only with the owner's explicit permission, and keep local copies under `paper/local/`, which is git-ignored.

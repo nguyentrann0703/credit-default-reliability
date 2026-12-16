@@ -1,0 +1,233 @@
+% Appendix of the LNCS version, assembled from the long version (paper/sections); numbers via \V and generated rows.
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+\setcounter{table}{8}
+
+\subsection*{A. Data description}
+\begin{table}[H]
+\noindent\textbf{Appendix Table 1}\enspace Description of the UCI Default of Credit Card Clients data as used in this study. Counts come from the raw-data audit of the full file before any split; no record was removed or modified.\label{tab:appdata}\par\medskip
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}X X@{}}
+\toprule
+Characteristic & Value & Limitation / handling \\
+\midrule
+Dataset & Default of Credit Card Clients, UCI Machine Learning Repository~\cite{yeh2009uci} & Taiwanese credit-card clients; external validity limited \\
+Unit of observation & One credit-card client record & Distinct IDs do not prove distinct predictor profiles \\
+Period & Predictors April--September 2005; target is default in the following month & Historical population; no temporal validation \\
+Size & 30{,}000 records; 25 columns (ID, 23 predictors, target) & One fixed stratified split \\
+Target & \feat{default payment next month}: 1 = default (6{,}636; 22.12\%), 0 = non-default (23{,}364) & Not a causal outcome definition \\
+Feature groups & Credit limit; demographics (\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE}, \feat{AGE}); repayment status (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}); bill amounts (\feat{BILL\_AMT1}--\feat{6}); previous payments (\feat{PAY\_AMT1}--\feat{6}) & Amounts in New Taiwan dollars; age in years \\
+Undocumented codes & \feat{PAY} $-2$ and $0$; \feat{EDUCATION} 0, 5, 6; \feat{MARRIAGE} 0 & Retained as observed categories; no meaning is assigned \\
+Duplicates & 56 extra rows repeat another row's predictors (35 also the label); 21 predictor profiles carry conflicting labels & Retained (distinct IDs); duplicates may span partitions \\
+Missing values & 0 missing cells & Audit of the entire file \\
+File integrity & Raw XLS SHA-256 \texttt{30c6be3a\ldots82700933} & Raw file kept outside the repository \\
+Source check & Dataset and variable information re-checked 2026-12-16 & UCI landing page date differs from the 2009 citation year \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{B. Full related-work table and preprocessing summary}
+Table~\ref{tab:related-full} (two rotated parts) gives the full comparison with read scope, and Table~\ref{tab:prep-full} the full preprocessing summary.
+\begin{sidewaystable}
+\caption{Comparative summary of related studies. Entries reflect only the passages that were inspected, as listed in the source log; ``not reported in inspected sections'' does not imply absence from the whole paper, and ``not checked'' means that the item was not extracted. Numerical results are not comparable across studies because data, splits, features and metric definitions differ. The 2024 paper of Hlongwane et al.\ carries a 2025 author-name correction~\cite{hlongwane2025corr}.}\label{tab:related-full}
+\scriptsize
+\begin{tabularx}{\textheight}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Data & Models & Metrics & Calibration & Explanation / stability & Note\\
+\midrule
+Ayari et al.~\cite{ayari2026} & Review of 2018--2024 publications & Credit-scoring ML families (review) & Extraction includes AUC, accuracy, F1 & Not checked & Not checked & Review scope; included studies not independently audited\\
+Bussmann et al.~\cite{bussmann2021} & European SMEs, 15,045 firms, 10.9\% defaults; 80/20 random split & XGBoost; LR comparator & ROC comparison & Not reported in inspected sections & Shapley contributions with similarity networks across clients; not repeated-training global ranks & SME/P2P data differ from the Taiwan data\\
+Vakrani et al.~\cite{vakrani2026} & UCI German, 1,000 cases; stratified 70/30, 10-fold CV described & LR; DT; XGBoost; MLP & Accuracy, precision, recall, F1, ROC-AUC & Not reported in inspected sections & SHAP for XGBoost; not checked for stability & Abstract and \S3 describe tuning differently; no scores reused\\
+Emmanuel et al.~\cite{emmanuel2024} & UCI Australian, German, Taiwan; train/test, fraction not extracted & RF/GB/XGB stack; ANN, DT, KNN comparators & Accuracy, F1, AUC & Not reported in inspected sections & Information-gain feature selection; stability not checked & Fit scope of pre-split feature selection unresolved\\
+Bulut and Arslan~\cite{bulut2024} & German, 1,000 cases, 20 predictors; 66/34 holdout and 10-fold CV & RF; LR; DT; NB, with and without PCA & Accuracy, recall, precision, F1, AUC & Not reported in inspected sections & PCA representation; SHAP not found in inspected methods & Split and PCA conditions differ from a fixed 23-predictor protocol\\
+Kyeong and Shin~\cite{kyeong2022} & Bank logs; 100,000 train / 100,000 test; 2018 Q3/Q4 & Two-stage Bayesian derived features with LR & KS; ROC-AUC (abstract) & Not checked & Functional LR / derivative interpretation & Proprietary logs, different prevalence\\
+Hlongwane et al.~\cite{hlongwane2024} & UCI Taiwan and Home Credit; Taiwan 23 $\to$ 59 engineered $\to$ 7 selected; 80/20 split & LR; RF; XGBoost; LightGBM; CatBoost & AUC; scorecard metrics & Not checked (scorecard scaling is not automatically probability calibration) & Shapley-based scorecard contributions; stability not checked & Engineered seven-feature representation differs from ours\\
+Mallireddy et al.~\cite{mallireddy2026} & UCI Taiwan; engineered / WoE variables; stratified 70/15/15 & WoE-LR; RF; XGBoost; LightGBM; MLP & AUC, Gini, KS, HL, Brier, PSI & Platt and isotonic compared (\S4.2) & TreeExplainer on XGB/RF; PSI and SHAP rank under severe stress, not training bootstrap & Engineered features and stress-shift protocol; regulatory claims not verified\\
+Lin and Wang~\cite{lin2025} & UCI Taiwan, 30,000 clients; 79 encoded features; 80/20 & XGBoost, fixed depth 5, rate 0.1, 100 rounds & AUC; KS; confusion-derived metrics & Not reported in inspected sections & TreeExplainer; global mean absolute SHAP on encoded features; Kendall's $W$ over 100 rank lists & Constancy of the split, background set and output scale not established\\
+\bottomrule
+\end{tabularx}
+\end{sidewaystable}
+
+\begin{sidewaystable}
+\caption{Comparative summary of related studies (continued). Same conventions as in the first part. Rows below the middle rule are methodological references used for definitions and protocol design, not credit-scoring benchmarks.}\label{tab:related-full-b}
+\scriptsize
+\begin{tabularx}{\textheight}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Data & Models & Metrics & Calibration & Explanation / stability & Note\\
+\midrule
+Ballegeer et al.~\cite{ballegeer2025} & Four public credit data sets; nested $5\times5$ CV; fixed 300-instance test set for stability & Logit, boosting, forest, network; cost-sensitive counterparts & AUC, AP, Brier, cost savings & Not checked & Local LIME / SHAP; CoV and rank agreement over 25 resamples at 8 default rates & Local explanations under changed prevalence differ from global fixed-prevalence ranks\\
+Chen et al.~\cite{chen2024} & UK mortgages 2016--2020; two public credit data sets (abstract) & Not checked & Not checked & Not checked & LIME and SHAP under controlled class-imbalance sampling (abstract) & Abstract and highlights only; no methods or metrics inferred\\
+\midrule
+Niculescu-Mizil and Caruana~\cite{niculescu2005uai} & Eight binary tasks (incl.\ ADULT, COVTYPE, LETTER); 3-fold CV for calibration & AdaBoost with stumps and full trees & Squared error, cross-entropy; ROC/AP context & Platt; isotonic; logistic correction & Not applicable & AdaBoost differs from XGBoost; author PDF with incomplete page metadata\\
+Niculescu-Mizil and Caruana~\cite{niculescu2005icml} & Eight binary tasks; separate 1,000-case calibration set; test set not used for either & Ten supervised learners incl.\ LR, DT, RF, boosting & Reliability; squared error; probability quality & Platt, isotonic; learning curves & Not applicable & Distinct from the UAI paper; no Taiwan replication\\
+Guo et al.~\cite{guo2017} & Image and text classification; held-out validation set & Modern neural networks & ECE; reliability; error & Temperature scaling; Platt and isotonic discussed & Not applicable & Top-label confidence differs from binary class-1 ECE\\
+Silva Filho et al.~\cite{silvafilho2023} & Conceptual survey & Binary and multiclass classifiers & Proper scoring rules; Brier; ECE; reliability & Platt; isotonic; other maps & Not applicable & Brier convention differs; survey, not a run\\
+Roelofs et al.~\cite{roelofs2022} & Simulated and neural-network outputs & Neural models; synthetic output fits & ECE variants; true calibration error & Recalibration selection discussed & Not applicable & Mostly L2 experiments; sign of bias varies\\
+Kumar et al.~\cite{kumar2019} & CIFAR-10, ImageNet; theoretical distributions & Neural classifiers & Population and binned calibration error & Scaling-binning; Platt / temperature discussed & Not applicable & Population binning result; proof appendix not audited\\
+Lundberg and Lee~\cite{lundberg2017} & Conceptual & Arbitrary model $f$ & Not a predictive benchmark & Not applicable & SHAP; local accuracy, missingness, consistency & Axioms do not establish causality or resampling stability\\
+Nogueira et al.~\cite{nogueira2018} & Feature-selection framework & Selection procedures (not SHAP models) & Pairwise subset similarity; Jaccard discussed & Not applicable & Weights $\to$ ranks $\to$ top-$k$ subsets; sampling sensitivity & No confidence interval for dependent SHAP pairs\\
+\bottomrule
+\end{tabularx}
+\end{sidewaystable}
+
+\begin{table}[H]
+\caption{Full data preprocessing summary (protocol v0.6); condensed in Table~\ref{tab:prep}.}
+\label{tab:prep-full}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}p{2.0cm}XX@{}}
+\toprule
+Component & Handling & Fit scope \\
+\midrule
+ID and target & ID excluded from the predictors; the target is used only for fitting and scoring & ID never a predictor \\
+Raw audit & All 30{,}000 records audited; non-finite values would stop the run & Descriptive; not a preprocessing fit \\
+\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE} & Undocumented levels retained; one-hot, not scaled & Training sample of each stage \\
+Six \feat{PAY} variables & Codes $-2$ and $0$ retained without interpretation; one-hot for every family & Training sample of each stage \\
+Unseen categories & Mapped to an all-zero group; counts, rates and codes reported & Categories learned on training data only \\
+Numeric variables & Negative bills and extremes retained; standardised; no clipping, deletion or imputation & Training sample, unweighted \\
+Sample weights & Uniform (primary) or class-balanced (supplementary), passed to the estimator's fit; balanced weights $w_i=N/(2N_{c(i)})$ sum to $N$; no second class weighting & Computed from the fitting labels only \\
+Class imbalance & Retained; no SMOTE; stratified bootstrap of the training pool & Pool of 17{,}872 clients, B128 excluded \\
+Hyper-parameter selection & Six configurations chosen once from stored train-pool cross-validation; no new tuning & Train-pool cross-validation only \\
+Calibration & Platt and isotonic fitted separately for every base model & Fixed 3{,}000-client calibration partition; no test use \\
+Duplicates & 56 extra predictor-duplicate rows and 21 mixed-label groups retained; cross-partition overlap remains & No test-driven deletion \\
+SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128 and E512; uniform raw models only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{C. Extended methodology}
+\paragraph{Partitions and their roles.} A fixed stratified split (random seed 271828; row order of the original file preserved) divides the 30{,}000 clients into four partitions that are identical for all models and seeds. \emph{Train} (18{,}000) is used for cross-validated configuration choice and for drawing training samples. A \emph{SHAP background set} B of 128 clients is reserved from Train (nested stratified draws, seeds 271833 and 271933) and removed, leaving a \emph{training pool} of 17{,}872 clients; B is therefore never used to fit a model. \emph{Calibration} (3{,}000) is used only to fit the calibrators. \emph{Development evaluation} (dev\_eval, 3{,}000) was used for development checks, including the sensitivity checks that fixed the SHAP settings, and supplies the \emph{explained set} E of 512 clients (seeds 271834 and 271934). \emph{Test} (6{,}000) is used only for the final evaluation of discrimination and calibration. The initial outline suggested roughly a 60/20/20 allocation as an orientation; the realised proportions are 60/10/10/20 so that the roles of calibration and explanation are separated from selection and testing.
+
+\paragraph{Hyper-parameter selection.} Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but the pipelines are still tuned, fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Earlier development used other encodings of the repayment-status variables; those results are historical and are not part of the reported experiment.
+
+\paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each model, preprocessor and pair of calibrators is refitted on it. Draws overlap, so the ten fits are not independent replications.
+
+\paragraph{Two notions of uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \cite{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. Binned ECE is non-linear and positively biased in small bins, and its bootstrap distribution can lie wholly above its point estimate; we report this where it happens (for example for the isotonic Tree, whose mean ECE of \V{uniform/tree/isotonic/ece:mean} lies below the interval \V{uniform/tree/isotonic/ece:lo}--\V{uniform/tree/isotonic/ece:hi}) and do not adjust it.
+
+\paragraph{Dependent pairs and jackknife.} With ten draws there are 45 pairs per model. Pairs share draws, so they are dependent and must not be treated as 45 independent observations. We report the mean over pairs and, as an exploratory indicator only, a leave-one-seed-out jackknife standard error: with $\bar U_{-i}$ the mean over the 36 pairs that exclude draw $i$ and $\bar U_{\cdot}$ their average,
+\begin{equation}
+\mathrm{SE}_{\mathrm{jk}}=\sqrt{\tfrac{R-1}{R}\sum_{i=1}^{R}\bigl(\bar U_{-i}-\bar U_{\cdot}\bigr)^2},\qquad R=10 .
+\end{equation}
+
+\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from dev\_eval, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored in the authorised main run, after the fitted model package had been checked and accepted, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was reviewed and applied before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
+
+\paragraph{Reproducibility.} All results come from run \texttt{main-v06-20261216-r01} (1{,}080{,}000 prediction rows). The environment is Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads. The measured-source commit is \texttt{8abc721} and the evidence commit is \texttt{1fc7077}. An independent verifier re-read the saved artifacts and passed 5{,}187 assertions. Large artifacts (models, predictions, SHAP arrays) are kept locally; the manuscript values are generated from hash-checked evidence tables. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
+
+\subsection*{D. Paired contrasts and full importance profile (primary uniform branch)}
+\begin{table}[H]
+\caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional customer-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
+\label{tab:contrast-models}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{../generated/contrast-models-rows.tex}
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (primary uniform branch). Layout as in Table~\ref{tab:contrast-models}.}
+\label{tab:contrast-cal}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{../generated/contrast-cal-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/importance.pdf}
+\caption{Global SHAP importance for all 23 original features (mean over 10 draws of the mean absolute SHAP value on $E$; whiskers $\pm 1$ SD across draws). Whiskers that cross zero for Tree reflect draws in which the feature is never used, not negative importance.}
+\label{fig:importance}
+\end{figure}
+
+\subsection*{E. Supplementary class-balanced branch}
+The tables and figures below report the supplementary class-balanced branch (RQ1/RQ2 only). Hyper-parameters, training draws, calibration data and test resamples are identical to the primary branch; only the sample weights used to fit the base models differ.
+
+\begin{table}[H]
+\caption{Supplementary: predictive performance, class-balanced branch. Layout as in Table~\ref{tab:perf}.}
+\label{tab:S1}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Variant & ROC-AUC mean (SD) & ROC-AUC 95\% CI & AP mean (SD) & AP 95\% CI \\
+\midrule
+\rows{../generated/tableS1-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Supplementary: probability calibration, class-balanced branch. Layout as in Table~\ref{tab:cal}.}
+\label{tab:S2}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI \\
+\midrule
+\rows{../generated/tableS2-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Supplementary: calibrator minus raw contrasts within the class-balanced branch. Layout as in Table~\ref{tab:contrast-models}.}
+\label{tab:S-contrast}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{../generated/contrast-cal-balanced-rows.tex}
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Supplementary: balanced minus uniform weighting for the same model and output variant (paired over the shared test resamples).}
+\label{tab:S-weight}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{../generated/weight-deltas-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figureS1.pdf}
+\caption{Supplementary: ROC and precision--recall curves of raw scores, class-balanced branch. Layout as in Figure~\ref{fig:roc}.}
+\label{fig:S1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/figureS2.pdf}
+\caption{Supplementary: reliability diagrams, class-balanced branch. Raw balanced-weight probabilities lie systematically below the diagonal (predicted probabilities exceed observed default fractions) because weighting raises the implied base rate; the calibrators are fitted on the natural-prevalence calibration partition. Layout as in Figure~\ref{fig:rel}.}
+\label{fig:S2}
+\end{figure}
+
+\subsection*{F. Enlarged SHAP summary plots}
+\IfFileExists{../local/figure4-lr.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{local/figure4-lr.png}\\[2pt]
+\includegraphics[width=0.9\textwidth]{local/figure4-tree.png}\\[2pt]
+\includegraphics[width=0.9\textwidth]{local/figure4-xgb.png}
+\caption{Enlarged SHAP summary panels of Fig.~\ref{fig:shap-summary} (LR, Tree, XGBoost; raw uniform models, training draw 2101, 512 explained development clients). Panels use month labels: repayment status, bill amount and payment amount for September are \feat{PAY\_0}, \feat{BILL\_AMT1} and \feat{PAY\_AMT1}, and so on back to April. \emph{Reconstruction}: after the original run outputs were lost, the three models and their SHAP values for draw 2101 were re-computed under the original locked configuration (run \texttt{figure4-reconstruction-20261216-r01}; three base fits and three SHAP runs, no test scoring). These are not restored original files, and a per-client numerical match with the lost originals could not be verified; the reconstructed tree again assigns zero importance to 12 features, as recorded for the original draw. Local review copy; not for redistribution.}
+\label{fig:shap-summary-large}
+\end{figure}}{\noindent The enlarged panels of Fig.~\ref{fig:shap-summary} are withheld in this build (private, per-client attributions).}

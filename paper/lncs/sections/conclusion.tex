@@ -1,0 +1,13 @@
+\section{Conclusion}\label{sec:conclusion}
+
+\subsection{Summary of Findings}\label{sec:summary}
+For RQ1, XGBoost ranked customers best, with LR close and the tree lowest. For RQ2, uniformly weighted models were already close to calibrated (ECE at most \V{uniform/lr/raw/ece:mean}), and isotonic regression measurably reduced only the tree's ECE. For RQ3, global SHAP rankings were most stable for XGBoost and least stable for the tree.
+
+\subsection{Contributions and Practical Implications}\label{sec:contributions}
+We contribute a protocol with separate roles for selection, calibration, explanation and testing, paired evidence on discrimination and calibration, and a controlled-resampling analysis of explanation stability; practical suggestions are given in Section~\ref{sec:res-integrated}.
+
+\subsection{Limitations}\label{sec:limitations}
+The evidence comes from one public dataset of Taiwanese clients in 2005 and one fixed split, so the findings are dataset-specific and say nothing about variation across splits or over time. The intervals are conditional on the fitted models and do not reflect retraining, while the 45 seed pairs are dependent and their jackknife standard errors only exploratory. SHAP values rest on 10 permutations and an independent masker and are not causal effects. Undocumented category codes and duplicate records were retained, and no fairness analysis was made, although \feat{SEX} enters the LR top ten. Finally, the protocol was locked internally rather than preregistered, its technical details were approved by the project owner rather than by an external reviewer, and Fig.~\ref{fig:shap-summary} was reconstructed after the original outputs were lost.
+
+\subsection{Future Work}\label{sec:future}
+Future work should cover more datasets and model families, temporal validation and split variability, fairness jointly with calibration and stability, dependence-aware maskers, and a preregistered confirmation of the main findings.

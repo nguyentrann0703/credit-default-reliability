@@ -17,6 +17,16 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | 96 kiểm thử đạt sau bản sửa PR #14, 20.093 kiểm độc lập trên hiện vật diễn tập đã lưu. Main 10 seeds và test cuối chưa chạy. [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md) |
 | Kho mã GitHub | Kho riêng tư. PR #12 đã merge pipeline dev v0.6. PR #14 đã merge bộ chạy theo stage | [PR #15](https://github.com/nguyentrann0703/credit-default-reliability/pull/15) ghi khóa nội bộ và phân vai, đang hoàn tất bàn giao |
 
+## Ghi nhận 16/12/2026 — Bản nộp hội nghị LNCS 12 trang (issue #45)
+
+Đã soạn `paper/lncs/` theo khuôn Springer LNCS, rút gọn từ bản dài theo dàn ý §1.1–§5.4 với Bảng 2–8 và Hình 1–5. Các phần chi tiết được chuyển xuống phụ lục A–F, không bị bỏ. Số liệu, bảng và hình dùng chung nguồn sinh có kiểm hash với bản dài; không có thao tác ML mới.
+
+Build `sh paper/lncs/build.sh` cho PDF 25 trang: thân §1–§5 vừa đủ 12 trang. Mục Disclosure of Interests (2 dòng) và References bắt đầu ở trang 13. Log có 0 lỗi, 0 tham chiếu chưa định nghĩa, 0 overfull. Script đối chiếu dàn ý xác nhận đủ và đúng thứ tự mục, bảng, hình. Checklist 14 cảnh báo phương pháp đạt; bản ẩn danh build được. Đã chạy một vòng phản biện mô phỏng; các sửa câu chữ đã áp dụng, các đề xuất cần quyết định hoặc thí nghiệm mới để lại cho chủ sở hữu.
+
+**Giới hạn:** chưa xác nhận thể lệ hội nghị (ẩn danh, phụ lục, mục Disclosure có tính vào 12 trang hay không). Hình 4 là bản tái tạo cục bộ. Hình 2/3 chưa vẽ lại được ở cỡ gọn vì thiếu aggregate của run gốc.
+
+**Tiếp theo:** chủ sở hữu gửi thầy bản 12 trang kèm phụ lục để xin góp ý; quyết định các điểm (b)/(c) của vòng phản biện mô phỏng.
+
 ## Ghi nhận 16/12/2026 — Bản thảo paper LaTeX tiếng Anh (issue #42)
 
 Đã soạn bản thảo tiếng Anh đầy đủ trong [paper/](paper/README.md), theo dàn ý §1–§5 của đề cương, trên lớp Springer SVMult (lựa chọn làm việc, chưa vendor vào Git). Bảng 2–8, Hình 1–5, Appendix Table 1 và phụ lục balanced đều có. Mọi số kết quả lấy qua macro sinh từ CSV bằng chứng đã kiểm SHA-256. Hình 2/3/5 và hình importance được vẽ lại bằng tiếng Anh từ aggregate đã lưu, chỉ là trình bày lại. Không có thao tác ML mới.
