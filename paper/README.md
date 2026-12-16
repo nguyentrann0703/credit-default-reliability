@@ -24,7 +24,7 @@ The paper uses the Springer SVMult 5.4 contribution class (`svmult.cls`, bibliog
 sh paper/build.sh          # latexmk -pdf -no-shell-escape → paper/main.pdf (git-ignored)
 ```
 
-This needs TeX Live with `latexmk`, `pdflatex`, `bibtex`, `tikz`, `booktabs`, `natbib`, `rotating` and `mathptmx`. It does not need `siunitx`, `multirow` or `helvet`.
+This needs TeX Live with `latexmk`, `pdflatex`, `bibtex`, `tikz`, `booktabs`, `natbib`, `rotating`, `pdflscape` and `mathptmx`. It does not need `siunitx`, `multirow` or `helvet`.
 
 ## Regenerating tables and figures (no ML operations)
 
