@@ -1,6 +1,6 @@
 # DSAI — Nhật ký tiến độ
 
-**Cập nhật đến:** 14/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
+**Cập nhật đến:** 16/12/2026. Đây là nhật ký thực tế; kế hoạch chi tiết và tiêu chí nghiệm thu nằm trong [PLAN.md](./PLAN.md), nội dung nghiên cứu nằm trong [PROPOSAL.md](./PROPOSAL.md).
 
 Thông tin từ trao đổi được phân biệt với bằng chứng tệp tại thời điểm kiểm kê. Không suy ra việc đã làm ngoài thư mục chỉ vì có ghi trong kế hoạch.
 
@@ -449,3 +449,9 @@ Issue #38: source-log.csv36records gồm20mục gốc PROPOSAL, nguồn bổ sun
 Kiểm Crossref metadata và publisher/proceedings/institutional/arXiv theo locator;20webqueries và OpenAlex5discoveryrecords (không screening hết kết quả) lưu ngoài repo. DOI thiếu P20 đã match title/metadata; năm online/volume phân biệt; Hlongwane sửa tên Ramaboa theo correction2025. Đọc ECE method sections Roelofs/Kumar và Hesterbergpreprint nhưng không viện để chứng minh CI run. Thêm Chen/Ballegeer/Lin và integrated2026 để không claim đầu tiên hoặc ép SOTA.
 
 Kiểm CSVrectangular,24unique work/sourcekeys,36logkeys,20originalIDs,scope counts và PROPOSAL nguyên byte; Markdowntable render và link mục tiêu. Giới hạn nguồn: P15PDF403,P17HALAnubis,S29furtherPDFfailed; P16/P20metadata-only không đưa vàoTable2; S31SSRNcandidate chưa xác minh. Gate nguồn partial; coordinator nhận Astrareview sauP4; PR35/37heads giữ nguyên,0MLmới,không finalmanuscript/approve/merge/pushmain.
+
+## Ghi nhận 16/12/2026 — Item157 sửa nguồn sau review Astra
+
+PR39/issue38: I2 bổ sung locator Guo§4.2/Eq9 vàKumarv2§4–4.1 sau Sol tự đọc đúng đoạn; M3 bổ sungP10p1 vàP11p3/4000train+1000cal riêng. Source-log timestamp/version/pages, matrix/Table2 đồng bộ. S29primaryAbstract/Highlights đã mở và kiểm trực tiếp; không nâng fulltextscope. P15/P17 publisher/OA thử lại lỗi nên bỏ khỏi ma trận hoạt động, giữ mục gốc/lịch sửreadscope trong log. Ma trận còn22công trình=20selectedfulltext+2abstract(P14/S29); G5tổng thểpartial, không đủ điều kiện claim tổngquan hoàn tất hoặc firstness/SOTA.
+
+Kiểm CSV/keys/locator/scope vàdiff; evidence đọc/timestamp/access-attempts trong correctionrecord ngoài repo. GiữC/E/số đo/CI/protocol,0MLnew; chưa viết báo cáo cuối, chưa ownernghiệmthu156. Coordinator tổ chức Neonmediumrecheck theo chỉ đạo mới, reviewAstra trước giữ lịch sử; không tựapprove/merge/pushmain.
