@@ -60,13 +60,22 @@ Rank & Feature & Mean (SD) & Feature & Mean (SD) & Feature & Mean (SD) \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[tbp]
+% Figure 4 is private (per-client attributions). With the owner's permission, local review
+% builds pick up paper/local/figure4-{lr,tree,xgb}.png (git-ignored); otherwise a placeholder prints.
+\begin{figure}[tbp]\IfFileExists{local/figure4-lr.png}{\vspace*{-1em}}{}
 \centering
+\IfFileExists{local/figure4-lr.png}{%
+\includegraphics[height=0.285\textheight,width=\textwidth,keepaspectratio]{local/figure4-lr.png}\\
+\includegraphics[height=0.285\textheight,width=\textwidth,keepaspectratio]{local/figure4-tree.png}\\
+\includegraphics[height=0.285\textheight,width=\textwidth,keepaspectratio]{local/figure4-xgb.png}
+\caption{SHAP summary (beeswarm) plots for LR (top), Tree (middle) and XGBoost (bottom): signed SHAP values in class-1 probability units for the 512 explained development clients, representative training draw 2101 (fixed in advance), raw uniform-weight models. Local review copy; not for redistribution.}%
+}{%
 \fbox{\parbox[c][0.32\textheight][c]{0.92\textwidth}{\centering\small
 \textbf{Figure placeholder -- SHAP summary (beeswarm) plots}\\[0.6em]
 Signed SHAP values for the 512 explained development clients, representative draw 2101 (pre-selected), one panel each for LR, Tree and XGBoost.\\[0.6em]
 \todo{The rendered beeswarm plots exist only as private run exports. They are withheld here because they display per-client attributions; insert only with the owner's explicit permission.}}}
-\caption{SHAP summary plots (placeholder). The outline requires a human-readable signed summary; the global importance plot in Figure~\ref{fig:importance} complements but does not replace it.}
+\caption{SHAP summary plots (placeholder). The outline requires a human-readable signed summary; the global importance plot in Figure~\ref{fig:importance} complements but does not replace it.}%
+}
 \label{fig:shap-summary}
 \end{figure}
 
