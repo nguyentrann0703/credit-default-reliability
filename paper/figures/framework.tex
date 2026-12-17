@@ -4,47 +4,43 @@
 \begin{tikzpicture}[
  >={Stealth[length=1.6mm]},
  box/.style={draw,rounded corners=1pt,fill=gray!8,font=\small,
- align=center,inner sep=3pt,text width=2.45cm,minimum height=1.05cm},
+ align=center,inner sep=3pt,text width=2.55cm,minimum height=1.25cm,
+ execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
  rq/.style={box,fill=blue!8}, shp/.style={box,fill=green!9},
  arr/.style={->,thick,draw=black!75},
- tag/.style={font=\scriptsize,fill=white,inner sep=2pt,align=center}]
-\node[box,text width=6cm] (raw) at (5.7,0)
- {Raw data and audit\\30{,}000 clients; 23 predictors};
-\node[tag] at (9.1,-.6) {Stratified split (seed 271828)};
-\coordinate (split) at (5.7,-1.05);
-\draw (raw.south) -- (split);
-\node[box,minimum height=1.35cm] (te) at (1.35,-2.0) {\textbf{Test} (6{,}000)\\Evaluation only};
-\node[box,minimum height=1.35cm] (ca) at (4.25,-2.0) {\textbf{Calibration} (3{,}000)\\Calibrator fits only};
-\node[box,minimum height=1.35cm] (tr) at (7.15,-2.0) {\textbf{Train} (18{,}000)\\Pool 17{,}872 + B128};
-\node[box,minimum height=1.35cm] (de) at (10.05,-2.0) {\textbf{Development set}\\(3{,}000)\\Checks and E512};
-\foreach \n in {te,ca,tr,de} \draw[arr] (split) -| (\n.north);
-\node[box,text width=4.3cm,minimum height=1.65cm] (fit) at (7.15,-4.1)
- {Training-pool preprocessing\\Stored five-fold CV selection\\10 draws $\times$ \mbox{3 models} $\times$ 2 weights\\60 raw base models};
-\node[rq,text width=3.6cm,minimum height=1.65cm] (cal) at (2.5,-4.1)
- {Platt and isotonic\\Fixed calibration clients\\120 calibrated variants};
-\node[shp,text width=1.5cm] (bg) at (10.8,-4.1) {B128\\Excluded from fitting};
-\draw[arr] (tr.south) -- (fit.north);
-\draw[arr] ([xshift=.55cm]tr.south) -- (7.7,-3.1) -| (bg.north);
-\draw[arr] (ca.south) -- (ca |- cal.north);
-\draw[arr] (fit.west) -- (cal.east);
-\node[rq,text width=4.3cm,minimum height=1.5cm] (ev) at (2.25,-6.35)
- {Test evaluation\\\mbox{ROC-AUC}, AP, Brier, ECE\\1{,}000 conditional test bootstraps};
-\node[shp,text width=4.3cm,minimum height=1.5cm] (sh) at (7.15,-6.35)
- {SHAP: 30 raw uniform models\\B128 and E512; 23 original features\\10 permutations};
-\draw[arr] (cal.south) -- node[tag,pos=.65] {120 calibrated} (cal |- ev.north);
-\draw[arr] (fit.south west) -- (4.8,-5.2) -- (4.1,-5.2) -- node[tag,pos=.6] {60 raw} (4.1,-5.6);
-\draw[arr] (te.south west) -- (te.south west |- ev.north);
-\draw[arr] (fit.south) -- node[tag] {30 raw uniform} (sh.north);
-\draw[arr] (bg.south) |- ([yshift=.15cm]sh.east);
-\draw[arr] (de.east) -- (12,-2.0) |- ([yshift=-.25cm]sh.east);
-\node[tag] at (11.65,-5.9) {E512};
-\node[shp,text width=4.3cm] (st) at (7.15,-8.15)
- {Global importance stability\\45 dependent draw pairs per model};
-\draw[arr] (sh.south) -- (st.north);
-\node[box,text width=8.5cm] (in) at (4.9,-9.7) {Integrated comparative analysis (RQ1--RQ3)};
-\draw[arr] (ev.south) -- (ev |- in.north);
-\draw[arr] (st.south) -- (st |- in.north);
+ tag/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center}]
+% data and split
+\node[box,text width=5.2cm,minimum height=0.9cm] (raw) at (6,0)
+ {UCI credit card data\\30{,}000 clients; 23 predictors};
+\coordinate (split) at (6,-0.95);
+\draw (raw.south) -- node[tag,right=2pt] {one stratified split} (split);
+% partitions
+\node[box] (de) at (1.5,-1.9) {\textbf{Development}\\(3{,}000)\\explained set $E$};
+\node[box] (tr) at (4.5,-1.9) {\textbf{Train}\\(18{,}000)\\background set $B$};
+\node[box] (ca) at (7.5,-1.9) {\textbf{Calibration}\\(3{,}000)\\calibrator fitting};
+\node[box] (te) at (10.5,-1.9) {\textbf{Test}\\(6{,}000)\\evaluation only};
+\draw (de.north |- split) -- (te.north |- split);
+\foreach \n in {de,tr,ca,te} \draw[arr] (\n.north |- split) -- (\n.north);
+% fitting
+\node[box] (fit) at (4.5,-3.75) {LR, tree and\\XGBoost on 10\\bootstrap draws};
+\node[rq] (cal) at (7.5,-3.75) {Platt and isotonic\\calibrators};
+\draw[arr] (tr) -- (fit);
+\draw[arr] (ca) -- (cal);
+\draw[arr] (fit) -- (cal);
+% evaluation
+\node[shp,text width=4.9cm] (sh) at (3,-5.75)
+ {\textbf{RQ3:} global SHAP importance\\and its stability across draws};
+\node[rq,text width=4.9cm] (ev) at (9,-5.75)
+ {\textbf{RQ1--RQ2:} test-set metrics\\\mbox{ROC-AUC}, AP, Brier, ECE};
+\draw[arr] (de) -- (de |- sh.north);
+\draw[arr] (fit) -- node[tag,right=1pt] {uncalibrated} (fit |- sh.north);
+\draw[arr] (cal) -- node[tag,right=1pt] {raw and calibrated} (cal |- ev.north);
+\draw[arr] (te) -- (te |- ev.north);
+% synthesis
+\node[box,text width=7cm,minimum height=0.8cm] (in) at (6,-7.4) {Integrated comparative analysis (RQ1--RQ3)};
+\draw[arr] (sh.south) -- (sh.south |- in.north);
+\draw[arr] (ev.south) -- (ev.south |- in.north);
 \end{tikzpicture}}
-\caption{Research framework. The data are split once into four partitions with separate roles. Blue boxes: discrimination and calibration; green boxes: explanation. B128 is the background set of 128 training clients, removed before any fit; E512 is the set of 512 explained clients from the development partition. The test partition is used only for the final evaluation.}
+\caption{Research framework. The data are split once into four partitions with separate roles: models are fitted on bootstrap draws of the training partition, calibrators on the calibration partition, and SHAP values are computed for the explained set $E$ from the development partition, with a background set $B$ held out of the training partition. The test partition is used only for the final evaluation. Blue boxes: discrimination and calibration; green box: explanation.}
 \label{fig:framework}
 \end{figure}
