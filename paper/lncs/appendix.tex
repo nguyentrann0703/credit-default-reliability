@@ -286,7 +286,7 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[!htbp]
 \centering
 \IfFileExists{../local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel not included in this build.}}}
-\caption{LR: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
+\caption{LR: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-summary-large}
 \label{fig:shap-large-lr}
 \end{figure}
@@ -294,13 +294,13 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[htbp]
 \centering
 \IfFileExists{../local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel not included in this build.}}}
-\caption{Tree: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
+\caption{Tree: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-large-tree}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \IfFileExists{../local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel not included in this build.}}}
-\caption{XGBoost: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
+\caption{XGBoost: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-large-xgb}
 \end{figure}
