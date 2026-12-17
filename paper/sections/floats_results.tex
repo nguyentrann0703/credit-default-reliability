@@ -34,14 +34,14 @@ Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI 
 \centering
 \includegraphics[width=0.82\textwidth]{figures/figure2-panel1.pdf}\\
 \includegraphics[width=0.82\textwidth]{figures/figure2-panel2.pdf}
-\caption{Raw uniform test curves: ROC (top), precision--recall (bottom). Thin lines: ten draws; thick: pointwise grid means. Dotted lines: chance ROC and PR prevalence (0.2212).}
+\caption{ROC (top) and precision--recall (bottom) curves on the test partition for the uncalibrated, uniformly weighted models. Thin lines: individual training draws; thick lines: mean over the ten draws. Dotted lines: chance level (ROC) and the test default rate of 0.2212 (precision--recall).}
 \label{fig:roc}
 \end{figure}
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.80\textwidth]{figures/figure3-panel1.pdf}
-\caption{Raw uniform reliability diagram, all three model families and ten draws; occupied bins only. Platt and isotonic panels are enlarged in the appendix (Fig.~\ref{fig:rel-cal-platt}, Fig.~\ref{fig:rel-cal-isotonic}). Sparse upper bins have little weight in ECE.}
+\caption{Reliability diagram on the test partition for the uncalibrated, uniformly weighted models, one line per training draw; only non-empty bins are plotted. The diagonal marks perfect calibration. The upper bins contain few clients and carry little weight in ECE. The Platt and isotonic versions are in Figs.~\ref{fig:rel-cal-platt} and~\ref{fig:rel-cal-isotonic}.}
 \label{fig:rel}
 \end{figure}
 
@@ -75,7 +75,7 @@ Rank & Feature & Mean (SD) & Feature & Mean (SD) & Feature & Mean (SD) \\
 
 
 \begin{table}[tbp]
-\caption{Global explanation stability across 10 training draws (raw uniform scores). Each entry is the mean over the 45 seed pairs (all valid) with the exploratory leave-one-seed-out jackknife SE in parentheses (36 pairs per leave-out). Pairs share draws and are dependent; the SE is not a confidence interval. ``Fixed'' Jaccard compares the top-$k$ sets by rank; ``positive'' keeps only features with importance $>0$. The last column gives the range of features with non-zero importance per draw.}
+\caption{Global explanation stability across 10 training draws (raw uniform scores). Each entry is the mean over the 45 seed pairs with the exploratory leave-one-seed-out jackknife SE in parentheses (36 pairs per leave-out). Pairs share draws and are dependent; the SE is not a confidence interval. ``Fixed'' Jaccard compares the top-$k$ sets by rank; ``positive'' keeps only features with importance $>0$. The last column gives the range of features with non-zero importance per draw.}
 \label{tab:stab}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.4pt}
@@ -91,6 +91,6 @@ Model & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-5\\positive} & \s
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/figure5-compact-polish.pdf}
-\caption{Explanation stability comparison: mean pairwise rank agreement over the 45 dependent seed pairs for each model and measure (values from Table~\ref{tab:stab}). No error bars are drawn because the pairwise values are dependent.}
+\caption{Explanation stability: mean pairwise agreement over the 45 seed pairs for each model and measure (values from Table~\ref{tab:stab}). Error bars are omitted because the pairs are dependent.}
 \label{fig:stab}
 \end{figure}

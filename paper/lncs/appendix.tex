@@ -76,7 +76,7 @@ Nogueira et al.~\cite{nogueira2018} & Feature-selection framework & Selection pr
 \end{sidewaystable}
 
 \begin{table}[H]
-\caption{Full data preprocessing summary (internally locked protocol v0.6); condensed in Table~\ref{tab:prep}.}
+\caption{Full data preprocessing summary; condensed in Table~\ref{tab:prep}.}
 \label{tab:prep-full}
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.1}
@@ -151,33 +151,33 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/importance-lr-readable.pdf}
-\caption{LR: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\caption{LR: mean absolute SHAP importance of all 23 original features over ten training draws. Whiskers show $\pm$1 SD, not a confidence interval, and can extend below zero when the SD exceeds the mean.}
 \label{fig:importance}
 \label{fig:importance-lr}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/importance-tree-readable.pdf}
-\caption{Tree: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\caption{Tree: mean absolute SHAP importance of all 23 original features over ten training draws. Whiskers show $\pm$1 SD, not a confidence interval, and can extend below zero when the SD exceeds the mean.}
 \label{fig:importance-tree}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/importance-xgb-readable.pdf}
-\caption{XGBoost: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\caption{XGBoost: mean absolute SHAP importance of all 23 original features over ten training draws. Whiskers show $\pm$1 SD, not a confidence interval, and can extend below zero when the SD exceeds the mean.}
 \label{fig:importance-xgb}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
-\caption{Uniform branch: Platt reliability. Panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Reliability diagram after Platt scaling (uniformly weighted models); layout as in Fig.~\ref{fig:rel}.}
 \label{fig:rel-cal-platt}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figure3-panel3.pdf}
-\caption{Uniform branch: isotonic reliability. Panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Reliability diagram after isotonic regression (uniformly weighted models); layout as in Fig.~\ref{fig:rel}.}
 \label{fig:rel-cal-isotonic}
 \end{figure}
 
@@ -244,39 +244,39 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel1.pdf}
-\caption{Supplementary balanced branch: ROC. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{ROC curves for the models fitted with class-balanced weights (supplementary branch); layout as in Fig.~\ref{fig:roc}. The calibration and test partitions keep the natural default rate.}
 \label{fig:S1}
 \label{fig:S1-roc}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel2.pdf}
-\caption{Supplementary balanced branch: precision--recall. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Precision--recall curves for the class-balanced models; layout as in Fig.~\ref{fig:roc}.}
 \label{fig:S1-pr}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel1.pdf}
-\caption{Supplementary balanced branch: raw reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Reliability diagram for the uncalibrated class-balanced models; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:S2}
 \label{fig:S2-raw}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel2.pdf}
-\caption{Supplementary balanced branch: Platt reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Reliability diagram for the class-balanced models after Platt scaling; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:S2-platt}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel3.pdf}
-\caption{Supplementary balanced branch: isotonic reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Reliability diagram for the class-balanced models after isotonic regression; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:S2-iso}
 \end{figure}
 
 \clearpage
-\subsection*{F. Enlarged SHAP Summary Plots}
+\subsection*{F. Full SHAP Summary Plots}
 
 
 

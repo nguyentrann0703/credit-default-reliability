@@ -45,6 +45,6 @@
 \draw[arr] (ev.south) -- (ev |- in.north);
 \draw[arr] (st.south) -- (st |- in.north);
 \end{tikzpicture}}
-\caption{Research data flow. Blue: discrimination/calibration; green: explanation. B128 is excluded before cross-validation and training draws. Test evaluation covers all 60 raw and 120 calibrated variants; SHAP covers 30 raw uniform models with fixed B128 and development E512. Development also supplies checks and explanation-budget sensitivity analyses; test clients enter evaluation only.}
+\caption{Research framework. The data are split once into four partitions with separate roles. Blue boxes: discrimination and calibration; green boxes: explanation. B128 is the background set of 128 training clients, removed before any fit; E512 is the set of 512 explained clients from the development partition. The test partition is used only for the final evaluation.}
 \label{fig:framework}
 \end{figure}

@@ -44,7 +44,7 @@ The audit identified several features that we retain rather than repair. Fifty-s
 \paragraph{Preprocessing.} Table~\ref{tab:prep} summarises the treatment. The same pipeline is used for all three model families: the identifier is excluded; \feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE} and all six repayment-status variables (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}) are one-hot encoded with levels learned from the fitting sample; categories unseen at fit time map to an all-zero group and are counted; the remaining numeric variables are standardised. There is no clipping, deletion, imputation or oversampling (SMOTE). Encoder and scaler are fitted on the training sample of the stage in question (a cross-validation fold-train sample or a bootstrap training draw), never on calibration, development or test clients, and preprocessing is always fitted without sample weights. Fitting preprocessing inside the training stage is the standard guard against leakage \citep{sklearnpitfalls}.
 
 \begin{table}[tbp]
-\caption{Data preprocessing summary (internally locked protocol v0.6).}
+\caption{Data preprocessing summary.}
 \label{tab:prep}
 \centering\scriptsize
 \renewcommand{\arraystretch}{1.1}
