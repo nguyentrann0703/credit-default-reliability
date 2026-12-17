@@ -13,17 +13,13 @@ Study & Data & Metrics; calibration & Explanation; stability \\
 \midrule
 Bussmann et al.~\cite{bussmann2021} & 15{,}045 European SMEs & ROC; calibration n.r. & Shapley values; similarity across clients, not retraining \\
 Vakrani et al.~\cite{vakrani2026} & UCI German (1{,}000) & Accuracy, F1, ROC-AUC; calibration n.r. & SHAP for XGBoost; stress evaluates predictive AUC; SHAP stability n.c. \\
-Emmanuel et al.~\cite{emmanuel2024} & UCI Australian, German, Taiwan & Accuracy, F1, AUC; calibration n.r. & Filter feature selection; stability n.c. \\
 Bulut and Arslan~\cite{bulut2024} & German (1{,}000) & Accuracy, F1, AUC; calibration n.r. & PCA representation; stability n.c. \\
-Kyeong and Shin~\cite{kyeong2022} & Proprietary bank logs & KS, ROC-AUC; calibration n.c. & Functional LR interpretation; stability n.c. \\
 Hlongwane et al.~\cite{hlongwane2024} & Taiwan (7 engineered variables), Home Credit & AUC, scorecard metrics; calibration n.c. & Shapley-based scorecards; stability n.c. \\
 Lin and Wang~\cite{lin2025} & UCI Taiwan, 79 encoded features & AUC, KS; calibration n.r. & TreeExplainer; Kendall's $W$ over 100 XGBoost runs \\
 Ballegeer et al.~\cite{ballegeer2025} & Four public credit datasets & AUC, AP, Brier, cost; calibration n.c. & Local LIME/SHAP; stability under changed default rates \\
-Chen et al.~\cite{chen2024}$^{\dagger}$ & UK mortgages, two public datasets & n.c. & LIME/SHAP under class imbalance \\
 Mallireddy et al.~\cite{mallireddy2026} & UCI Taiwan, WoE features & AUC, KS, Brier, PSI; Platt and isotonic & TreeExplainer; SHAP ranks under stress shift \\
 \midrule
 This study & UCI Taiwan, 23 original features & ROC-AUC, AP, Brier, ECE; Platt and isotonic on a separate partition & Permutation SHAP on fixed background and explained sets; ten controlled training draws \\
 \bottomrule
 \end{tabularx}
-\par\smallskip\raggedright\scriptsize $^{\dagger}$Abstract and highlights only.
 \end{table}

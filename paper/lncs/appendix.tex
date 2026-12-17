@@ -32,9 +32,9 @@ Source check & Dataset and variable information re-checked 2026-12-16 & UCI land
 \end{table}
 
 \subsection*{B. Expanded Related-Work Comparison and Preprocessing Summary}
-Tables~\ref{tab:related-full} and~\ref{tab:related-full-b} give an expanded comparison of 19 selected works and methodological references; three other works are discussed in prose. Read scope remains 22 works: selected full-text passages from 20 and abstracts only for two. Table~\ref{tab:prep-full} gives the full preprocessing summary.
+Table~\ref{tab:related-full} gives an expanded comparison of the selected credit-scoring studies with read scope. Table~\ref{tab:prep-full} gives the full preprocessing summary.
 \begin{sidewaystable}
-\caption{Comparative summary of related studies. Entries reflect only selected full-text passages or, for two works, abstracts; ``not reported in inspected sections'' does not imply absence from the whole paper, and ``not checked'' means that the item was not extracted. Numerical results are not comparable across studies because data, splits, features and metric definitions differ.}\label{tab:related-full}
+\caption{Comparative summary of related studies. Entries reflect only selected full-text passages; ``not reported in inspected sections'' does not imply absence from the whole paper, and ``not checked'' means that the item was not extracted. Numerical results are not comparable across studies because data, splits, features and metric definitions differ.}\label{tab:related-full}
 \scriptsize
 \begin{tabularx}{\textheight}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -43,34 +43,11 @@ Study & Data & Models & Metrics & Calibration & Explanation / stability & Note\\
 Ayari et al.~\cite{ayari2026} & Review of 2018--2024 publications & Credit-scoring ML families (review) & Extraction includes AUC, accuracy, F1 & Not checked & Not checked & Review scope; included studies not independently audited\\
 Bussmann et al.~\cite{bussmann2021} & European SMEs, 15,045 firms, 10.9\% defaults; 80/20 random split & XGBoost; LR comparator & ROC comparison & Not reported in inspected sections & Shapley contributions with similarity networks across clients; not repeated-training global ranks & SME/P2P data differ from the Taiwan data\\
 Vakrani et al.~\cite{vakrani2026} & UCI German, 1,000 cases; stratified 70/30, 10-fold CV described & LR; DT; XGBoost; MLP & Accuracy, precision, recall, F1, ROC-AUC & Not reported in inspected sections & SHAP for XGBoost; stress evaluates predictive AUC; SHAP stability not checked & Abstract and \S3 describe tuning differently; no scores reused\\
-Emmanuel et al.~\cite{emmanuel2024} & UCI Australian, German, Taiwan; train/test, fraction not extracted & RF/GB/XGB stack; ANN, DT, KNN comparators & Accuracy, F1, AUC & Not reported in inspected sections & Information-gain feature selection; stability not checked & Fit scope of pre-split feature selection unresolved\\
 Bulut and Arslan~\cite{bulut2024} & German, 1,000 cases, 20 predictors; 66/34 holdout and 10-fold CV & RF; LR; DT; NB, with and without PCA & Accuracy, recall, precision, F1, AUC & Not reported in inspected sections & PCA representation; SHAP not found in inspected methods & Split and PCA conditions differ from a fixed 23-predictor protocol\\
-Kyeong and Shin~\cite{kyeong2022} & Bank logs; 100,000 train / 100,000 test; 2018 Q3/Q4 & Two-stage Bayesian derived features with LR & KS; ROC-AUC (abstract) & Not checked & Functional LR / derivative interpretation & Proprietary logs, different prevalence\\
 Hlongwane et al.~\cite{hlongwane2024} & UCI Taiwan and Home Credit; Taiwan 23 $\to$ 59 engineered $\to$ 7 selected; 80/20 split & LR; RF; XGBoost; LightGBM; CatBoost & AUC; scorecard metrics & Not checked (scorecard scaling is not automatically probability calibration) & Shapley-based scorecard contributions; stability not checked & Engineered seven-feature representation differs from ours\\
 Mallireddy et al.~\cite{mallireddy2026} & UCI Taiwan; engineered / WoE variables; stratified 70/15/15 & WoE-LR; RF; XGBoost; LightGBM; MLP & AUC, Gini, KS, HL, Brier, PSI & Platt and isotonic compared (\S4.2) & TreeExplainer on XGB/RF; PSI and SHAP rank under severe stress, not training bootstrap & Engineered features and stress-shift protocol; regulatory claims not verified\\
 Lin and Wang~\cite{lin2025} & UCI Taiwan, 30,000 clients; 79 encoded features; 80/20 & XGBoost, fixed depth 5, rate 0.1, 100 rounds & AUC; KS; confusion-derived metrics & Not reported in inspected sections & TreeExplainer; global mean absolute SHAP on encoded features; Kendall's $W$ over 100 rank lists & Constancy of the split, background set and output scale not established\\
-\bottomrule
-\end{tabularx}
-\end{sidewaystable}
-
-\begin{sidewaystable}
-\caption{Comparative summary of related studies (continued). Same conventions as in the first part. Rows below the middle rule are methodological references used for definitions and protocol design, not credit-scoring benchmarks.}\label{tab:related-full-b}
-\scriptsize
-\begin{tabularx}{\textheight}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Study & Data & Models & Metrics & Calibration & Explanation / stability & Note\\
-\midrule
 Ballegeer et al.~\cite{ballegeer2025} & Four public credit data sets; nested $5\times5$ CV; fixed 300-instance test set for stability & Logit, boosting, forest, network; cost-sensitive counterparts & AUC, AP, Brier, cost savings & Not checked & Local LIME / SHAP; CoV and rank agreement over 25 resamples at 8 default rates & Local explanations under changed prevalence differ from global fixed-prevalence ranks\\
-Chen et al.~\cite{chen2024} & UK mortgages 2016--2020; two public credit data sets (abstract) & Not checked & Not checked & Not checked & LIME and SHAP under controlled class-imbalance sampling (abstract) & Abstract and highlights only; no methods or metrics inferred\\
-\midrule
-Niculescu-Mizil and Caruana~\cite{niculescu2005uai} & Eight binary tasks (incl.\ ADULT, COVTYPE, LETTER); 3-fold CV for calibration & AdaBoost with stumps and full trees & Squared error, cross-entropy; ROC/AP context & Platt; isotonic; logistic correction & Not applicable & AdaBoost differs from XGBoost; author PDF with incomplete page metadata\\
-Niculescu-Mizil and Caruana~\cite{niculescu2005icml} & Eight binary tasks; separate 1,000-case calibration set; test set not used for either & Ten supervised learners incl.\ LR, DT, RF, boosting & Reliability; squared error; probability quality & Platt, isotonic; learning curves & Not applicable & Distinct from the UAI paper; no Taiwan replication\\
-Guo et al.~\cite{guo2017} & Image and text classification; held-out validation set & Modern neural networks & ECE; reliability; error & Temperature scaling; Platt and isotonic discussed & Not applicable & Top-label confidence differs from binary class-1 ECE\\
-Silva Filho et al.~\cite{silvafilho2023} & Conceptual survey & Binary and multiclass classifiers & Proper scoring rules; Brier; ECE; reliability & Platt; isotonic; other maps & Not applicable & Brier convention differs; survey, not a run\\
-Roelofs et al.~\cite{roelofs2022} & Simulated and neural-network outputs & Neural models; synthetic output fits & ECE variants; true calibration error & Recalibration selection discussed & Not applicable & Mostly L2 experiments; sign of bias varies\\
-Kumar et al.~\cite{kumar2019} & CIFAR-10, ImageNet; theoretical distributions & Neural classifiers & Population and binned calibration error & Scaling-binning; Platt / temperature discussed & Not applicable & Population binning result; proof appendix not audited\\
-Lundberg and Lee~\cite{lundberg2017} & Conceptual & Arbitrary model $f$ & Not a predictive benchmark & Not applicable & SHAP; local accuracy, missingness, consistency & Axioms do not establish causality or resampling stability\\
-Nogueira et al.~\cite{nogueira2018} & Feature-selection framework & Selection procedures (not SHAP models) & Pairwise subset similarity; Jaccard discussed & Not applicable & Weights $\to$ ranks $\to$ top-$k$ subsets; sampling sensitivity & No confidence interval for dependent SHAP pairs\\
 \bottomrule
 \end{tabularx}
 \end{sidewaystable}
