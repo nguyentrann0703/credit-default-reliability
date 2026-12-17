@@ -18,7 +18,7 @@ Characteristic & Value & Limitation / handling \\
 \midrule
 Dataset & Default of Credit Card Clients, UCI Machine Learning Repository~\cite{yeh2009uci} & Taiwanese credit-card clients; external validity limited \\
 Unit of observation & One credit-card client record & Distinct IDs do not prove distinct predictor profiles \\
-Period & Predictors April--September 2005; target is default in the following month & Historical population; no temporal validation \\
+Period & Predictors April--September 2005; target is default in the following month & Data from 2005 only; no temporal validation \\
 Size & 30{,}000 records; 25 columns (ID, 23 predictors, target) & One fixed stratified split \\
 Target & \feat{default payment next month}: 1 = default (6{,}636; 22.12\%), 0 = non-default (23{,}364) & Not a causal outcome definition \\
 Feature groups & Credit limit; demographics (\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE}, \feat{AGE}); repayment status (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}); bill amounts (\feat{BILL\_AMT1}--\feat{6}); previous payments (\feat{PAY\_AMT1}--\feat{6}) & Amounts in New Taiwan dollars; age in years \\
@@ -103,7 +103,7 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128
 \subsection*{C. Extended Methodology}
 \paragraph{Partitions and their roles.} A fixed stratified split (random seed 271828; row order of the original file preserved) divides the 30{,}000 clients into four partitions that are identical for all models and seeds. \emph{Train} (18{,}000) is used for cross-validated configuration choice and for drawing training samples. A \emph{SHAP background set} B of 128 clients is reserved from Train (nested stratified draws, seeds 271833 and 271933) and removed, leaving a \emph{training pool} of 17{,}872 clients; B is therefore never used to fit a model. \emph{Calibration} (3{,}000) is used only to fit the calibrators. \emph{Development set} (3{,}000) was used for development checks, including the sensitivity checks that fixed the SHAP settings, and supplies the \emph{explained set} E of 512 clients (seeds 271834 and 271934). \emph{Test} (6{,}000) is used only for the final evaluation of discrimination and calibration. The realised proportions are 60/10/10/20, separating model hyperparameter selection, calibration, development checks and final evaluation.
 
-\paragraph{Hyper-parameter selection.} Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but selection was separate and the pipelines are fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Earlier development used other encodings of the repayment-status variables; those results are historical and are not part of the reported experiment.
+\paragraph{Hyper-parameter selection.} Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but selection was separate and the pipelines are fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Earlier development used other encodings of the repayment-status variables; those results are not part of the reported experiment.
 
 \paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each preprocessor and base model is refitted on it. Both calibrators are then fitted separately to that model's predictions and labels on the fixed 3,000-client calibration partition. Draws overlap, so the ten fits are not independent replications.
 
@@ -116,7 +116,7 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128
 
 \paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored in the authorised main run, after the fitted model package had been checked and accepted, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was reviewed and applied before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
 
-\paragraph{Reproducibility.} Original run \texttt{main-v06-20261216-r01}: 1{,}080{,}000 prediction rows. The environment is Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads. The measured-source commit is \texttt{8abc721} and the evidence commit is \texttt{1fc7077}. Before the subsequent artifact loss, an independent verifier re-read the original saved artifacts and passed 5{,}187 assertions; this is a historical check, not a re-verification of those files now. Hash-checked aggregate tables, retained vector figures and verification records remain, but the original models, per-client predictions, per-seed SHAP arrays and curve/reliability CSVs are no longer retrievable for client-level checks. Figure~\ref{fig:shap-summary} and its enlargement use a separate reconstruction of draw 2101 (three base fits and three SHAP runs; no new CV, calibration or test scoring), excluded from the original ledger of 60 base fits, 120 calibrators and 30 SHAP runs. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
+\paragraph{Reproducibility.} The main run \texttt{main-v06-20261216-r01} produced 1{,}080{,}000 prediction rows. The environment is Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads; the measured-source commit is \texttt{8abc721} and the evidence commit is \texttt{1fc7077}. After the run, an independent verifier re-read the saved run outputs and passed 5{,}187 assertions. The archived evidence consists of hash-checked aggregate tables (metrics, intervals, contrasts, importance and stability), the rendered figures and the verification records; the fitted models, per-client predictions and per-seed SHAP arrays of the main run are no longer available. Because signed per-client attributions are needed for Fig.~\ref{fig:shap-summary}, its panels and their enlarged versions were regenerated for draw 2101 under the locked configuration (three base-model fits and three SHAP runs with the same $B$ and $E$; no cross-validation, calibration or test scoring). These panels are illustrative: all reported numbers come from the main run, and per-client equality with the main-run attributions cannot be checked. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
 
 \subsection*{D. Paired Contrasts and Full SHAP Importance}
 The tables and figures in this part refer to the primary uniform branch.
@@ -171,13 +171,13 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
-\caption{Uniform branch: Platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Uniform branch: Platt reliability. Panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:rel-cal-platt}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figure3-panel3.pdf}
-\caption{Uniform branch: isotonic reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Uniform branch: isotonic reliability. Panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:rel-cal-isotonic}
 \end{figure}
 
@@ -244,34 +244,34 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel1.pdf}
-\caption{Supplementary balanced branch: ROC. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: ROC. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S1}
 \label{fig:S1-roc}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel2.pdf}
-\caption{Supplementary balanced branch: precision--recall. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: precision--recall. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S1-pr}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel1.pdf}
-\caption{Supplementary balanced branch: raw reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: raw reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S2}
 \label{fig:S2-raw}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel2.pdf}
-\caption{Supplementary balanced branch: Platt reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Supplementary balanced branch: Platt reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:S2-platt}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel3.pdf}
-\caption{Supplementary balanced branch: isotonic reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Supplementary balanced branch: isotonic reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:S2-iso}
 \end{figure}
 
@@ -285,22 +285,22 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{../local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{LR: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\IfFileExists{../local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel not included in this build.}}}
+\caption{LR: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
 \label{fig:shap-summary-large}
 \label{fig:shap-large-lr}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\IfFileExists{../local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{Tree: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\IfFileExists{../local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel not included in this build.}}}
+\caption{Tree: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
 \label{fig:shap-large-tree}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\IfFileExists{../local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{XGBoost: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\IfFileExists{../local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel not included in this build.}}}
+\caption{XGBoost: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
 \label{fig:shap-large-xgb}
 \end{figure}

@@ -16,7 +16,7 @@ Characteristic & Value & Limitation / handling \\
 \midrule
 Dataset & Default of Credit Card Clients, UCI Machine Learning Repository~\citep{yeh2009uci} & Taiwanese credit-card clients; external validity limited \\
 Unit of observation & One credit-card client record & Distinct IDs do not prove distinct predictor profiles \\
-Period & Predictors April--September 2005; target is default in the following month & Historical population; no temporal validation \\
+Period & Predictors April--September 2005; target is default in the following month & Data from 2005 only; no temporal validation \\
 Size & 30{,}000 records; 25 columns (ID, 23 predictors, target) & One fixed stratified split \\
 Target & \feat{default payment next month}: 1 = default (6{,}636; 22.12\%), 0 = non-default (23{,}364) & Not a causal outcome definition \\
 Feature groups & Credit limit; demographics (\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE}, \feat{AGE}); repayment status (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}); bill amounts (\feat{BILL\_AMT1}--\feat{6}); previous payments (\feat{PAY\_AMT1}--\feat{6}) & Amounts in New Taiwan dollars; age in years \\
@@ -84,13 +84,13 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
-\caption{Uniform branch: Platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Uniform branch: Platt reliability. Panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:rel-cal-platt}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figure3-panel3.pdf}
-\caption{Uniform branch: isotonic reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Uniform branch: isotonic reliability. Panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:rel-cal-isotonic}
 \end{figure}
 
@@ -157,34 +157,34 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel1.pdf}
-\caption{Supplementary balanced branch: ROC. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: ROC. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S1}
 \label{fig:S1-roc}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel2.pdf}
-\caption{Supplementary balanced branch: precision--recall. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: precision--recall. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S1-pr}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel1.pdf}
-\caption{Supplementary balanced branch: raw reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Supplementary balanced branch: raw reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
 \label{fig:S2}
 \label{fig:S2-raw}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel2.pdf}
-\caption{Supplementary balanced branch: Platt reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Supplementary balanced branch: Platt reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:S2-platt}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS2-panel3.pdf}
-\caption{Supplementary balanced branch: isotonic reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\caption{Supplementary balanced branch: isotonic reliability. Panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
 \label{fig:S2-iso}
 \end{figure}
 
@@ -197,22 +197,22 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{LR: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\IfFileExists{local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel not included in this build.}}}
+\caption{LR: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
 \label{fig:shap-summary-large}
 \label{fig:shap-large-lr}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\IfFileExists{local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{Tree: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\IfFileExists{local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel not included in this build.}}}
+\caption{Tree: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
 \label{fig:shap-large-tree}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\IfFileExists{local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{XGBoost: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\IfFileExists{local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel not included in this build.}}}
+\caption{XGBoost: all 23 original predictors, draw 2101 regenerated under the locked configuration (see Reproducibility); raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories.}
 \label{fig:shap-large-xgb}
 \end{figure}

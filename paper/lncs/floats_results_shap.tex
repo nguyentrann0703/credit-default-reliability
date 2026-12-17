@@ -23,7 +23,7 @@ Rank & Feature & Mean (SD) & Feature & Mean (SD) & Feature & Mean (SD) \\
 \centering
 \IfFileExists{../local/figure4-draw2101-top5-composite-polish.png}{
 \includegraphics[width=0.95\textwidth]{local/figure4-draw2101-top5-composite-polish.png}
-}{\fbox{\parbox{0.9\textwidth}{Signed per-client SHAP panels are withheld in this build. Private local reconstruction files are required.}}}
-\caption{Signed SHAP contributions to raw class-1 default probability for LR, Tree and XGBoost (top to bottom), reconstructed draw 2101. Each panel shows its five largest mean absolute saved attributions; the same rule is applied to all models without an ``other'' group. All 23 predictors appear in Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb}. $B=128$, $E=512$, 10 permutations. This separate post-loss reconstruction is not restored original output; per-client equality with the lost files cannot be verified. Colors encode raw values/codes, without ordinal or causal claims; month and monetary units are detailed with the full panels. Local review only; not for redistribution.}
+}{\fbox{\parbox{0.9\textwidth}{Panels not included in this build.}}}
+\caption{Signed SHAP contributions to the raw class-1 default probability for LR, Tree and XGBoost (top to bottom), draw 2101, regenerated under the locked configuration (\app{C}). Each panel shows the five features with the largest mean absolute attribution; all 23 appear in Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb}. $B=128$, $E=512$, 10 permutations. Colour encodes the feature value or code and implies no ordinal or causal reading; month and monetary units are detailed with the full panels.}
 \label{fig:shap-summary}
 \end{figure}

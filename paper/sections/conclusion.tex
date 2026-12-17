@@ -32,7 +32,6 @@ The following limitations bound the findings.
 \item \emph{No fairness analysis.} \feat{SEX} is among the ten most important features of LR, but we did not analyse group-level fairness or the appropriateness of using it, and no conclusion about fairness should be drawn from this paper.
 \item \emph{Cost-insensitive evaluation and fixed hyper-parameters.} Decision costs and thresholds were not studied, and one hyper-parameter setting per model was used.
 \item \emph{Protocol status.} The protocol was locked internally before the main run but was not pre-registered, the lock followed audit, cross-validation and development checks, and all contrasts were computed after the run without multiplicity adjustment.
-\item \emph{Artifact loss and reconstruction.} Original per-client outputs and models are no longer retrievable. Aggregate evidence and historical verification remain; Fig.~\ref{fig:shap-summary} uses a separate reconstruction of draw 2101, without a verified per-client match to the lost originals. The panels are for local review only.
 \end{itemize}
 
 \subsection{Future Work}\label{sec:conc-future}
