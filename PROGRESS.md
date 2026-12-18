@@ -565,3 +565,14 @@ Checklist31finding + headings, PDF hashes, build logs, renders và receipts ở 
 Sửa 4 Important và 8 Minor từ review frozen PR43 73106ed1 / PR46 5ea216fd: dấu AP/AUC, nhãn/tham chiếu mọi panel tách, caption theo đúng mô hình, routing Figure1, phạm vi đọc chọn lọc 20 toàn văn/2 abstract, lỗi biên tập và fallback Appendix F. Figure4 ghép ba hàng từ phi đã lưu, một trục x/colorbar; Figure5 gọn từ CSV với tên dẫn xuất mới. Giữ ảnh/receipt/phi gốc, source C/evidence E/protocol/generated nguyên byte; 0 model load hoặc ML mới.
 
 Hai bản private local và bản sao public không có paper/local đều được build/kiểm riêng. Không ép font/lề, không chuyển sản phẩm thân bài sang phụ lục; mục tiêu LNCS 12 trang chưa đạt. Hồ sơ `DSAI-paper-sol-fixes-20261216/neon-high-polish` ngoài Git ghi PDF/hash/số trang, log, visual tất cả trang, receipt, checklist12finding và delta diff cho Neon high recheck. Ngoại lệ400 được reviewer đồng ý cho frozen heads cũ; delta mới chờ review riêng, không coi là PR approval hoặc quyền merge. Metadata/declarations, quyền phát hành Figure4 và venue vẫn chờ owner.
+
+## Ghi nhận 18/12/2026: sửa bản thảo theo phản biện độc lập (issue #45, PR #46)
+
+Một lượt phản biện độc lập đề nghị major revision và không thấy số liệu nào sai. Đợt này sửa kết luận ở cả bản LNCS và bản dài:
+
+- RQ3: XGBoost ổn định nhất; chênh lệch giữa LR và cây tối đa 1,5 sai số chuẩn jackknife nên không xếp hạng hai mô hình này. Thêm bảng hiệu ghép cặp tính từ `leave_means` trong `table8.csv`.
+- RQ2: trả lời thẳng là phân biệt tốt hơn không nhất quán đi kèm hiệu chuẩn tốt hơn. Nêu cách đọc khoảng ECE nhỏ và cái giá về AP của isotonic.
+- Đưa vào bài kiểm tra độ nhạy SHAP đã lưu ở giai đoạn dev, biên lưới siêu tham số và 15 hồ sơ trùng giữa train và test.
+- Bảng đánh số lại từ 1 (trước đây bắt đầu từ 2 theo dàn ý). Hình 5 có thanh sai số.
+
+Kiểm: `make_tables.py` tái tạo các bảng cũ không đổi số; SE jackknife từng mô hình tính lại khớp bảng đã lưu; hai bản build sạch. Không fit, dự đoán, hiệu chuẩn, SHAP hay bootstrap mới. Mô hình và dự đoán gốc vẫn không còn; việc chạy lại cấu hình đã khóa chờ chủ sở hữu và giảng viên quyết.

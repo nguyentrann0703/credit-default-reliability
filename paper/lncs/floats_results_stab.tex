@@ -2,7 +2,7 @@
 % Input inside the matching subsection so each float appears near its first call.
 
 \begin{table}[tbp]
-\caption{Global explanation stability over 10 training draws: mean over 45 dependent seed pairs, exploratory jackknife SE in parentheses (not a confidence interval). ``Positive Jaccard'' keeps only features with importance $>0$; the last column gives the number of non-zero features per draw.}
+\caption{Global explanation stability over 10 training draws: mean over the 45 pairs of draws, exploratory jackknife SE in parentheses. ``Positive Jaccard'' keeps only features with importance $>0$; the last column gives the number of non-zero features per draw.}
 \label{tab:stab}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.4pt}
@@ -18,6 +18,6 @@ Model & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-5\\positive} & \s
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/figure5-stability.pdf}
-\caption{Explanation stability: mean pairwise agreement over the 45 seed pairs (values from Table~\ref{tab:stab}). The hollow marker restricts the tree's top-10 sets to features with non-zero importance; for all other cases the two variants coincide.}
+\caption{Explanation stability: mean pairwise agreement over the 45 pairs of draws, with bars of $\pm$1 exploratory jackknife SE (values from Table~\ref{tab:stab}). The hollow marker restricts the tree's top-10 sets to features with non-zero importance; for all other cases the two variants coincide.}
 \label{fig:stab}
 \end{figure}

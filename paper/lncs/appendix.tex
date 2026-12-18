@@ -4,9 +4,12 @@
  \includegraphics[scale=0.76,trim=0 0 834.1 0,clip]{#1}%
  \includegraphics[scale=0.76,trim=#2 0 #3 0,clip]{#1}}
 % Appendix of the LNCS version, assembled from the long version (paper/sections); numbers via \V and generated rows.
+% Line key for the reliability panels, whose saved files have no legend of their own.
+\definecolor{keylr}{HTML}{0072B2}\definecolor{keytree}{HTML}{D55E00}\definecolor{keyxgb}{HTML}{009E73}
+\newcommand{\keyline}[3]{\tikz[baseline=-0.6ex]\draw[#1,#2,line width=1pt](0,0)--(0.75,0);~#3}
+\newcommand{\relkey}{{\footnotesize\keyline{keylr}{solid}{LR}\qquad\keyline{keytree}{dashed}{Tree}\qquad\keyline{keyxgb}{dash dot}{XGBoost}}}
 \section*{Appendix}
 \addcontentsline{toc}{section}{Appendix}
-\setcounter{table}{8}
 
 \subsection*{A. Data Description}
 \begin{table}[H]
@@ -28,10 +31,9 @@ Size & 30{,}000 records; 25 columns (ID, 23 predictors, target) & One fixed stra
 Target & \feat{default payment next month}: 1 = default (6{,}636; 22.12\%), 0 = non-default (23{,}364) & Not a causal outcome definition \\
 Feature groups & Credit limit; demographics (\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE}, \feat{AGE}); repayment status (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}); bill amounts (\feat{BILL\_AMT1}--\feat{6}); previous payments (\feat{PAY\_AMT1}--\feat{6}) & Amounts in New Taiwan dollars; age in years \\
 Undocumented codes & \feat{PAY} $-2$ and $0$; \feat{EDUCATION} 0, 5, 6; \feat{MARRIAGE} 0 & Retained as observed categories; no meaning is assigned \\
-Duplicates & 56 extra rows repeat another row's predictors (35 also the label); 21 predictor profiles carry conflicting labels & Retained (distinct IDs); duplicates may span partitions \\
+Duplicates & 56 extra rows repeat another row's predictors (35 also the label); 21 predictor profiles carry conflicting labels & Retained (distinct IDs); 15 profiles occur in both training and test partitions \\
 Missing values & 0 missing cells & Audit of the entire file \\
-File integrity & Raw XLS SHA-256 \texttt{30c6be3a\ldots82700933} & Raw file kept outside the repository \\
-Source check & Dataset and variable information re-checked 2026-12-16 & UCI landing page date differs from the 2009 citation year \\
+Source file & Raw XLS, SHA-256 \texttt{30c6be3a\ldots82700933} & Not redistributed with the code \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -73,11 +75,11 @@ Six \feat{PAY} variables & Codes $-2$ and $0$ retained without interpretation; o
 Unseen categories & Mapped to an all-zero group; counts, rates and codes reported & Categories learned on training data only \\
 Numeric variables & Negative bills and extremes retained; standardised; no clipping, deletion or imputation & Training sample, unweighted \\
 Sample weights & Uniform (primary) or class-balanced (supplementary), passed to the estimator's fit; balanced weights $w_i=N/(2N_{c(i)})$ sum to $N$; no second class weighting & Computed from the fitting labels only \\
-Class imbalance & Retained; no SMOTE; stratified bootstrap of the training pool & Pool of 17{,}872 clients, B128 excluded \\
+Class imbalance & Retained; no SMOTE; stratified bootstrap of the training pool & Pool of 17{,}872 clients, background clients excluded \\
 Hyper-parameter selection & Six configurations chosen once from stored train-pool cross-validation; no new tuning & Train-pool cross-validation only \\
 Calibration & Platt and isotonic fitted separately for every base model & Fixed 3{,}000-client calibration partition; no test use \\
 Duplicates & 56 extra predictor-duplicate rows and 21 mixed-label groups retained; cross-partition overlap remains & No test-driven deletion \\
-SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128 and E512; uniform raw models only \\
+SHAP units & One-hot columns masked jointly as 23 original features & Fixed sets of 128 background and 512 explained clients; uniformly weighted raw models only \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -89,21 +91,24 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128
 
 \paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each preprocessor and base model is refitted on it. Both calibrators are then fitted separately to that model's predictions and labels on the fixed 3,000-client calibration partition. Draws overlap, so the ten fits are not independent replications.
 
-\paragraph{Training variability and test-sample uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \cite{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. For fixed bins, Jensen's inequality implies that the conditional bootstrap expectation of ECE is at least its observed value. This does not establish the position of any bootstrap draw or percentile, or the direction of bias relative to population miscalibration. Paired contrasts have their own percentile intervals, with no guarantee that ECE bias cancels between the two arms or that nominal coverage holds. We report the observed percentile anomaly without adjustment (specifically for the isotonic Tree, whose mean ECE of \V{uniform/tree/isotonic/ece:mean} lies below the interval \V{uniform/tree/isotonic/ece:lo}--\V{uniform/tree/isotonic/ece:hi}).
+\paragraph{Training variability and test-sample uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \cite{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. For fixed bins, Jensen's inequality implies that the conditional bootstrap expectation of ECE is at least its observed value. This does not establish the position of any bootstrap draw or percentile, or the direction of bias relative to population miscalibration. Paired contrasts have their own percentile intervals, with no guarantee that ECE bias cancels between the two arms or that nominal coverage holds. The effect is most visible for small ECE values. The raw XGBoost estimate, for example, lies close to the lower end of its interval, and the estimate for the isotonic tree lies below it, the only such case among the 72 point estimates. For the raw class-balanced models, whose ECE is large, the estimates lie near the middle. We report all intervals without adjustment.
 
-\paragraph{Dependent seed pairs and exploratory jackknife.} With ten draws there are 45 pairs per model. Pairs share draws, so they are dependent and must not be treated as 45 independent observations. We report the mean over pairs and, as an exploratory indicator only, a leave-one-seed-out jackknife standard error: with $\bar U_{-i}$ the mean over the 36 pairs that exclude draw $i$ and $\bar U_{\cdot}$ their average,
+\paragraph{Sensitivity of the SHAP settings.} The numbers of background clients, explained clients and permutations were fixed after a development check on one training draw (seed 2101). It used earlier model settings (LR $C=1$, tree leaf size 20, XGBoost depth 2, and numeric repayment codes), so it indicates the size of the effects rather than measuring them for the final models. Increasing the permutations from 5 to 10 left the rankings almost unchanged, with a Spearman correlation of at least 0.998 and identical top-5 and top-10 sets for every model. The background set mattered more: increasing it from 32 to 128 clients gave correlations of 0.948--0.951 for LR, 0.985--0.989 for the tree and 0.980 for XGBoost.
+
+\paragraph{Dependent pairs of draws and exploratory jackknife.} With ten draws there are 45 pairs per model. Pairs share draws, so they are dependent and must not be treated as 45 independent observations. We report the mean over pairs and, as an exploratory indicator only, a leave-one-draw-out jackknife standard error: with $\bar U_{-i}$ the mean over the 36 pairs that exclude draw $i$ and $\bar U_{\cdot}$ their average,
 \begin{equation}
 \mathrm{SE}_{\mathrm{jk}}=\sqrt{\tfrac{R-1}{R}\sum_{i=1}^{R}\bigl(\bar U_{-i}-\bar U_{\cdot}\bigr)^2},\qquad R=10 .
 \end{equation}
+For the difference between two models, $\bar U_{-i}$ is replaced by the difference of their leave-one-out means, which uses the same draws on both sides.
 
-\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored in the authorised main run, after the fitted model package had been checked and accepted, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was reviewed and applied before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
+\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored only in the main run, after all models had been fitted and checked, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was made before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
 
-\paragraph{Reproducibility.} The main run \texttt{main-v06-20261216-r01} produced 1{,}080{,}000 prediction rows. The environment is Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2~\cite{pedregosa2011}, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads; the measured-source commit is \texttt{8abc721} and the evidence commit is \texttt{1fc7077}. After the run, an independent verifier re-read the saved run outputs and passed 5{,}187 assertions. The archived evidence consists of hash-checked aggregate tables (metrics, intervals, contrasts, importance and stability), the rendered figures and the verification records; the fitted models, per-client predictions and per-seed SHAP arrays of the main run are no longer available. Because signed per-client attributions are needed for Fig.~\ref{fig:shap-summary}, its panels and the full 23-feature panels (Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb}) were regenerated for draw 2101 under the locked configuration (three base-model fits and three SHAP runs with the same $B$ and $E$; no cross-validation, calibration or test scoring). These panels are illustrative: all reported numbers come from the main run, and per-client equality with the main-run attributions cannot be checked. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
+\paragraph{Reproducibility.} All reported numbers come from one main run. The split, training draws, background and explained sets, model settings and SHAP settings are determined by the seeds and values given above, so the run can be repeated from the public dataset and the source code. The environment was Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2~\cite{pedregosa2011}, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads; the source code is at commit \texttt{8abc721} and the archived results are at commit \texttt{1fc7077}. After the run, a separate verification script written for this project re-read the saved outputs, and all its checks passed. The archive consists of hash-checked aggregate tables (metrics, intervals, contrasts, importance and stability), the rendered figures and the verification records. The fitted models, per-client predictions and per-seed SHAP arrays of the main run are no longer available, so analyses that need them, such as other ECE binnings, would require repeating the run. Because signed per-client attributions are needed for Fig.~\ref{fig:shap-summary}, its panels and the full 23-feature panels (Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb}) were regenerated for draw 2101 under the locked configuration (three base-model fits and three SHAP runs with the same $B$ and $E$; no cross-validation, calibration or test scoring). These panels are illustrative, and their equality with the per-client attributions of the main run cannot be checked. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
 
 \subsection*{D. Paired Contrasts and Full SHAP Importance}
-The tables and figures in this part refer to the primary uniform branch.
+The tables and figures in this part refer to the uniform weights. Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal} give the paired test-set contrasts, and Table~\ref{tab:stab-diff} the paired differences in explanation stability.
 \begin{table}[H]
-\caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional customer-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
+\caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional client-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
 \label{tab:contrast-models}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -119,13 +124,27 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 
 \begin{table}[H]
 \centering\scriptsize
-\caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (primary uniform branch). Layout as in Table~\ref{tab:contrast-models}.}
+\caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (uniform weights). Layout as in Table~\ref{tab:contrast-models}.}
 \label{tab:contrast-cal}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
 \toprule
 Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \midrule
 \rows{../generated/contrast-cal-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Paired differences in explanation stability between models: difference in mean agreement, with the leave-one-draw-out jackknife SE of the difference in parentheses. The SEs are exploratory, because the 45 pairs of draws are dependent. Measures as in Table~\ref{tab:stab}; the positive top-5 differences equal the fixed ones.}
+\label{tab:stab-diff}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Difference & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-10\\fixed} & \shortstack{Top-10\\positive} \\
+\midrule
+\rows{../generated/stability-diff-rows.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -139,19 +158,20 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 
 \begin{figure}[htbp]
 \centering
+\relkey\\[4pt]
 \relpanel{figures/figure3.pdf}{308.5}{279}\\[4pt]
 \relpanel{figures/figure3.pdf}{587.6}{0}
-\caption{Reliability diagrams after Platt scaling (top) and isotonic regression (bottom) for the uniformly weighted models; layout as in Fig.~\ref{fig:rel}. Blue solid lines: LR; orange dashed lines: Tree; green dash-dotted lines: XGBoost.}
+\caption{Reliability diagrams after Platt scaling (top) and isotonic regression (bottom) for the uniformly weighted models; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:rel-cal}
 \end{figure}
 
 \clearpage
 \subsection*{E. Supplementary Class-Balanced Branch}
 Figures~\ref{fig:S1-roc}--\ref{fig:S1-pr} give ROC and precision--recall curves; Figs.~\ref{fig:S2-raw}--\ref{fig:S2-cal} give raw, Platt and isotonic reliability diagrams.
-The tables and figures below report the supplementary class-balanced branch (RQ1/RQ2 only). Hyperparameters were selected separately by weighting and happened to coincide. Separate fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
+Tables~\ref{tab:S1} and~\ref{tab:S2} give the metrics for class-balanced weights (RQ1 and RQ2 only), Table~\ref{tab:S-contrast} the effect of calibration, and Table~\ref{tab:S-weight} the differences from uniform weights. Hyperparameters were selected separately for each weighting, and the selected values coincide. The fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
 
 \begin{table}[H]
-\caption{Supplementary: predictive performance, class-balanced branch. Layout as in Table~\ref{tab:perf}.}
+\caption{Supplementary: predictive performance, class-balanced weights. Layout as in Table~\ref{tab:perf}.}
 \label{tab:S1}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -165,7 +185,7 @@ Model & Variant & ROC-AUC mean (SD) & ROC-AUC 95\% CI & AP mean (SD) & AP 95\% C
 \end{table}
 
 \begin{table}[H]
-\caption{Supplementary: probability calibration, class-balanced branch. Layout as in Table~\ref{tab:cal}.}
+\caption{Supplementary: probability calibration, class-balanced weights. Layout as in Table~\ref{tab:cal}.}
 \label{tab:S2}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -179,7 +199,7 @@ Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI 
 \end{table}
 
 \begin{table}[H]
-\caption{Supplementary: calibrator minus raw contrasts within the class-balanced branch. Layout as in Table~\ref{tab:contrast-models}.}
+\caption{Supplementary: calibrator minus raw contrasts for the models with class-balanced weights. Layout as in Table~\ref{tab:contrast-models}.}
 \label{tab:S-contrast}
 \centering\scriptsize\setlength{\tabcolsep}{1pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
@@ -208,7 +228,7 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel1.pdf}
-\caption{ROC curves for the models fitted with class-balanced weights (supplementary branch); layout as in Fig.~\ref{fig:roc}. The calibration and test partitions keep the natural default rate.}
+\caption{ROC curves for the models fitted with class-balanced weights (supplementary analysis); layout as in Fig.~\ref{fig:roc}. The calibration and test partitions keep the natural default rate.}
 \label{fig:S1}
 \label{fig:S1-roc}
 \end{figure}
@@ -228,6 +248,7 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \end{figure}
 \begin{figure}[htbp]
 \centering
+\relkey\\[4pt]
 \relpanel{figures/figureS2.pdf}{308.5}{279}\\[4pt]
 \relpanel{figures/figureS2.pdf}{587.6}{0}
 \caption{Reliability diagrams after Platt scaling (top) and isotonic regression (bottom) for the class-balanced models; lines as in Fig.~\ref{fig:rel-cal}.}
@@ -245,7 +266,7 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.80\textwidth]{figures/shap-full-lr.png}
-\caption{LR: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
+\caption{LR: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). In the variable names, the suffixes 1--6 run from September back to April 2005, and \feat{PAY\_0} is the September repayment status. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-summary-large}
 \label{fig:shap-large-lr}
 \end{figure}
@@ -253,13 +274,13 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.84\textwidth]{figures/shap-full-tree.png}
-\caption{Tree: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
+\caption{Tree: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). In the variable names, the suffixes 1--6 run from September back to April 2005, and \feat{PAY\_0} is the September repayment status. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-large-tree}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.84\textwidth]{figures/shap-full-xgb.png}
-\caption{XGBoost: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
+\caption{XGBoost: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). In the variable names, the suffixes 1--6 run from September back to April 2005, and \feat{PAY\_0} is the September repayment status. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-large-xgb}
 \end{figure}

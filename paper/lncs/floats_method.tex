@@ -31,9 +31,9 @@ Component & Handling & Fit scope \\
 Categorical and \feat{PAY} & \feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE} and six \feat{PAY} variables one-hot; undocumented levels kept; unseen levels map to zero & Training sample of each stage \\
 Numeric variables & Standardised; no clipping, deletion or imputation & Training sample, unweighted \\
 Sample weights & Uniform (primary) or class-balanced (supplementary), passed to the estimator's fit & Fitting labels only \\
-Imbalance and sampling & Prevalence retained, no SMOTE; stratified bootstrap of the training pool & Pool of 17{,}872 (B128 excluded) \\
+Imbalance and sampling & Prevalence retained, no SMOTE; stratified bootstrap of the training pool & Pool of 17{,}872 clients \\
 Calibration & Platt and isotonic per base model & Calibration partition only \\
-SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128 and E512 \\
+SHAP units & One-hot columns masked jointly as 23 original features & Fixed sets of 128 background and 512 explained clients \\
 \bottomrule
 \end{tabularx}
 \end{table}

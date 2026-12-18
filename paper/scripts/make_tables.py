@@ -8,6 +8,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 
 EVID = Path('results/evidence/main-v06-20261216')
@@ -19,6 +20,7 @@ VARIANTS = ('raw', 'platt', 'isotonic')
 VNAME = dict(raw='Raw', platt='Platt', isotonic='Isotonic')
 METRICS = ('roc_auc', 'average_precision', 'brier', 'ece')
 MEASURES = ('spearman', 'jaccard_5', 'jaccard_positive_5', 'jaccard_10', 'jaccard_positive_10')
+PAIRS = (('xgb', 'lr'), ('xgb', 'tree'), ('lr', 'tree'))
 
 
 def read(path, expected):
@@ -57,6 +59,39 @@ def load():
     return d
 
 
+def jackknife(leave):
+    centre = sum(leave) / len(leave)
+    return math.sqrt((len(leave) - 1) / len(leave) * sum((x - centre) ** 2 for x in leave))
+
+
+def stability_diffs(d):
+    """Paired leave-one-draw-out jackknife of between-model stability differences."""
+    idx = {(r['model'], r['measure']): r for r in d['table8.csv']}
+    leave = {k: json.loads(r['leave_means']) for k, r in idx.items()}
+    for k, values in leave.items():
+        if len(values) != 10 or abs(jackknife(values) - float(idx[k]['jackknife_se'])) > 1e-9:
+            raise ValueError(f'saved jackknife SE not reproduced: {k}')
+        if abs(sum(values) / 10 - float(idx[k]['mean'])) > 1e-9:
+            raise ValueError(f'leave-one-out means disagree with the saved mean: {k}')
+    out = {}
+    for a, b in PAIRS:
+        for k in MEASURES:
+            diff = [x - y for x, y in zip(leave[a, k], leave[b, k])]
+            out[a, b, k] = sum(diff) / 10, jackknife(diff)
+    return out
+
+
+def stability_diff_table(d):
+    diffs = stability_diffs(d)
+    if any(diffs[a, b, 'jaccard_5'] != diffs[a, b, 'jaccard_positive_5'] for a, b in PAIRS):
+        raise ValueError('top-5 variants differ; show both columns')
+    shown = [k for k in MEASURES if k != 'jaccard_positive_5']
+    return '\n'.join(
+        ' & '.join([f'{NAME[a]} $-$ {NAME[b]}'] + [f'{sgn(diffs[a, b, k][0])} ({f4(diffs[a, b, k][1])})'
+                                                  for k in shown]) + r' \\'
+        for a, b in PAIRS)
+
+
 def macros(d):
     out = []
     put = lambda k, v: out.append(f'\\expandafter\\def\\csname v:{k}\\endcsname{{{v}}}')
@@ -76,6 +111,8 @@ def macros(d):
     for r in d['table7.csv']:
         put(f"f/{r['model']}/{r['feature']}:mean", f4(r['mean']))
         put(f"f/{r['model']}/{r['feature']}:rank", r['rank'])
+    for (a, b, k), (diff, se) in stability_diffs(d).items():
+        put(f'sd/{a}-{b}/{k}:d', sgn(diff)); put(f'sd/{a}-{b}/{k}:se', f4(se))
     return out
 
 
@@ -176,6 +213,7 @@ def main():
         'weight-deltas-rows.tex': weight_table(d),
         'table7-rows.tex': table7(d),
         'table8-rows.tex': table8(d),
+        'stability-diff-rows.tex': stability_diff_table(d),
     }
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():

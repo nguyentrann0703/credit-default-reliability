@@ -34,7 +34,9 @@ def checked_rows(name):
 
 
 def stability(output):
-    mean = {(r['model'], r['measure']): float(r['mean']) for r in checked_rows('table8.csv')}
+    rows = {(r['model'], r['measure']): r for r in checked_rows('table8.csv')}
+    mean = {k: float(r['mean']) for k, r in rows.items()}
+    se = {k: float(r['jackknife_se']) for k, r in rows.items()}
     # The positive variant differs from the fixed one only for the tree at k=10,
     # so it gets one hollow marker instead of two duplicate rows.
     differs = [(m, k) for m in MODELS for k in (5, 10)
@@ -42,15 +44,18 @@ def stability(output):
     if differs != [('tree', 10)]:
         raise ValueError('Unexpected positive-variant differences')
     measures = ('spearman', 'jaccard_5', 'jaccard_10')
-    fig, ax = plt.subplots(figsize=(4.8, 1.75), layout='constrained')
-    for (model, (name, color)), marker in zip(MODELS.items(), 'os^'):
-        ax.scatter([mean[model, k] for k in measures], range(3), s=34,
-                   color=color, marker=marker, label=name, zorder=3)
-    ax.scatter(mean['tree', 'jaccard_positive_10'], 2, s=34, marker='s', zorder=3,
-               facecolors='none', edgecolors=MODELS['tree'][1], label='Tree, positive only')
+    fig, ax = plt.subplots(figsize=(4.8, 2.1), layout='constrained')
+    style = {'linestyle': 'none', 'markersize': 5.5, 'elinewidth': .9, 'capsize': 2, 'zorder': 3}
+    for (model, (name, color)), marker, shift in zip(MODELS.items(), 'os^', (-.2, 0, .2)):
+        ax.errorbar([mean[model, k] for k in measures], [i + shift for i in range(3)],
+                    xerr=[se[model, k] for k in measures],
+                    color=color, marker=marker, label=name, **style)
+    key = 'tree', 'jaccard_positive_10'
+    ax.errorbar(mean[key], 2.32, xerr=se[key], marker='s', color=MODELS['tree'][1],
+                markerfacecolor='white', label='Tree, positive only', **style)
     ax.set_yticks(range(3), ['Spearman', 'Top-5 Jaccard', 'Top-10 Jaccard'])
-    ax.set_ylim(2.5, -.5)
-    ax.set(xlim=(.4, .9), xlabel='Mean agreement over 45 seed pairs')
+    ax.set_ylim(2.55, -.45)
+    ax.set(xlim=(.3, .95), xlabel='Mean agreement over 45 pairs of draws')
     ax.grid(alpha=.25)
     fig.legend(loc='outside upper center', ncols=4, frameon=False,
                handletextpad=.2, columnspacing=1.2)
