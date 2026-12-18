@@ -582,3 +582,4 @@ Kiểm: `make_tables.py` tái tạo các bảng cũ không đổi số; SE jackk
 - Đọc toàn văn Chen et al. (2024), đọc lại toàn văn Lin & Wang (2025), Vakrani et al. (2026), Bulut & Arslan (2024) và Hlongwane et al. (2024); kiểm phát biểu về hiệu chuẩn của Ballegeer et al. (2025). Các ô "not checked" đã được điền; phạm vi đọc ghi trong `docs/related_work_matrix.csv`.
 - Thêm Yeh & Lien (2009) và Bequé et al. (2017). Đã đọc toàn văn cả hai (chủ sở hữu cung cấp PDF) và bổ sung vào Related Work, các bảng so sánh và §4.5. Yeh & Lien báo cáo 25.000 khách hàng, còn tệp UCI có 30.000; cây của họ xếp hạng tốt hơn LR, ngược với kết quả của nhóm.
 - Bản ẩn danh không còn in mã commit.
+- Không tìm thấy bản đầy đủ của tóm tắt hội nghị KU Leuven (Sepúlveda et al., 2025). Phát hiện thêm Mofokeng et al. (2026), đăng 08/12/2026. Cả hai mới đọc tóm tắt và được trích đúng mức đó; cần toàn văn Mofokeng trước khi nộp.
