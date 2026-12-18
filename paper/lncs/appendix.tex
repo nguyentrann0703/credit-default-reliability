@@ -39,16 +39,16 @@ Source file & Raw XLS, SHA-256 \texttt{30c6be3a\ldots82700933} & Not redistribut
 \end{table}
 
 \subsection*{B. Expanded Related-Work Comparison and Preprocessing Summary}
-Table~\ref{tab:related-full} gives an expanded comparison of the selected credit-scoring studies with read scope. Table~\ref{tab:prep-full} gives the full preprocessing summary.
+Table~\ref{tab:related-full} gives an expanded comparison of the selected credit-scoring studies. Table~\ref{tab:prep-full} gives the full preprocessing summary.
 \begin{sidewaystable}
-\caption{Comparative summary of related studies. ``Not reported in inspected sections'' does not imply absence from the whole paper. Numerical results are not comparable across studies because data, splits, features and metric definitions differ.}\label{tab:related-full}
+\caption{Comparative summary of related studies. ``Not reported in inspected sections'' does not imply absence from the whole paper; $^{*}$: abstract only. Numerical results are not comparable across studies because data, splits, features and metric definitions differ.}\label{tab:related-full}
 \scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textheight}{@{}l>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Study & Data & Models & Metrics & Calibration & Explanation / stability \\
 \midrule
 Ayari et al.~\cite{ayari2026} & Review of 2018--2024 publications & Credit-scoring ML families (review) & Extraction includes AUC, accuracy, F1 & Not extracted & Not extracted \\
-Yeh and Lien~\cite{yeh2009} & Taiwan, 25,000 clients (source paper of the data) & Six, including LR, tree and neural network & Error rate; lift area ratio; regression on predicted probability & Probability accuracy assessed; no post-hoc calibration & None \\
+Yeh and Lien~\cite{yeh2009} & Taiwan, 25,000 clients (source paper; UCI file has 30,000) & Six, including LR, tree and neural network & Error rate; lift area ratio; regression on predicted probability & Probability accuracy assessed; no post-hoc calibration & None \\
 Bequ\'e et al.~\cite{beque2017} & Eight credit data sets, not Taiwan; 60/40 split & MLP; RF; LR; two ensembles & AUC, Brier, log loss & Six, incl. Platt and isotonic & None \\
 Bussmann et al.~\cite{bussmann2021} & European SMEs, 15,045 firms, 10.9\% defaults; 80/20 random split & XGBoost; LR comparator & ROC comparison & Not reported in inspected sections & Shapley contributions with similarity networks across clients; not repeated-training global ranks \\
 Vakrani et al.~\cite{vakrani2026} & UCI German, 1,000 cases; stratified 70/30, 10-fold CV described & LR; DT; XGBoost; MLP & Accuracy, precision, recall, F1, ROC-AUC & Not assessed & SHAP for XGBoost; stress evaluates predictive AUC only; SHAP stability not assessed \\
@@ -58,6 +58,8 @@ Mallireddy et al.~\cite{mallireddy2026} & UCI Taiwan; engineered / WoE variables
 Lin and Wang~\cite{lin2025} & UCI Taiwan, 30,000 clients; 79 encoded features; 80/20 & XGBoost, fixed depth 5, rate 0.1, 100 rounds & AUC; KS; confusion-derived metrics & Not assessed & TreeExplainer; global mean absolute SHAP on encoded features; Kendall's $W$ over 100 random seeds: 0.98 (all), 0.93 (top five), 0.34 (six most variable) \\
 Chen et al.~\cite{chen2024} & UK residential mortgages 2016--2020; South German credit; UCI Taiwan & XGBoost; random forest & H-measure & Not assessed & Local LIME / SHAP; rank agreement and CoV over 100 resampled training sets at 12 default rates (1--50\%) \\
 Ballegeer et al.~\cite{ballegeer2025} & Four public credit data sets; nested $5\times5$ CV; fixed 300-instance test set for stability & Logit, boosting, forest, network; cost-sensitive counterparts & AUC, AP, Brier, cost savings & Not applied, as stated by the authors & Local LIME / SHAP; CoV and rank agreement over 25 resamples at 8 default rates \\
+Mofokeng et al.~\cite{mofokeng2026}$^{*}$ & Three credit data sets & Five classifiers & Predictive performance & Not mentioned in abstract & SHAP / LIME; repeated-run consistency, input perturbation, similar applicants \\
+Sep\'ulveda et al.~\cite{sepulveda2025crc}$^{*}$ & Synthetic and real credit data & Not stated in abstract & Not stated in abstract & Not mentioned in abstract & SHAP; global and local stability under data perturbation \\
 \bottomrule
 \end{tabularx}
 \end{sidewaystable}
@@ -90,7 +92,7 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed sets
 \subsection*{C. Extended Methodology}
 \paragraph{Partitions and their roles.} A fixed stratified split (random seed 271828; row order of the original file preserved) divides the 30{,}000 clients into four partitions that are identical for all models and seeds. \emph{Train} (18{,}000) is used for cross-validated configuration choice and for drawing training samples. A \emph{SHAP background set} B of 128 clients is reserved from Train (nested stratified draws, seeds 271833 and 271933) and removed, leaving a \emph{training pool} of 17{,}872 clients; B is therefore never used to fit a model. \emph{Calibration} (3{,}000) is used only to fit the calibrators. \emph{Development set} (3{,}000) was used for development checks, including the sensitivity checks that fixed the SHAP settings, and supplies the \emph{explained set} E of 512 clients (seeds 271834 and 271934). \emph{Test} (6{,}000) is used only for the final evaluation of discrimination and calibration. The realised proportions are 60/10/10/20, separating model hyperparameter selection, calibration, development checks and final evaluation.
 
-\paragraph{Hyper-parameter selection.} Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but selection was separate and the pipelines are fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Earlier development used other encodings of the repayment-status variables; those results are not part of the reported experiment.
+\paragraph{Hyper-parameter selection.} Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but selection was separate and the pipelines are fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Earlier development used other encodings of the repayment-status variables; Table~\ref{tab:encoding} gives their cross-validated AUC, and they are not part of the main experiment.
 
 \paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each preprocessor and base model is refitted on it. Both calibrators are then fitted separately to that model's predictions and labels on the fixed 3,000-client calibration partition. Draws overlap, so the ten fits are not independent replications.
 
@@ -102,14 +104,14 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed sets
 \begin{equation}
 \mathrm{SE}_{\mathrm{jk}}=\sqrt{\tfrac{R-1}{R}\sum_{i=1}^{R}\bigl(\bar U_{-i}-\bar U_{\cdot}\bigr)^2},\qquad R=10 .
 \end{equation}
-For the difference between two models, $\bar U_{-i}$ is replaced by the difference of their leave-one-out means, which uses the same draws on both sides.
+For the difference between two models, $\bar U_{-i}$ is replaced by the difference of their leave-one-out means, which uses the same draws on both sides. This comparison between models was added after the test partition had been scored; it uses only the saved leave-one-out means and changes no earlier result.
 
-\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored only in the main run, after all models had been fitted and checked, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was made before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
+\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored only in the main run, after all models had been fitted and checked, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Two summaries were added afterwards from saved aggregates: the jackknife SEs of stability differences and the basic bootstrap intervals in Table~\ref{tab:ece-interval}. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was made before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
 
 \paragraph{Reproducibility.} All reported numbers come from one main run. The split, training draws, background and explained sets, model settings and SHAP settings are determined by the seeds and values given above, so the run can be repeated from the public dataset and the source code. The environment was Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2~\cite{pedregosa2011}, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads; \ifanonymous the source code and archived results are versioned (identifiers withheld for review).\else the source code is at commit \texttt{8abc721} and the archived results are at commit \texttt{1fc7077}.\fi{} After the run, a separate verification script written for this project re-read the saved outputs, and all its checks passed. The archive consists of hash-checked aggregate tables (metrics, intervals, contrasts, importance and stability), the rendered figures and the verification records. The fitted models, per-client predictions and per-seed SHAP arrays of the main run are no longer available, so analyses that need them, such as other ECE binnings, would require repeating the run. Because signed per-client attributions are needed for Fig.~\ref{fig:shap-summary}, its panels and the full 23-feature panels (Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb}) were regenerated for draw 2101 under the locked configuration (three base-model fits and three SHAP runs with the same $B$ and $E$; no cross-validation, calibration or test scoring). These panels are illustrative, and their equality with the per-client attributions of the main run cannot be checked. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
 
 \subsection*{D. Paired Contrasts and Full SHAP Importance}
-The tables and figures in this part refer to the uniform weights. Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal} give the paired test-set contrasts, and Table~\ref{tab:stab-diff} the paired differences in explanation stability.
+The tables and figures in this part refer to the uniform weights. Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal} give the paired test-set contrasts, Table~\ref{tab:ece-interval} a check of the ECE intervals, Table~\ref{tab:stab-diff} the paired differences in explanation stability, and Table~\ref{tab:encoding} the effect of the repayment-code encoding in cross-validation.
 \begin{table}[H]
 \caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional client-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
 \label{tab:contrast-models}
@@ -139,7 +141,20 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \end{table}
 
 \begin{table}[H]
-\caption{Paired differences in explanation stability between models: difference in mean agreement, with the leave-one-draw-out jackknife SE of the difference in parentheses. The SEs are exploratory, because the 45 pairs of draws are dependent. Measures as in Table~\ref{tab:stab}; the positive top-5 differences equal the fixed ones.}
+\caption{Sensitivity of the ECE contrasts to the interval method (uniform weights). The percentile intervals are those of Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal}; the basic bootstrap intervals use the same percentiles, reflected around the estimate. The comparison was added after the test results were known, and neither method guarantees coverage for binned ECE.}
+\label{tab:ece-interval}
+\centering\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & $\Delta$ECE & Percentile 95\% & Basic 95\% \\
+\midrule
+\rows{../generated/ece-interval-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Paired differences in explanation stability between models: difference in mean agreement, with the leave-one-draw-out jackknife SE of the difference in parentheses. The SEs are exploratory, because the 45 pairs of draws are dependent. The comparison was added after the main run, from its saved leave-one-out means. Measures as in Table~\ref{tab:stab}; the positive top-5 differences equal the fixed ones.}
 \label{tab:stab-diff}
 \centering\scriptsize
 \setlength{\tabcolsep}{2pt}
@@ -148,6 +163,19 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 Difference & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-10\\fixed} & \shortstack{Top-10\\positive} \\
 \midrule
 \rows{../generated/stability-diff-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\caption{Encoding of the six repayment-status variables and model order: mean ROC-AUC in five-fold cross-validation on the training pool, uniform weights, for the configuration with the highest AUC in each cell. \emph{Numeric} standardises the codes; \emph{hybrid} standardises the positive delays and adds indicators for codes $-2$, $-1$ and $0$. The last column counts the folds in which LR exceeds the tree. Exploratory results obtained before the main run; no test data are involved.}
+\label{tab:encoding}
+\centering\scriptsize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Encoding & LR & Tree & XGBoost & LR $-$ Tree & LR higher \\
+\midrule
+\rows{../generated/encoding-rows.tex}
 \bottomrule
 \end{tabular}
 \end{table}

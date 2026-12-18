@@ -8,7 +8,7 @@ Working draft of the English paper for the DSAI study. The structure follows the
 |---|---|
 | `main.tex` | Preamble, title block (authors and affiliation), section includes |
 | `sections/*.tex` | Abstract, §1–§5, declarations (TODO), appendix and supplementary floats |
-| `sections/floats_results.tex` | Tables 5–8, contrast tables, Figures 2–5 and the importance figure |
+| `sections/floats_results_*.tex` | Result tables and figures, one file per results subsection |
 | `references.bib` | Works from `docs/prereport/v06/source-log.csv`; read scope is in `docs/related_work_matrix.csv` |
 | `generated/` | Table rows and `\V{...}` number macros produced by `scripts/make_tables.py` (do not edit by hand) |
 | `figures/` | English, presentation-only re-renders produced by `scripts/render_figures.py` |

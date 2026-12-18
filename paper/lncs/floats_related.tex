@@ -1,6 +1,6 @@
 % Table 1 (condensed). The full matrix with read scope is in Appendix B (Table~\ref{tab:related-full}).
 \begin{table}[tbp]
-\caption{Related credit-scoring studies compared on the three evaluation dimensions (expanded version in \app{B}). ``None'': not part of the study; ``n.r.'': not reported in the parts we read.}
+\caption{Related credit-scoring studies compared on the three evaluation dimensions (expanded version in \app{B}). ``None'': not part of the study; ``n.r.'': not reported in the parts we read; $^{*}$: abstract only.}
 \label{tab:related}
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -19,6 +19,8 @@ Chen et al.~\cite{chen2024} & UK mortgages, South German, Taiwan & H-measure; no
 Ballegeer et al.~\cite{ballegeer2025} & Four public credit datasets & AUC, AP, Brier, cost; calibration not applied & Local LIME/SHAP; stability under changed default rates \\
 Lin and Wang~\cite{lin2025} & UCI Taiwan, 79 encoded features & AUC, KS; no calibration & Global SHAP; Kendall's $W$ over 100 XGBoost seeds \\
 Mallireddy et al.~\cite{mallireddy2026} & UCI Taiwan, WoE features & AUC, KS, Brier, PSI; Platt and isotonic & TreeExplainer; SHAP ranks under stress shift \\
+Mofokeng et al.~\cite{mofokeng2026}$^{*}$ & Three credit datasets & Predictive performance; calibration not mentioned & SHAP/LIME; repeated runs, input perturbation, similar applicants \\
+Sep\'ulveda et al.~\cite{sepulveda2025crc}$^{*}$ & Synthetic and real credit data & Calibration not mentioned & SHAP; global and local stability under data perturbation \\
 \midrule
 This study & UCI Taiwan, 23 original features & ROC-AUC, AP, Brier, ECE; Platt and isotonic on a separate partition & Permutation SHAP on fixed background and explained sets; ten controlled training draws \\
 \bottomrule

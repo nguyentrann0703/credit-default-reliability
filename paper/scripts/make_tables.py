@@ -13,7 +13,10 @@ from pathlib import Path
 
 EVID = Path('results/evidence/main-v06-20261216')
 PRE = Path('docs/prereport/v06')
-PINNED = {PRE / 'contrasts.csv': '74904b4b772517c85d124f74fd35463427eb9f1ff0ff296b2b842f0999f99b6b'}
+CV = Path('results/evidence/pipeline-v04-20261214')
+PINNED = {PRE / 'contrasts.csv': '74904b4b772517c85d124f74fd35463427eb9f1ff0ff296b2b842f0999f99b6b',
+          CV / 'cv-candidates.json': 'aedd248cf688036d2c185355a364960d1426e7329dbec4bcab83dc0200cef639',
+          CV / 'cv-fold-scores.csv': 'f76256e3a6103bfad0b3acaaae37e85c36bf279a777154d28cef89efb53157ef'}
 MODELS = ('lr', 'tree', 'xgb')
 NAME = dict(lr='LR', tree='Tree', xgb='XGBoost')
 VARIANTS = ('raw', 'platt', 'isotonic')
@@ -27,7 +30,7 @@ def read(path, expected):
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError(f'SHA256 mismatch: {path}')
-    return list(csv.DictReader(io.StringIO(data.decode())))
+    return json.loads(data) if path.suffix == '.json' else list(csv.DictReader(io.StringIO(data.decode())))
 
 
 def f4(x):
@@ -56,6 +59,7 @@ def load():
              'stability-flags.csv')
     d = {n: read(EVID / n, art[n]) for n in names}
     d['contrasts'] = read(PRE / 'contrasts.csv', PINNED[PRE / 'contrasts.csv'])
+    d['cv'], d['folds'] = (read(CV / n, PINNED[CV / n]) for n in ('cv-candidates.json', 'cv-fold-scores.csv'))
     return d
 
 
@@ -90,6 +94,33 @@ def stability_diff_table(d):
         ' & '.join([f'{NAME[a]} $-$ {NAME[b]}'] + [f'{sgn(diffs[a, b, k][0])} ({f4(diffs[a, b, k][1])})'
                                                   for k in shown]) + r' \\'
         for a, b in PAIRS)
+
+
+def ece_interval_table(d, pairs):
+    """Post hoc: basic bootstrap interval (2 * estimate - percentiles) beside the percentile one."""
+    idx = {(r['left'], r['right']): r for r in d['contrasts'] if r['metric'] == 'ece'}
+    rows = []
+    for label, left, right in pairs:
+        delta, lo, hi = (float(idx[left, right][k]) for k in ('delta', 'low', 'high'))
+        rows.append(f'{label} & {sgn(delta)} & {ci(lo, hi)} & {ci(2 * delta - hi, 2 * delta - lo)} ' + r'\\')
+    return '\n'.join(rows)
+
+
+def encoding_table(d):
+    """Training-pool CV, uniform weights: best mean AUC per family and repayment-code encoding."""
+    rows = []
+    for pay, label in (('numeric', 'Numeric'), ('hybrid', 'Hybrid'), ('onehot', 'One-hot (used here)')):
+        best = {m: max((c for c in d['cv'] if (c['pay'], c['weight'], c['model']) == (pay, 'uniform', m)),
+                       key=lambda c: c['roc_auc']) for m in MODELS}
+        fold = {m: {r['fold']: float(r['roc_auc']) for r in d['folds']
+                    if r['model'] == m and int(r['candidate_index']) == best[m]['index']} for m in MODELS}
+        if any(len(v) != 5 or abs(sum(v.values()) / 5 - best[m]['roc_auc']) > 1e-9 for m, v in fold.items()):
+            raise ValueError(f'fold scores disagree with the saved CV mean: {pay}')
+        wins = sum(fold['lr'][k] > fold['tree'][k] for k in fold['lr'])
+        cells = [label] + [f4(best[m]['roc_auc']) for m in MODELS]
+        cells += [sgn(best['lr']['roc_auc'] - best['tree']['roc_auc']), f'{wins} of 5']
+        rows.append(' & '.join(cells) + r' \\')
+    return '\n'.join(rows)
 
 
 def macros(d):
@@ -214,6 +245,9 @@ def main():
         'table7-rows.tex': table7(d),
         'table8-rows.tex': table8(d),
         'stability-diff-rows.tex': stability_diff_table(d),
+        'ece-interval-rows.tex': ece_interval_table(d, [pair('uniform', a, b) for a, b in PAIRS]
+                                                    + [cal('uniform')[3]]),
+        'encoding-rows.tex': encoding_table(d),
     }
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():

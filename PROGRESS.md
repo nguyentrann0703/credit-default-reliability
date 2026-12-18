@@ -583,3 +583,12 @@ Kiểm: `make_tables.py` tái tạo các bảng cũ không đổi số; SE jackk
 - Thêm Yeh & Lien (2009) và Bequé et al. (2017). Đã đọc toàn văn cả hai (chủ sở hữu cung cấp PDF) và bổ sung vào Related Work, các bảng so sánh và §4.5. Yeh & Lien báo cáo 25.000 khách hàng, còn tệp UCI có 30.000; cây của họ xếp hạng tốt hơn LR, ngược với kết quả của nhóm.
 - Bản ẩn danh không còn in mã commit.
 - Không tìm thấy bản đầy đủ của tóm tắt hội nghị KU Leuven (Sepúlveda et al., 2025). Phát hiện thêm Mofokeng et al. (2026), đăng 08/12/2026. Cả hai mới đọc tóm tắt và được trích đúng mức đó; cần toàn văn Mofokeng trước khi nộp.
+
+Đợt ba cùng ngày: sửa theo lượt phản biện độc lập thứ hai (cả hai bản).
+
+- Sửa một phát biểu sai về quy trình: sai số chuẩn jackknife của hiệu độ ổn định được thêm ngày 18/12, sau khi đã chấm test. Bài nay ghi rõ điều này.
+- Thêm bảng CV train-pool theo cách mã hóa PAY (từ `pipeline-v04-20261214`, kiểm hash): với mã dạng số, cây có AUC cao hơn LR ở 5/5 fold; với one-hot thì ngược lại. Kết luận RQ1 nêu điều kiện one-hot.
+- RQ2 trả lời ở mức ước lượng điểm. Thêm bảng hậu nghiệm so khoảng percentile với khoảng basic cho hiệu ECE: riêng XGBoost − LR đổi kết luận theo phương pháp.
+- Bỏ phép so R² của Yeh & Lien; thu hẹp research gap; thêm hai công trình chỉ đọc tóm tắt vào các bảng so sánh. Hình và bảng kết quả của bản dài được đặt theo từng mục.
+
+Kiểm: `make_tables.py` không đổi số nào trong các tệp sinh cũ, hai bản build sạch, bảng thay đổi đã xem bằng ảnh.

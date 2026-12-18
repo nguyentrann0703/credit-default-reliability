@@ -39,7 +39,7 @@ Source file & Raw XLS, SHA-256 \texttt{30c6be3a\ldots82700933} & Not redistribut
 
 \subsection*{Supplementary Results: Uniform Weights}
 
-Paired contrasts underlying Sections~\ref{sec:res-perf} and~\ref{sec:res-cal}, the paired stability differences underlying Section~\ref{sec:res-stab}, and the full 23-feature importance profile underlying Section~\ref{sec:res-shap}.
+Paired contrasts underlying Sections~\ref{sec:res-perf} and~\ref{sec:res-cal}, the check of the ECE intervals, the paired stability differences underlying Section~\ref{sec:res-stab}, the effect of the repayment-code encoding in cross-validation, and the full 23-feature importance profile underlying Section~\ref{sec:res-shap}.
 
 \begin{table}[htbp]
 \caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional client-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
@@ -70,7 +70,20 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \end{table}
 
 \begin{table}[htbp]
-\caption{Paired differences in explanation stability between models: difference in mean agreement, with the leave-one-draw-out jackknife SE of the difference in parentheses. The SEs are exploratory, because the 45 pairs of draws are dependent. Measures as in Table~\ref{tab:stab}; the positive top-5 differences equal the fixed ones.}
+\caption{Sensitivity of the ECE contrasts to the interval method (uniform weights). The percentile intervals are those of Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal}; the basic bootstrap intervals use the same percentiles, reflected around the estimate. The comparison was added after the test results were known, and neither method guarantees coverage for binned ECE.}
+\label{tab:ece-interval}
+\centering\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & $\Delta$ECE & Percentile 95\% & Basic 95\% \\
+\midrule
+\rows{generated/ece-interval-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Paired differences in explanation stability between models: difference in mean agreement, with the leave-one-draw-out jackknife SE of the difference in parentheses. The SEs are exploratory, because the 45 pairs of draws are dependent. The comparison was added after the main run, from its saved leave-one-out means. Measures as in Table~\ref{tab:stab}; the positive top-5 differences equal the fixed ones.}
 \label{tab:stab-diff}
 \centering\scriptsize
 \setlength{\tabcolsep}{2pt}
@@ -79,6 +92,19 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 Difference & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-10\\fixed} & \shortstack{Top-10\\positive} \\
 \midrule
 \rows{generated/stability-diff-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Encoding of the six repayment-status variables and model order: mean ROC-AUC in five-fold cross-validation on the training pool, uniform weights, for the configuration with the highest AUC in each cell. \emph{Numeric} standardises the codes; \emph{hybrid} standardises the positive delays and adds indicators for codes $-2$, $-1$ and $0$. The last column counts the folds in which LR exceeds the tree. Exploratory results obtained before the main run; no test data are involved.}
+\label{tab:encoding}
+\centering\scriptsize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Encoding & LR & Tree & XGBoost & LR $-$ Tree & LR higher \\
+\midrule
+\rows{generated/encoding-rows.tex}
 \bottomrule
 \end{tabular}
 \end{table}
