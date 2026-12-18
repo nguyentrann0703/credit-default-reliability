@@ -2,7 +2,7 @@
 
 \subsection{Summary of Findings}\label{sec:conc-summary}
 
-We compared logistic regression (LR), a shallow decision tree and XGBoost on the UCI Default of Credit Card Clients data along three axes: discrimination, probability calibration and the stability of global SHAP explanations under controlled changes of the training sample. 
+We compared logistic regression (LR), a shallow decision tree and XGBoost on the UCI Default of Credit Card Clients data along three axes: discrimination, probability calibration and the stability of global SHAP explanations under controlled changes of the training sample.
 
 \emph{RQ1 (discrimination).} XGBoost has the highest raw ROC-AUC (\V{uniform/xgb/raw/roc_auc:mean}) and AP (\V{uniform/xgb/raw/average_precision:mean}), followed closely by LR (\V{uniform/lr/raw/roc_auc:mean} and \V{uniform/lr/raw/average_precision:mean}), and the tree is lowest (\V{uniform/tree/raw/roc_auc:mean} and \V{uniform/tree/raw/average_precision:mean}). The XGBoost--LR AUC difference (\V{uniform/xgb/raw-uniform/lr/raw/roc_auc:d}, interval \V{uniform/xgb/raw-uniform/lr/raw/roc_auc:ci}) is small in absolute terms and the corresponding AP interval includes zero, whereas both models exceed the tree by a clearly larger margin.
 

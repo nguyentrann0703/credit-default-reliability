@@ -576,3 +576,9 @@ Một lượt phản biện độc lập đề nghị major revision và không 
 - Bảng đánh số lại từ 1 (trước đây bắt đầu từ 2 theo dàn ý). Hình 5 có thanh sai số.
 
 Kiểm: `make_tables.py` tái tạo các bảng cũ không đổi số; SE jackknife từng mô hình tính lại khớp bảng đã lưu; hai bản build sạch. Không fit, dự đoán, hiệu chuẩn, SHAP hay bootstrap mới. Mô hình và dự đoán gốc vẫn không còn; việc chạy lại cấu hình đã khóa chờ chủ sở hữu và giảng viên quyết.
+
+Đợt hai cùng ngày: viết lại Related Work và phần so sánh ở §4.5.
+
+- Đọc toàn văn Chen et al. (2024), đọc lại toàn văn Lin & Wang (2025), Vakrani et al. (2026), Bulut & Arslan (2024) và Hlongwane et al. (2024); kiểm phát biểu về hiệu chuẩn của Ballegeer et al. (2025). Các ô "not checked" đã được điền; phạm vi đọc ghi trong `docs/related_work_matrix.csv`.
+- Thêm Yeh & Lien (2009) và Bequé et al. (2017). Chưa đọc được toàn văn hai bài này nên chỉ trích ở mức mô tả chính thức hoặc tóm tắt.
+- Bản ẩn danh không còn in mã commit.
