@@ -39,7 +39,7 @@ Predictor profiles with conflicting labels & 21 \\
 \end{tabular}
 \end{table}
 
-The audit identified several features that we retain rather than repair. Fifty-six extra rows repeat the predictor vector of another row under a different ID (35 of them also repeat the label), and 21 predictor profiles carry conflicting labels; distinct IDs do not establish that two records are the same customer, so no row is deleted. Some categorical codes are undocumented in the source (\feat{PAY\_*} values $-2$ and $0$, \feat{EDUCATION} values 0, 5 and 6, \feat{MARRIAGE} value 0); they are kept as observed and no meaning is assigned to them. Negative bill amounts and extreme values are also kept. Because duplicate profiles may fall in different partitions, a small amount of cross-partition overlap remains; this is a limitation (Section~\ref{sec:res-limits}), and no client is moved after seeing any score.
+The audit identified several features that we retain rather than repair. Fifty-six extra rows repeat the predictor vector of another row under a different ID (35 of them also repeat the label), and 21 predictor profiles carry conflicting labels; distinct IDs do not establish that two records are the same customer, so no row is deleted. Some categorical codes are undocumented in the source (\feat{PAY\_*} values $-2$ and $0$, \feat{EDUCATION} values 0, 5 and 6, \feat{MARRIAGE} value 0); they are kept as observed and no meaning is assigned to them. Negative bill amounts and extreme values are also kept. Because duplicate profiles may fall in different partitions, a small amount of cross-partition overlap remains; this is a limitation (Section~\ref{sec:conc-limits}), and no client is moved after seeing any score.
 
 \paragraph{Preprocessing.} Table~\ref{tab:prep} summarises the treatment. The same pipeline is used for all three model families: the identifier is excluded; \feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE} and all six repayment-status variables (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}) are one-hot encoded with levels learned from the fitting sample; categories unseen at fit time map to an all-zero group and are counted; the remaining numeric variables are standardised. There is no clipping, deletion, imputation or oversampling (SMOTE). Encoder and scaler are fitted on the training sample of the stage in question (a cross-validation fold-train sample or a bootstrap training draw), never on calibration, development or test clients, and preprocessing is always fitted without sample weights. Fitting preprocessing inside the training stage is the standard guard against leakage \citep{kaufman2012}.
 
@@ -127,7 +127,7 @@ With ten draws there are 45 pairs per model. Pairs share draws, so they are depe
 \begin{equation}
 \mathrm{SE}_{\mathrm{jk}}=\sqrt{\tfrac{R-1}{R}\sum_{i=1}^{R}\bigl(\bar U_{-i}-\bar U_{\cdot}\bigr)^2},\qquad R=10 .
 \end{equation}
-This is not a confidence interval; no interval for stability is claimed, and the quantity is conditional on the fixed B and E.
+It is conditional on the fixed B and E and is not a confidence interval.
 
 \subsection{Experimental Design and Evaluation Procedure}
 \label{sec:method-design}

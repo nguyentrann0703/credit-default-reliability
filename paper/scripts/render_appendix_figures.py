@@ -1,5 +1,6 @@
-"""Draw appendix figures from saved results only; nothing is fitted or explained.
+"""Draw figures from saved results only; nothing is fitted or explained.
 
+stability   Figure 5 from the hash-checked table8.csv
 importance  three-panel mean |SHAP| figure from the hash-checked table7.csv
 shap        full 23-feature summary plots from the saved draw-2101 arrays
             (--arrays, kept outside Git; needs the shap package for plotting)
@@ -24,12 +25,42 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def importance(output):
+def checked_rows(name):
     expected = json.loads((EVID / 'provenance.json').read_text())['artifacts_sha256']
-    if digest(EVID / 'table7.csv') != expected['table7.csv']:
-        raise ValueError('Hash mismatch: table7.csv')
-    with (EVID / 'table7.csv').open(newline='') as stream:
-        table = list(csv.DictReader(stream))
+    if digest(EVID / name) != expected[name]:
+        raise ValueError(f'Hash mismatch: {name}')
+    with (EVID / name).open(newline='') as stream:
+        return list(csv.DictReader(stream))
+
+
+def stability(output):
+    mean = {(r['model'], r['measure']): float(r['mean']) for r in checked_rows('table8.csv')}
+    # The positive variant differs from the fixed one only for the tree at k=10,
+    # so it gets one hollow marker instead of two duplicate rows.
+    differs = [(m, k) for m in MODELS for k in (5, 10)
+               if mean[m, f'jaccard_{k}'] != mean[m, f'jaccard_positive_{k}']]
+    if differs != [('tree', 10)]:
+        raise ValueError('Unexpected positive-variant differences')
+    measures = ('spearman', 'jaccard_5', 'jaccard_10')
+    fig, ax = plt.subplots(figsize=(4.8, 1.75), layout='constrained')
+    for (model, (name, color)), marker in zip(MODELS.items(), 'os^'):
+        ax.scatter([mean[model, k] for k in measures], range(3), s=34,
+                   color=color, marker=marker, label=name, zorder=3)
+    ax.scatter(mean['tree', 'jaccard_positive_10'], 2, s=34, marker='s', zorder=3,
+               facecolors='none', edgecolors=MODELS['tree'][1], label='Tree, positive only')
+    ax.set_yticks(range(3), ['Spearman', 'Top-5 Jaccard', 'Top-10 Jaccard'])
+    ax.set_ylim(2.5, -.5)
+    ax.set(xlim=(.4, .9), xlabel='Mean agreement over 45 seed pairs')
+    ax.grid(alpha=.25)
+    fig.legend(loc='outside upper center', ncols=4, frameon=False,
+               handletextpad=.2, columnspacing=1.2)
+    fig.savefig(output / 'figure5-stability.pdf',
+                metadata={'CreationDate': None, 'Creator': None})
+    plt.close(fig)
+
+
+def importance(output):
+    table = checked_rows('table7.csv')
     fig, axes = plt.subplots(1, 3, figsize=(4.8, 4.5), layout='constrained')
     for ax, (model, (name, color)) in zip(axes, MODELS.items()):
         rows = sorted((r for r in table if r['model'] == model),
@@ -83,6 +114,8 @@ def main():
     parser.add_argument('--arrays', type=Path, help='folder with the saved SHAP arrays')
     args = parser.parse_args()
     style = {'font.family': 'DejaVu Sans', 'pdf.fonttype': 42, 'savefig.facecolor': 'white'}
+    with plt.rc_context({**style, 'font.size': 8}):
+        stability(args.output)
     with plt.rc_context({**style, 'font.size': 7}):
         importance(args.output)
     if args.arrays:
