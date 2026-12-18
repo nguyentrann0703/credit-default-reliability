@@ -1,12 +1,3 @@
-% Platt and isotonic panels share the y axis of the raw panel in the saved figure, so its
-% axis strip (left 29.9 bp) is placed in front of each panel. #1 file, #2/#3 left/right trim.
-\newcommand{\relpanel}[3]{%
- \includegraphics[scale=0.76,trim=0 0 834.1 0,clip]{#1}%
- \includegraphics[scale=0.76,trim=#2 0 #3 0,clip]{#1}}
-% Line key for the reliability panels, whose saved files have no legend of their own.
-\definecolor{keylr}{HTML}{0072B2}\definecolor{keytree}{HTML}{D55E00}\definecolor{keyxgb}{HTML}{009E73}
-\newcommand{\keyline}[3]{\tikz[baseline=-0.6ex]\draw[#1,#2,line width=1pt](0,0)--(0.75,0);~#3}
-\newcommand{\relkey}{{\footnotesize\keyline{keylr}{solid}{LR}\qquad\keyline{keytree}{dashed}{Tree}\qquad\keyline{keyxgb}{dash dot}{XGBoost}}}
 \section*{Supplementary Material}\phantomsection\label{sec:appendix}
 
 \subsection*{Data Description}
@@ -118,10 +109,8 @@ Encoding & LR & Tree & XGBoost & LR $-$ Tree & LR higher \\
 
 \begin{figure}[htbp]
 \centering
-\relkey\\[4pt]
-\relpanel{figures/figure3.pdf}{308.5}{279}\\[4pt]
-\relpanel{figures/figure3.pdf}{587.6}{0}
-\caption{Reliability diagrams after Platt scaling (top) and isotonic regression (bottom) for the uniformly weighted models; layout as in Fig.~\ref{fig:rel}.}
+\includegraphics[width=\textwidth]{figures/reliability-uniform-calibrated.pdf}
+\caption{Reliability after Platt scaling (upper half) and isotonic regression (lower half) for the uniformly weighted models; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:rel-cal}
 \end{figure}
 
@@ -201,17 +190,15 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/figureS2-panel1.pdf}
+\includegraphics[width=\textwidth]{figures/reliability-balanced-raw.pdf}
 \caption{Reliability diagram for the uncalibrated class-balanced models; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:S2}
 \label{fig:S2-raw}
 \end{figure}
 \begin{figure}[htbp]
 \centering
-\relkey\\[4pt]
-\relpanel{figures/figureS2.pdf}{308.5}{279}\\[4pt]
-\relpanel{figures/figureS2.pdf}{587.6}{0}
-\caption{Reliability diagrams after Platt scaling (top) and isotonic regression (bottom) for the class-balanced models; lines as in Fig.~\ref{fig:rel-cal}.}
+\includegraphics[width=\textwidth]{figures/reliability-balanced-calibrated.pdf}
+\caption{Reliability after Platt scaling (upper half) and isotonic regression (lower half) for the class-balanced models; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:S2-cal}
 \end{figure}
 

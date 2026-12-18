@@ -1,0 +1,14 @@
+PASS bindings hash: n=1 max|diff|=0 exact_fields=True
+PASS bootstrap draw hash: n=1 max|diff|=0 exact_fields=True
+PASS per-seed metrics: n=720 max|diff|=0 exact_fields=True
+     values differing at 4 decimals: 0
+PASS bootstrap intervals: n=1368 max|diff|=0 exact_fields=True
+PASS weight deltas: n=108 max|diff|=0 exact_fields=True
+     values differing at 4 decimals: 0
+PASS SHAP importance: n=138 max|diff|=0 exact_fields=True
+     values differing at 4 decimals: 0
+PASS stability: n=30 max|diff|=0 exact_fields=True
+     values differing at 4 decimals: 0
+PASS leave-one-out means: n=150 max|diff|=0 exact_fields=True
+PASS non-zero features: n=30 max|diff|=0 exact_fields=True
+MATCH

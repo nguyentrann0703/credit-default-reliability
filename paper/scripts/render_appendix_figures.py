@@ -2,6 +2,8 @@
 
 stability   Figure 5 from the hash-checked table8.csv
 importance  three-panel mean |SHAP| figure from the hash-checked table7.csv
+reliability per-model reliability diagrams with clients per bin, from the
+            hash-checked bins of the main run (--reliability, kept outside Git)
 shap        full 23-feature summary plots from the saved draw-2101 arrays
             (--arrays, kept outside Git; needs the shap package for plotting)
 """
@@ -17,6 +19,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 EVID = Path('results/evidence/main-v06-20261216')
+RELIABILITY_SHA = 'd368a52f9aed2f21a5af8068a9d7dec73834fbd3d4dafae095e646a0924a6812'
+RERUN_ID, MAIN_ID = b'main-v06-rerun-20261218-r01/', b'main-v06-20261216-r01/'
 MODELS = {'lr': ('LR', '#0072B2'), 'tree': ('Tree', '#D55E00'),
           'xgb': ('XGBoost', '#009E73')}
 
@@ -87,6 +91,41 @@ def importance(output):
     plt.close(fig)
 
 
+def reliability(output, path):
+    # The rerun differs from the main run only in the run identifier of each row.
+    data = path.read_bytes().replace(RERUN_ID, MAIN_ID)
+    if hashlib.sha256(data).hexdigest() != RELIABILITY_SHA:
+        raise ValueError('Reliability bins differ from the main run')
+    bins = {}
+    for r in csv.DictReader(data.decode().splitlines()):
+        bins.setdefault((r['branch'], r['variant'], r['model']), {}).setdefault(r['seed'], []).append(
+            (float(r['mean_probability'] or 'nan'), float(r['fraction_default'] or 'nan'), int(r['n'])))
+    for branch in ('uniform', 'balanced'):
+        for stem, variants in (('raw', ['raw']), ('calibrated', ['platt', 'isotonic'])):
+            fig, axes = plt.subplots(2 * len(variants), 3, figsize=(4.8, 2.5 * len(variants)), sharex=True,
+                                     sharey='row', layout='constrained', height_ratios=[3, 1] * len(variants))
+            for i, variant in enumerate(variants):
+                for j, (model, (name, color)) in enumerate(MODELS.items()):
+                    draws = np.array(list(bins[branch, variant, model].values()))
+                    if draws.shape != (10, 10, 3) or (draws[..., 2].sum(axis=1) != 6000).any():
+                        raise ValueError('Expected ten draws, ten bins and 6,000 clients')
+                    top, low = axes[2 * i, j], axes[2 * i + 1, j]
+                    for d in draws:
+                        d = d[d[:, 2] > 0]
+                        top.plot(d[:, 0], d[:, 1], color=color, marker='o', ms=1.6, lw=.7, alpha=.5)
+                    top.plot([0, 1], [0, 1], color='.4', ls=':', lw=.9)
+                    top.set(xlim=(0, 1), ylim=(0, 1), xticks=[0, .5, 1], yticks=[0, .5, 1],
+                            title=name if len(variants) == 1 else f'{name}, {variant.capitalize()}')
+                    low.bar(np.arange(10) / 10 + .05, draws[..., 2].mean(axis=0), width=.09, color=color, alpha=.8)
+                    low.set(yscale='log', ylim=(1, 6000), yticks=[10, 1000])
+                    top.grid(alpha=.2)
+                axes[2 * i, 0].set_ylabel('Observed default rate')
+                axes[2 * i + 1, 0].set_ylabel('Clients')
+            fig.supxlabel('Mean predicted probability in bin', fontsize=7)
+            fig.savefig(output / f'reliability-{branch}-{stem}.pdf', metadata={'CreationDate': None, 'Creator': None})
+            plt.close(fig)
+
+
 def shap_full(output, arrays):
     import shap
     for model, (name, _) in MODELS.items():
@@ -117,12 +156,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path('paper/figures'))
     parser.add_argument('--arrays', type=Path, help='folder with the saved SHAP arrays')
+    parser.add_argument('--reliability', type=Path, help='evaluation/reliability.csv of the rerun')
     args = parser.parse_args()
     style = {'font.family': 'DejaVu Sans', 'pdf.fonttype': 42, 'savefig.facecolor': 'white'}
     with plt.rc_context({**style, 'font.size': 8}):
         stability(args.output)
     with plt.rc_context({**style, 'font.size': 7}):
         importance(args.output)
+        if args.reliability:
+            reliability(args.output, args.reliability)
     if args.arrays:
         with plt.rc_context({**style, 'font.size': 9}):
             shap_full(args.output, args.arrays)

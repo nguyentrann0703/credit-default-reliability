@@ -592,3 +592,9 @@ Kiểm: `make_tables.py` tái tạo các bảng cũ không đổi số; SE jackk
 - Bỏ phép so R² của Yeh & Lien; thu hẹp research gap; thêm hai công trình chỉ đọc tóm tắt vào các bảng so sánh. Hình và bảng kết quả của bản dài được đặt theo từng mục.
 
 Kiểm: `make_tables.py` không đổi số nào trong các tệp sinh cũ, hai bản build sạch, bảng thay đổi đã xem bằng ảnh.
+
+Đợt bốn cùng ngày: chạy lại chính xác cấu hình đã khóa và vẽ lại hình reliability.
+
+- Chủ sở hữu đồng ý chạy lại, gồm chấm lại test. 60 fit, 120 calibrator, 30 lượt SHAP; mọi giá trị đã lưu được tái tạo với chênh lệch 0. Biên bản ở [results/evidence/main-v06-rerun-20261218](results/evidence/main-v06-rerun-20261218/README.md). Các ghi chú cũ nói mô hình và dự đoán gốc đã mất vẫn đúng với lần chạy gốc; nay có bản tương đương giữ ngoài Git.
+- Các hình reliability tách theo mô hình và có số khách mỗi bin, vẽ từ dữ liệu trùng SHA-256 với bản gốc. Số liệu trong bài không đổi.
+- Còn lại: toàn văn Mofokeng et al. (2026) và các mục TODO của tác giả.

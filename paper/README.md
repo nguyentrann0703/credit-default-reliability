@@ -39,7 +39,7 @@ python3 -I paper/scripts/render_figures.py \
 ```
 
 - `make_tables.py` reads `results/evidence/main-v06-20261216/{final-metrics-ci,cross-weight-deltas,table7,table8,stability-flags}.csv`. Each file is checked against its SHA-256 in `provenance.json`. The script also reads `docs/prereport/v06/contrasts.csv`, checked against a pinned SHA-256.
-- `render_figures.py` documents the original saved-aggregate render. Its original curve-grid and reliability CSV inputs are now lost along with the original private models, per-client predictions and per-seed SHAP arrays. Aggregate evidence, retained vector figures and historical verification records remain. Do not infer curves from metric tables.
+- `render_figures.py` documents the original saved-aggregate render. Its curve-grid and reliability inputs were lost with the original private artifacts and restored by the exact repeat of 2026-12-18 (`results/evidence/main-v06-rerun-20261218/`); apart from the run identifier they are byte-identical to the originals. They stay outside Git.
 - Neither script fits, predicts, calibrates, explains, resamples or evaluates anything. Evidence was measured at source commit `8abc721` and published at evidence commit `1fc7077`.
 
 ## Conference Version (Springer LNCS, 12-Page Body Target)
@@ -54,7 +54,7 @@ python3 -I paper/scripts/render_figures.py \
 
 ## Open items
 
-- Figure 4 and the full SHAP plots show a regenerated draw 2101, not the original main-run arrays; per-client equality with the originals cannot be checked (see the Reproducibility paragraph). The four rendered PNGs are public since 2026-12-18 by owner decision. The SHAP arrays, models and client ID lists stay outside Git.
+- Figure 4 and the full SHAP plots were drawn from a separate regeneration of draw 2101, whose arrays equal those of the exact repeat (see the Reproducibility paragraph). The four rendered PNGs are public since 2026-12-18 by owner decision. The SHAP arrays, models and client ID lists stay outside Git.
 - Author names, ORCID iDs and the affiliation are filled in and need a final check by the authors. Contributions, funding, competing interests, ethics, code availability and acknowledgements are marked `\todo{...}`. The owner must supply them.
 
 ## Saved-Only Presentation Refresh
@@ -65,8 +65,8 @@ Use a separate presentation environment with Matplotlib, NumPy and PyMuPDF; do n
 python paper/scripts/refresh_presentation.py --output paper/figures --receipt /path/to/local/receipt.json
 ```
 
-The script verifies retained vector and Table 7/8 input hashes, splits vector panels at checked whitespace gutters, screens text clipping, and compares rendered crop overlays. It also draws earlier versions of the stability and importance plots, which the paper no longer uses. Original figures remain unchanged. Figure 2 keeps ROC/PR panels; Figure 3 shows raw reliability, with the Platt and isotonic panels in the appendix.
+The script verifies retained vector and Table 7/8 input hashes, splits vector panels at checked whitespace gutters, screens text clipping, and compares rendered crop overlays. It also draws earlier versions of the stability and importance plots, which the paper no longer uses. Original figures remain unchanged. Figure 2 keeps ROC/PR panels; the reliability figures (`figures/reliability-*.pdf`) are now drawn per model with clients per bin.
 
-Figure 4 (`figures/shap-top5.png`) shows the top five predictors per model by decreasing mean absolute SHAP value for draw 2101, with feature-name tie-breaks. `figures/shap-full-{lr,tree,xgb}.png` show all 23. Figure 5 (`figures/figure5-stability.pdf`) and the appendix importance figure (`figures/importance-all.pdf`) are drawn from the hash-checked Table 8 and Table 7 CSVs. To redraw them, run `python paper/scripts/render_appendix_figures.py`; add `--arrays <folder>` (needs `shap` and the saved local arrays) to redraw the full SHAP plots. Neither mode fits a model, predicts or computes SHAP values.
+Figure 4 (`figures/shap-top5.png`) shows the top five predictors per model by decreasing mean absolute SHAP value for draw 2101, with feature-name tie-breaks. `figures/shap-full-{lr,tree,xgb}.png` show all 23. Figure 5 (`figures/figure5-stability.pdf`) and the appendix importance figure (`figures/importance-all.pdf`) are drawn from the hash-checked Table 8 and Table 7 CSVs. To redraw them, run `python paper/scripts/render_appendix_figures.py`; add `--reliability <run>/evaluation/reliability.csv` to redraw the reliability figures, and add `--arrays <folder>` (needs `shap` and the saved local arrays) to redraw the full SHAP plots. Neither mode fits a model, predicts or computes SHAP values.
 
 The outline is a reference framework, not a requirement to reproduce every subsection number. Experimental setup is in Methodology, and RQ3 spans importance and stability subsections. The complete RQ list remains in Introduction. A 12-page body is a presentation target; actual PDF length, readable figures and venue rules must be checked independently.
