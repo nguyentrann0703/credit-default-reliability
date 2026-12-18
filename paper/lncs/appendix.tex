@@ -1,15 +1,12 @@
 % Appendix of the LNCS version, assembled from the long version (paper/sections); numbers via \V and generated rows.
 \section*{Appendix}
 \addcontentsline{toc}{section}{Appendix}
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}\renewcommand{\theHtable}{A.\arabic{table}}
+\setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}\renewcommand{\theHfigure}{A.\arabic{figure}}
 
 \subsection*{A. Data Description}
 \begin{table}[H]
-\edef\restoretable{\noexpand\setcounter{table}{\number\value{table}}}
-\setcounter{table}{0}
-\renewcommand{\thetable}{A\arabic{table}}
-\renewcommand{\theHtable}{data.\arabic{table}}
 \caption{Description of the UCI Default of Credit Card Clients data. Full-file audit; no records removed or modified.}\label{tab:appdata}
-\restoretable
 \centering\scriptsize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -32,7 +29,7 @@ Source file & Raw XLS, SHA-256 \texttt{30c6be3a\ldots82700933} & Not redistribut
 \subsection*{B. Expanded Related-Work Comparison and Preprocessing Summary}
 Table~\ref{tab:related-full} gives an expanded comparison of the selected credit-scoring studies. Table~\ref{tab:prep-full} gives the full preprocessing summary.
 \begin{sidewaystable}
-\caption{Comparative summary of related studies. ``Not reported in inspected sections'' does not imply absence from the whole paper; $^{*}$: abstract only. Numerical results are not comparable across studies because data, splits, features and metric definitions differ.}\label{tab:related-full}
+\caption{Comparative summary of related studies. $^{*}$: abstract only. Numerical results are not comparable across studies because data, splits, features and metric definitions differ.}\label{tab:related-full}
 \scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textheight}{@{}l>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -41,7 +38,7 @@ Study & Data & Models & Metrics & Calibration & Explanation / stability \\
 Ayari et al.~\cite{ayari2026} & Review of 2018--2024 publications & Credit-scoring ML families (review) & Extraction includes AUC, accuracy, F1 & Not extracted & Not extracted \\
 Yeh and Lien~\cite{yeh2009} & Taiwan, 25,000 clients (source paper; UCI file has 30,000) & Six, including LR, tree and neural network & Error rate; lift area ratio; regression on predicted probability & Probability accuracy assessed; no post-hoc calibration & None \\
 Bequ\'e et al.~\cite{beque2017} & Eight credit data sets, not Taiwan; 60/40 split & MLP; RF; LR; two ensembles & AUC, Brier, log loss & Six, incl. Platt and isotonic & None \\
-Bussmann et al.~\cite{bussmann2021} & European SMEs, 15,045 firms, 10.9\% defaults; 80/20 random split & XGBoost; LR comparator & ROC comparison & Not reported in inspected sections & Shapley contributions with similarity networks across clients; not repeated-training global ranks \\
+Bussmann et al.~\cite{bussmann2021} & European SMEs, 15,045 firms, 10.9\% defaults; 80/20 random split & XGBoost; LR comparator & ROC comparison & Not assessed & Shapley contributions with similarity networks across clients; not repeated-training global ranks \\
 Vakrani et al.~\cite{vakrani2026} & UCI German, 1,000 cases; stratified 70/30, 10-fold CV described & LR; DT; XGBoost; MLP & Accuracy, precision, recall, F1, ROC-AUC & Not assessed & SHAP for XGBoost; stress evaluates predictive AUC only; SHAP stability not assessed \\
 Bulut and Arslan~\cite{bulut2024} & German, 1,000 cases, 20 predictors; 66/34 holdout and 10-fold CV & RF; LR; DT; NB, with and without PCA & Accuracy, recall, precision, F1, AUC & Not assessed & None; PCA used for dimension reduction \\
 Hlongwane et al.~\cite{hlongwane2024} & UCI Taiwan and Home Credit; Taiwan 23 $\to$ 59 engineered $\to$ 7 selected; 80/20 split & LR; RF; XGBoost; LightGBM; CatBoost & AUC; scorecard metrics & Not assessed; scorecard scaling only & Shapley-based scorecard contributions; stability not assessed \\
@@ -81,15 +78,17 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed sets
 \end{table}
 
 \subsection*{C. Extended Methodology}
-\paragraph{Partitions and their roles.} A fixed stratified split (random seed 271828; row order of the original file preserved) divides the 30{,}000 clients into four partitions that are identical for all models and seeds. \emph{Train} (18{,}000) is used for cross-validated configuration choice and for drawing training samples. A \emph{SHAP background set} B of 128 clients is reserved from Train (nested stratified draws, seeds 271833 and 271933) and removed, leaving a \emph{training pool} of 17{,}872 clients; B is therefore never used to fit a model. \emph{Calibration} (3{,}000) is used only to fit the calibrators. \emph{Development set} (3{,}000) was used for development checks, including the sensitivity checks that fixed the SHAP settings, and supplies the \emph{explained set} E of 512 clients (seeds 271834 and 271934). \emph{Test} (6{,}000) is used only for the final evaluation of discrimination and calibration. The realised proportions are 60/10/10/20, separating model hyperparameter selection, calibration, development checks and final evaluation.
+\paragraph{Partitions and their roles.} A fixed stratified split, made in three steps (seeds 271828, 271829 and 271830; row order of the original file preserved), divides the 30{,}000 clients into four partitions that are identical for all models and seeds. \emph{Train} (18{,}000) is used for cross-validated configuration choice and for drawing training samples. A \emph{SHAP background set} B of 128 clients is reserved from Train (two nested stratified draws of 32 and 96 clients, seeds 271833 and 271933) and removed, leaving a \emph{training pool} of 17{,}872 clients; B is therefore never used to fit a model. \emph{Calibration} (3{,}000) is used only to fit the calibrators. \emph{Development set} (3{,}000) was used for development checks, including the sensitivity checks that fixed the SHAP settings, and supplies the \emph{explained set} E of 512 clients (two nested draws of 128 and 384 clients, seeds 271834 and 271934). \emph{Test} (6{,}000) is used only for the final evaluation of discrimination and calibration. The realised proportions are 60/10/10/20, separating model hyperparameter selection, calibration, development checks and final evaluation.
 
-\paragraph{Hyper-parameter selection.} Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but selection was separate and the pipelines are fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Earlier development used other encodings of the repayment-status variables; Table~\ref{tab:encoding} gives their cross-validated AUC, and they are not part of the main experiment.
+\paragraph{Hyper-parameter selection.} Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but selection was separate and the pipelines are fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Two other encodings of the repayment-status variables were compared in cross-validation, and Table~\ref{tab:encoding} gives their AUC. One-hot encoding was then chosen for all families, before any test score was computed, to keep the input representation the same; it was not chosen for the highest AUC of each family.
 
 \paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each preprocessor and base model is refitted on it. Both calibrators are then fitted separately to that model's predictions and labels on the fixed 3,000-client calibration partition. Draws overlap, so the ten fits are not independent replications.
 
 \paragraph{Training variability and test-sample uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \cite{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. For fixed bins, Jensen's inequality implies that the conditional bootstrap expectation of ECE is at least its observed value. This does not establish the position of any bootstrap draw or percentile, or the direction of bias relative to population miscalibration. Paired contrasts have their own percentile intervals, with no guarantee that ECE bias cancels between the two arms or that nominal coverage holds. The effect is most visible for small ECE values. The raw XGBoost estimate, for example, lies close to the lower end of its interval, and the estimate for the isotonic tree lies below it, the only such case among the 72 point estimates. For the raw class-balanced models, whose ECE is large, the estimates lie near the middle. We report all intervals without adjustment.
 
-\paragraph{Sensitivity of the SHAP settings.} The numbers of background clients, explained clients and permutations were fixed after a development check on one training draw (seed 2101). It used earlier model settings (LR $C=1$, tree leaf size 20, XGBoost depth 2, and numeric repayment codes), so it indicates the size of the effects rather than measuring them for the final models. Increasing the permutations from 5 to 10 left the rankings almost unchanged, with a Spearman correlation of at least 0.998 and identical top-5 and top-10 sets for every model. The background set mattered more: increasing it from 32 to 128 clients gave correlations of 0.948--0.951 for LR, 0.985--0.989 for the tree and 0.980 for XGBoost.
+\paragraph{Sensitivity of ECE to the binning.} After the test results were known, we recomputed ECE from the saved predictions with 5, 10, 15 and 20 bins, either equal-width or equal-frequency; the plan was written before any of these values were computed. Equal-frequency bins use the sample quantiles as edges, and equal probabilities always share a bin. We also fitted a logistic regression of the outcome on the logit of the predicted probability: its coefficient is the calibration slope (ideal value 1), and the intercept is estimated with the slope fixed at 1 (ideal value 0). This check fits no model to the training data and has no bootstrap intervals. One caution applies to ECE: the tree yields at most 16 distinct probabilities and can fill fewer bins than the other two models. Sampling noise raises ECE more when many bins are filled, which may favour the tree, although its ECE is also below that of LR with only five bins.
+
+\paragraph{Sensitivity of the SHAP settings.} The numbers of background clients, explained clients and permutations were fixed after a development check on one training draw (seed 2101). It used earlier model settings (LR $C=1$, tree leaf size 20, XGBoost depth 2, and numeric repayment codes), so it indicates the size of the effects rather than measuring them for the final models. Increasing the permutations from 5 to 10 left the rankings almost unchanged, with a Spearman correlation of at least 0.997 and identical top-5 and top-10 sets for every model. The background set mattered more: increasing it from 32 to 128 clients gave correlations of 0.948--0.951 for LR, 0.985--0.989 for the tree and 0.980 for XGBoost.
 
 \paragraph{Dependent pairs of draws and exploratory jackknife.} With ten draws there are 45 pairs per model. Pairs share draws, so they are dependent and must not be treated as 45 independent observations. We report the mean over pairs and, as an exploratory indicator only, a leave-one-draw-out jackknife standard error: with $\bar U_{-i}$ the mean over the 36 pairs that exclude draw $i$ and $\bar U_{\cdot}$ their average,
 \begin{equation}
@@ -97,13 +96,13 @@ SHAP units & One-hot columns masked jointly as 23 original features & Fixed sets
 \end{equation}
 For the difference between two models, $\bar U_{-i}$ is replaced by the difference of their leave-one-out means, which uses the same draws on both sides. This comparison between models was added after the test partition had been scored; it uses only the saved leave-one-out means and changes no earlier result.
 
-\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored in the main run, after all models had been fitted and checked, and once more in the exact repeat described below; no configuration, threshold, calibrator or setting was changed after test scores were seen. Two summaries were added afterwards from saved aggregates: the jackknife SEs of stability differences and the basic bootstrap intervals in Table~\ref{tab:ece-interval}. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was made before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
+\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored in the main run, after all models had been fitted and checked, and once more in the exact repeat described below; no configuration, threshold, calibrator or setting was changed after test scores were seen. Three checks were added afterwards: the jackknife SEs of stability differences and the basic bootstrap intervals in Table~\ref{tab:ece-interval}, both from saved aggregates, and the binning check in Table~\ref{tab:binning}, from the saved predictions of the repeat. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was made before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
 
-\paragraph{Reproducibility.} All reported numbers come from one main run. The split, training draws, background and explained sets, model settings and SHAP settings are determined by the seeds and values given above, so the run can be repeated from the public dataset and the source code. The environment was Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2~\cite{pedregosa2011}, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads; \ifanonymous the source code and archived results are versioned (identifiers withheld for review).\else the source code is at commit \texttt{8abc721} and the archived results are at commit \texttt{1fc7077}.\fi{} After the run, a separate verification script written for this project re-read the saved outputs, and all its checks passed. The archive consists of hash-checked aggregate tables (metrics, intervals, contrasts, importance and stability), the rendered figures and the verification records. The fitted models, per-client predictions and per-client SHAP arrays of the main run were lost after these tables had been archived. We therefore repeated the complete run under the locked configuration (60 base fits, 120 calibrators, 30 SHAP runs and the test scoring), from the same commit and with the same package versions, operating system and processor type. The match criteria were written before the repeat scored the test partition. Every archived value was reproduced without any numerical difference: all 720 per-draw test metrics, all test intervals and contrasts, and all importance and stability summaries. This shows that the computation is repeatable in this environment; it is not an independent replication. The outputs of the repeat are kept locally. The panels of Fig.~\ref{fig:shap-summary} and Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb} were drawn from a separate regeneration of draw 2101 made before the full repeat, and its SHAP values are identical to those of the repeat. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
+\paragraph{Reproducibility.} The reported results come from one main run. Only the binning check in Table~\ref{tab:binning} and the bins drawn in the reliability diagrams were read from the exact repeat described below, whose ten-bin ECE values and bins equal those of the main run. The split, training draws, background and explained sets, model settings and SHAP settings are determined by the seeds and values given above, so the run can be repeated from the public dataset and the source code. The environment was Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2~\cite{pedregosa2011}, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads; \ifanonymous the source code and archived results are versioned (identifiers withheld for review).\else the source code is at commit \texttt{8abc721} and the archived results are at commit \texttt{1fc7077}.\fi{} After the run, a separate verification script written for this project re-read the saved outputs, and all its checks passed. The archive consists of hash-checked aggregate tables (metrics, intervals, contrasts, importance and stability), the rendered figures and the verification records. The fitted models, per-client predictions and per-client SHAP arrays of the main run were lost after these tables had been archived. We therefore repeated the complete run under the locked configuration (60 base fits, 120 calibrators, 30 SHAP runs and the test scoring), from the same commit and with the same package versions, operating system and processor type. The match criteria were written before the repeat scored the test partition. Every archived value was reproduced without any numerical difference: all 720 per-draw test metrics, all test intervals and contrasts, and all importance and stability summaries. This shows that the computation is repeatable in this environment; it is not an independent replication. The outputs of the repeat are kept locally. The panels of Fig.~\ref{fig:shap-summary} and Figs.~\ref{fig:shap-large-lr}--\ref{fig:shap-large-xgb} were drawn from a separate regeneration of draw 2101 made before the full repeat, and its SHAP values are identical to those of the repeat. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
 
 \subsection*{D. Paired Contrasts and Full SHAP Importance}
-The tables and figures in this part refer to the uniform weights. Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal} give the paired test-set contrasts, Table~\ref{tab:ece-interval} a check of the ECE intervals, Table~\ref{tab:stab-diff} the paired differences in explanation stability, and Table~\ref{tab:encoding} the effect of the repayment-code encoding in cross-validation.
-\begin{table}[H]
+The tables and figures in this part refer to the uniform weights. Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal} give the paired test-set contrasts, Table~\ref{tab:ece-interval} a check of the ECE intervals, Table~\ref{tab:binning} the sensitivity of ECE to the binning, Table~\ref{tab:stab-diff} the paired differences in explanation stability, and Table~\ref{tab:encoding} the effect of the repayment-code encoding in cross-validation.
+\begin{table}[htbp]
 \caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional client-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
 \label{tab:contrast-models}
 \centering\scriptsize
@@ -118,7 +117,7 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\scriptsize
 \caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (uniform weights). Layout as in Table~\ref{tab:contrast-models}.}
 \label{tab:contrast-cal}
@@ -131,7 +130,7 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \caption{Sensitivity of the ECE contrasts to the interval method (uniform weights). The percentile intervals are those of Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal}; the basic bootstrap intervals use the same percentiles, reflected around the estimate. The comparison was added after the test results were known, and neither method guarantees coverage for binned ECE.}
 \label{tab:ece-interval}
 \centering\scriptsize
@@ -144,7 +143,23 @@ Contrast & $\Delta$ECE & Percentile 95\% & Basic 95\% \\
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
+\caption{Post hoc sensitivity of calibration to the measure (uniform weights): means over ten draws for the raw models and the isotonic tree, then the number of draws in which the first model is closer to the ideal value than the second (0 for ECE and intercept, 1 for slope). The ten equal-width bins are the primary measure.}
+\label{tab:binning}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Mean over ten draws} & \multicolumn{4}{c@{}}{Draws closer to ideal} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Measure & LR & Tree & XGB & \shortstack{Tree\\isotonic} & \shortstack{Tree\\vs LR} & \shortstack{XGB\\vs LR} & \shortstack{XGB\\vs Tree} & \shortstack{Isotonic\\vs raw tree} \\
+\midrule
+\rows{../generated/binning-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
 \caption{Paired differences in explanation stability between models: difference in mean agreement, with the leave-one-draw-out jackknife SE of the difference in parentheses. The SEs are exploratory, because the 45 pairs of draws are dependent. The comparison was added after the main run, from its saved leave-one-out means. Measures as in Table~\ref{tab:stab}; the positive top-5 differences equal the fixed ones.}
 \label{tab:stab-diff}
 \centering\scriptsize
@@ -158,7 +173,7 @@ Difference & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-10\\fixed} &
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \caption{Encoding of the six repayment-status variables and model order: mean ROC-AUC in five-fold cross-validation on the training pool, uniform weights, for the configuration with the highest AUC in each cell. \emph{Numeric} standardises the codes; \emph{hybrid} standardises the positive delays and adds indicators for codes $-2$, $-1$ and $0$. The last column counts the folds in which LR exceeds the tree. Exploratory results obtained before the main run; no test data are involved.}
 \label{tab:encoding}
 \centering\scriptsize
@@ -190,7 +205,7 @@ Encoding & LR & Tree & XGBoost & LR $-$ Tree & LR higher \\
 Figures~\ref{fig:S1-roc}--\ref{fig:S1-pr} give ROC and precision--recall curves; Figs.~\ref{fig:S2-raw}--\ref{fig:S2-cal} give raw, Platt and isotonic reliability diagrams.
 Tables~\ref{tab:S1} and~\ref{tab:S2} give the metrics for class-balanced weights (RQ1 and RQ2 only), Table~\ref{tab:S-contrast} the effect of calibration, and Table~\ref{tab:S-weight} the differences from uniform weights. Hyperparameters were selected separately for each weighting, and the selected values coincide. The fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \caption{Supplementary: predictive performance, class-balanced weights. Layout as in Table~\ref{tab:perf}.}
 \label{tab:S1}
 \centering\scriptsize
@@ -204,7 +219,7 @@ Model & Variant & ROC-AUC mean (SD) & ROC-AUC 95\% CI & AP mean (SD) & AP 95\% C
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \caption{Supplementary: probability calibration, class-balanced weights. Layout as in Table~\ref{tab:cal}.}
 \label{tab:S2}
 \centering\scriptsize
@@ -218,7 +233,7 @@ Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI 
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \caption{Supplementary: calibrator minus raw contrasts for the models with class-balanced weights. Layout as in Table~\ref{tab:contrast-models}.}
 \label{tab:S-contrast}
 \centering\scriptsize\setlength{\tabcolsep}{1pt}
@@ -232,7 +247,7 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\scriptsize
 \caption{Supplementary: balanced minus uniform weighting for the same model and output variant (paired over the shared test resamples).}
 \label{tab:S-weight}

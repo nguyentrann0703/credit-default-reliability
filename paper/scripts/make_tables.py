@@ -14,7 +14,9 @@ from pathlib import Path
 EVID = Path('results/evidence/main-v06-20261216')
 PRE = Path('docs/prereport/v06')
 CV = Path('results/evidence/pipeline-v04-20261214')
-PINNED = {PRE / 'contrasts.csv': '74904b4b772517c85d124f74fd35463427eb9f1ff0ff296b2b842f0999f99b6b',
+BINNING = Path('results/evidence/ece-sensitivity-20261219/per-seed.csv')
+PINNED = {BINNING: '80f2d4904a8d1470a20655029de7a80e5137663a9f5c3aeadab59f32333d071f',
+          PRE / 'contrasts.csv': '74904b4b772517c85d124f74fd35463427eb9f1ff0ff296b2b842f0999f99b6b',
           CV / 'cv-candidates.json': 'aedd248cf688036d2c185355a364960d1426e7329dbec4bcab83dc0200cef639',
           CV / 'cv-fold-scores.csv': 'f76256e3a6103bfad0b3acaaae37e85c36bf279a777154d28cef89efb53157ef'}
 MODELS = ('lr', 'tree', 'xgb')
@@ -60,6 +62,10 @@ def load():
     d = {n: read(EVID / n, art[n]) for n in names}
     d['contrasts'] = read(PRE / 'contrasts.csv', PINNED[PRE / 'contrasts.csv'])
     d['cv'], d['folds'] = (read(CV / n, PINNED[CV / n]) for n in ('cv-candidates.json', 'cv-fold-scores.csv'))
+    d['binning'] = {}
+    for r in read(BINNING, PINNED[BINNING]):
+        key = r['branch'], r['model'], r['variant'], r['measure']
+        d['binning'].setdefault(key, []).append(float(r['value'] or 'nan'))
     return d
 
 
@@ -103,6 +109,22 @@ def ece_interval_table(d, pairs):
     for label, left, right in pairs:
         delta, lo, hi = (float(idx[left, right][k]) for k in ('delta', 'low', 'high'))
         rows.append(f'{label} & {sgn(delta)} & {ci(lo, hi)} & {ci(2 * delta - hi, 2 * delta - lo)} ' + r'\\')
+    return '\n'.join(rows)
+
+
+def binning_table(d):
+    """Post hoc, uniform weights: ECE under other binnings, then calibration slope and intercept."""
+    shown = [f'ece_{s}_{n}' for s in ('width', 'frequency') for n in (5, 10, 15, 20)] + ['slope', 'intercept']
+    rows = []
+    for measure in shown:
+        v = [d['binning']['uniform', m, c, measure]
+             for m, c in (('lr', 'raw'), ('tree', 'raw'), ('xgb', 'raw'), ('tree', 'isotonic'))]
+        ideal = 1 if measure == 'slope' else 0
+        closer = lambda a, b: str(sum(abs(x - ideal) < abs(y - ideal) for x, y in zip(a, b, strict=True)))
+        scheme, _, n = measure[4:].partition('_')
+        label = f'ECE, {n} equal-{scheme} bins' if n else measure.capitalize()
+        rows.append(' & '.join([label] + [f4(sum(x) / 10) for x in v] + [closer(v[1], v[0]), closer(v[2], v[0]),
+                                closer(v[2], v[1]), closer(v[3], v[1])]) + r' \\')
     return '\n'.join(rows)
 
 
@@ -248,6 +270,7 @@ def main():
         'ece-interval-rows.tex': ece_interval_table(d, [pair('uniform', a, b) for a, b in PAIRS]
                                                     + [cal('uniform')[3]]),
         'encoding-rows.tex': encoding_table(d),
+        'binning-rows.tex': binning_table(d),
     }
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():

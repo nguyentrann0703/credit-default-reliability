@@ -1,6 +1,6 @@
 % Table 1 (condensed). The full matrix with read scope is in Appendix B (Table~\ref{tab:related-full}).
 \begin{table}[tbp]
-\caption{Related credit-scoring studies compared on the three evaluation dimensions (expanded version in \app{B}). ``None'': not part of the study; ``n.r.'': not reported in the parts we read; $^{*}$: abstract only.}
+\caption{Related credit-scoring studies compared on the three evaluation dimensions (expanded version in \app{B}). ``None'': not part of the study; $^{*}$: abstract only.}
 \label{tab:related}
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -11,7 +11,7 @@ Study & Data & Metrics; calibration & Explanation; stability \\
 \midrule
 Yeh and Lien~\cite{yeh2009} & Taiwan (25,000 clients) & Error rate, lift area ratio, accuracy of default probability; no post-hoc calibration & None \\
 Bequ\'e et al.~\cite{beque2017} & Eight credit datasets, not Taiwan & AUC, Brier, log loss; six calibrators incl.\ Platt and isotonic & None \\
-Bussmann et al.~\cite{bussmann2021} & 15{,}045 European SMEs & ROC; calibration n.r. & Shapley values; similarity across clients, not retraining \\
+Bussmann et al.~\cite{bussmann2021} & 15{,}045 European SMEs & ROC; no calibration & Shapley values; similarity across clients, not retraining \\
 Vakrani et al.~\cite{vakrani2026} & UCI German (1{,}000) & Accuracy, F1, ROC-AUC; no calibration & SHAP for XGBoost; stress test of AUC only \\
 Bulut and Arslan~\cite{bulut2024} & UCI German (1{,}000) & Accuracy, F1, AUC; no calibration & None \\
 Hlongwane et al.~\cite{hlongwane2024} & Taiwan (7 engineered variables), Home Credit & AUC, scorecard metrics; no calibration & Shapley-based scorecards; stability not assessed \\

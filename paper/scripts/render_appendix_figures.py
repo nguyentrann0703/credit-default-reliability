@@ -114,10 +114,11 @@ def reliability(output, path):
                         d = d[d[:, 2] > 0]
                         top.plot(d[:, 0], d[:, 1], color=color, marker='o', ms=1.6, lw=.7, alpha=.5)
                     top.plot([0, 1], [0, 1], color='.4', ls=':', lw=.9)
-                    top.set(xlim=(0, 1), ylim=(0, 1), xticks=[0, .5, 1], yticks=[0, .5, 1],
+                    top.set(xlim=(0, 1), ylim=(0, 1), yticks=[0, .5, 1],
                             title=name if len(variants) == 1 else f'{name}, {variant.capitalize()}')
                     low.bar(np.arange(10) / 10 + .05, draws[..., 2].mean(axis=0), width=.09, color=color, alpha=.8)
                     low.set(yscale='log', ylim=(1, 6000), yticks=[10, 1000])
+                    low.set_xticks([0, .5, 1], ['0', '0.5', '1'])
                     top.grid(alpha=.2)
                 axes[2 * i, 0].set_ylabel('Observed default rate')
                 axes[2 * i + 1, 0].set_ylabel('Clients')

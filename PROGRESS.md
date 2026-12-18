@@ -598,3 +598,15 @@ Kiểm: `make_tables.py` không đổi số nào trong các tệp sinh cũ, hai 
 - Chủ sở hữu đồng ý chạy lại, gồm chấm lại test. 60 fit, 120 calibrator, 30 lượt SHAP; mọi giá trị đã lưu được tái tạo với chênh lệch 0. Biên bản ở [results/evidence/main-v06-rerun-20261218](results/evidence/main-v06-rerun-20261218/README.md). Các ghi chú cũ nói mô hình và dự đoán gốc đã mất vẫn đúng với lần chạy gốc; nay có bản tương đương giữ ngoài Git.
 - Các hình reliability tách theo mô hình và có số khách mỗi bin, vẽ từ dữ liệu trùng SHA-256 với bản gốc. Số liệu trong bài không đổi.
 - Còn lại: toàn văn Mofokeng et al. (2026) và các mục TODO của tác giả.
+
+## Ghi nhận 19/12/2026: sửa theo phản biện vòng 3 và kiểm độ nhạy của ECE (issue #45, PR #46)
+
+Phản biện độc lập vòng 3 đề nghị minor revision với ba điểm lớn. Cả ba đã xử lý ở hai bản:
+
+- **Khoảng trống nghiên cứu:** đọc nốt toàn văn Mallireddy, Ballegeer (bản arXiv) và Bussmann. Sửa mô tả Mallireddy: hiệu chuẩn được so trên tập test thường, tách khỏi stress test.
+- **One-hot:** nêu lý do và thời điểm chọn (sau CV, trước khi chấm test), và nói rõ đây là mã hóa cho cây AUC thấp nhất khi CV.
+- **RQ2:** thêm kiểm hậu nghiệm với 8 cách chia bin, slope và intercept ([bằng chứng](results/evidence/ece-sensitivity-20261219/README.md)). Cây có ECE thấp hơn LR ở cả 8 cách; XGBoost chỉ thấp hơn cây ở 3/8 cách; theo slope thì cây xa giá trị lý tưởng nhất. Kết luận đã viết lại theo cả ba điểm.
+
+Các lỗi nhỏ về diễn giải, tài liệu, đánh số bảng hình phụ lục và trình bày cũng đã sửa. Chủ sở hữu cho phép đọc dự đoán đã lưu của lần chạy lại. Không fit, hiệu chuẩn, dự đoán, SHAP hay bootstrap mới; chỉ số chính vẫn là ECE 10 bin đều nhau.
+
+**Còn lại:** các mục TODO của tác giả; đọc toàn văn Mofokeng et al. khi có; gắn tag cho commit `8abc721` và `1fc7077` để không mất khi xóa nhánh; người khác người viết rà soát PR #43 và #46.

@@ -38,7 +38,7 @@ python3 -I paper/scripts/render_figures.py \
   --reliability <run>/evaluation/reliability.csv
 ```
 
-- `make_tables.py` reads `results/evidence/main-v06-20261216/{final-metrics-ci,cross-weight-deltas,table7,table8,stability-flags}.csv`. Each file is checked against its SHA-256 in `provenance.json`. The script also reads `docs/prereport/v06/contrasts.csv`, checked against a pinned SHA-256.
+- `make_tables.py` reads `results/evidence/main-v06-20261216/{final-metrics-ci,cross-weight-deltas,table7,table8,stability-flags}.csv`. Each file is checked against its SHA-256 in `provenance.json`. The script also reads `docs/prereport/v06/contrasts.csv`, checked against a pinned SHA-256, and the post hoc binning check `results/evidence/ece-sensitivity-20261219/per-seed.csv`, written by `ece_sensitivity.py` from saved predictions.
 - `render_figures.py` documents the original saved-aggregate render. Its curve-grid and reliability inputs were lost with the original private artifacts and restored by the exact repeat of 2026-12-18 (`results/evidence/main-v06-rerun-20261218/`); apart from the run identifier they are byte-identical to the originals. They stay outside Git.
 - Neither script fits, predicts, calibrates, explains, resamples or evaluates anything. Evidence was measured at source commit `8abc721` and published at evidence commit `1fc7077`.
 
