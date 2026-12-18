@@ -580,5 +580,5 @@ Kiểm: `make_tables.py` tái tạo các bảng cũ không đổi số; SE jackk
 Đợt hai cùng ngày: viết lại Related Work và phần so sánh ở §4.5.
 
 - Đọc toàn văn Chen et al. (2024), đọc lại toàn văn Lin & Wang (2025), Vakrani et al. (2026), Bulut & Arslan (2024) và Hlongwane et al. (2024); kiểm phát biểu về hiệu chuẩn của Ballegeer et al. (2025). Các ô "not checked" đã được điền; phạm vi đọc ghi trong `docs/related_work_matrix.csv`.
-- Thêm Yeh & Lien (2009) và Bequé et al. (2017). Chưa đọc được toàn văn hai bài này nên chỉ trích ở mức mô tả chính thức hoặc tóm tắt.
+- Thêm Yeh & Lien (2009) và Bequé et al. (2017). Bequé đã đọc toàn văn (chủ sở hữu cung cấp PDF): bổ sung vào Related Work, hai bảng so sánh và §4.5. Yeh & Lien chưa đọc được toàn văn nên chỉ trích theo mô tả chính thức của bộ dữ liệu.
 - Bản ẩn danh không còn in mã commit.
