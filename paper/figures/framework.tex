@@ -15,8 +15,8 @@
 \coordinate (split) at (6,-0.95);
 \draw (raw.south) -- node[tag,right=2pt] {one stratified split} (split);
 % partitions
-\node[box] (de) at (1.5,-1.9) {\textbf{Development}\\(3{,}000)\\explained set $E$};
-\node[box] (tr) at (4.5,-1.9) {\textbf{Train}\\(18{,}000)\\background set $B$};
+\node[box] (de) at (1.2,-1.9) {\textbf{Development}\\(3{,}000)\\explained set $E$};
+\node[box] (tr) at (4.5,-1.9) {\textbf{Train}\\(18{,}000)\\pool and set $B$};
 \node[box] (ca) at (7.5,-1.9) {\textbf{Calibration}\\(3{,}000)\\calibrator fitting};
 \node[box] (te) at (10.5,-1.9) {\textbf{Test}\\(6{,}000)\\evaluation only};
 \draw (de.north |- split) -- (te.north |- split);
@@ -24,7 +24,7 @@
 % fitting
 \node[box] (fit) at (4.5,-3.75) {LR, tree and\\XGBoost on 10\\bootstrap draws};
 \node[rq] (cal) at (7.5,-3.75) {Platt and isotonic\\calibrators};
-\draw[arr] (tr) -- (fit);
+\draw[arr] (tr) -- node[tag,right=1pt] {pool, without $B$} (fit);
 \draw[arr] (ca) -- (cal);
 \draw[arr] (fit) -- (cal);
 % evaluation
@@ -32,15 +32,19 @@
  {\textbf{RQ3:} global SHAP importance\\and its stability across draws};
 \node[rq,text width=4.9cm] (ev) at (9,-5.75)
  {\textbf{RQ1--RQ2:} test-set metrics\\\mbox{ROC-AUC}, AP, Brier, ECE};
-\draw[arr] (de) -- (de |- sh.north);
-\draw[arr] (fit) -- node[tag,right=1pt] {uncalibrated} (fit |- sh.north);
-\draw[arr] (cal) -- node[tag,right=1pt] {raw and calibrated} (cal |- ev.north);
+% B goes to SHAP only, never into a fit
+\draw[arr] (tr.west) -- (2.85,-1.9) -- node[tag] {$B$} (2.85,-1.9 |- sh.north);
+\draw[arr] (de) -- node[tag] {$E$} (de |- sh.north);
+\draw[arr] (fit) -- node[tag,left=1pt] {raw} (fit |- sh.north);
+% raw scores reach the test evaluation directly, not through the calibrators
+\draw[arr] ([xshift=.7cm]fit.south) -- ++(0,-.35) -| node[tag,pos=.25,below=1pt] {raw} ([xshift=-2.1cm]ev.north);
+\draw[arr] (cal) -- node[tag,right=1pt] {calibrated} (cal |- ev.north);
 \draw[arr] (te) -- (te |- ev.north);
 % synthesis
 \node[box,text width=7cm,minimum height=0.8cm] (in) at (6,-7.4) {Integrated comparative analysis (RQ1--RQ3)};
 \draw[arr] (sh.south) -- (sh.south |- in.north);
 \draw[arr] (ev.south) -- (ev.south |- in.north);
 \end{tikzpicture}}
-\caption{Research framework. The data are split once into four partitions with separate roles: models are fitted on bootstrap draws of the training partition, calibrators on the calibration partition, and SHAP values are computed for the explained set $E$ from the development partition, with a background set $B$ held out of the training partition. The test partition is used only for the final evaluation. Blue boxes: discrimination and calibration; green box: explanation.}
+\caption{Research framework. The data are split once into four partitions with separate roles: models are fitted on bootstrap draws of the training partition, calibrators on the calibration partition, and SHAP values are computed for the explained set $E$ from the development partition, with a background set $B$ that is removed from the training partition before any fit. Raw and calibrated scores are both evaluated on the test partition. Blue boxes: discrimination and calibration; green box: explanation.}
 \label{fig:framework}
 \end{figure}

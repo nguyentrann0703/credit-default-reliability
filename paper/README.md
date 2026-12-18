@@ -6,7 +6,7 @@ Working draft of the English paper for the DSAI study. The structure follows the
 
 | Path | Content |
 |---|---|
-| `main.tex` | Preamble, title block (authors and affiliations are TODO), section includes |
+| `main.tex` | Preamble, title block (authors and affiliation), section includes |
 | `sections/*.tex` | Abstract, §1–§5, declarations (TODO), appendix and supplementary floats |
 | `sections/floats_results.tex` | Tables 5–8, contrast tables, Figures 2–5 and the importance figure |
 | `references.bib` | Works from `docs/prereport/v06/source-log.csv`; read scope is in `docs/related_work_matrix.csv` |
@@ -47,7 +47,7 @@ python3 -I paper/scripts/render_figures.py \
 `paper/lncs/` holds the shorter version. Its §1–§5 body has a 12-page presentation target; the current readable layout may exceed it, including body floats. References and appendices follow. This target does not establish compliance with an unspecified venue. Both versions reuse the same generated rows and numeric evidence. Experimental setup is in Methodology and Appendix C, and RQ3 spans importance and stability subsections; numbering need not duplicate the outline exactly.
 
 - `lncs/sections/*.tex` hold the shortened prose, rewritten from the long version. `lncs/floats_*.tex` hold the condensed Table 2, Figure 1, Tables 3–4 and the result floats.
-- `lncs/appendix.tex` holds A, data description; B, an expanded comparison of the selected credit-scoring studies and preprocessing; C, extended methodology; D, paired contrasts and full importance profiles; E, balanced results; F, enlarged private reconstruction panels. Enlarged calibrated reliability panels complement the raw panel in the body.
+- `lncs/appendix.tex` holds A, data description; B, an expanded comparison of the selected credit-scoring studies and preprocessing; C, extended methodology; D, paired contrasts and full importance profiles; E, balanced results; F, full 23-feature SHAP summary plots (private local panels). Enlarged calibrated reliability panels complement the raw panel in the body.
 - Build: `sh paper/lncs/build.sh`. It runs pdflatex and bibtex with no shell escape. `llncs.cls` and `splncs04.bst` are read from `LNCS_DIR`, by default `~/Downloads/LaTeX2e+Proceedings+Template+ZIP`; they are not vendored.
 - Double-blind: set `\anonymoustrue` in `lncs/main.tex`.
 - Figure 4 is taken from git-ignored `paper/local/` when present, as in the long version.
@@ -55,7 +55,7 @@ python3 -I paper/scripts/render_figures.py \
 ## Open items
 
 - Figure 4 uses a separate post-loss reconstruction of draw 2101, not restored originals or a verified per-client match to them. Panels and PDFs containing them remain private local review material. Local read/render authorization does not permit public upload or redistribution. A build without the new local files displays a placeholder.
-- Authors, affiliations, ORCID iDs, contributions, funding, competing interests, ethics, code availability and acknowledgements are marked `\todo{...}`. The owner must supply them.
+- Author names, ORCID iDs and the affiliation are filled in and need a final check by the authors. Contributions, funding, competing interests, ethics, code availability and acknowledgements are marked `\todo{...}`. The owner must supply them.
 
 ## Saved-Only Presentation Refresh
 
