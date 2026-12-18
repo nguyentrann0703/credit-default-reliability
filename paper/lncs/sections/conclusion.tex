@@ -4,7 +4,7 @@
 For RQ1, XGBoost ranked customers best, with LR close and the tree lowest. For RQ2, XGBoost had the lowest raw uniform Brier and estimated ECE, but all paired raw-uniform ECE intervals included zero. Platt changed little; only Tree isotonic had a uniform calibrator-minus-raw ECE interval wholly below zero. For RQ3, global SHAP rankings were most stable for XGBoost and least stable for the tree.
 
 \subsection{Contributions and Practical Implications}\label{sec:contributions}
-We contribute a protocol with separate roles for selection, calibration, explanation and testing, paired evidence on discrimination and calibration, and a controlled-resampling analysis of explanation stability; practical suggestions are given in Section~\ref{sec:res-integrated}.
+Evaluating the three properties together showed where they agree and where they do not, which discrimination alone would have hidden. In practice, we suggest checking the calibration of raw scores before adding a calibrator, since calibration here helped mainly where raw scores were distorted, and reporting the stability of feature rankings across training samples alongside the rankings themselves.
 
 \subsection{Limitations}\label{sec:limitations}
 The results come from one Taiwan 2005 dataset and one fixed split, so transfer across portfolios, periods or splits is untested. SHAP values are approximations with an independent masker, which ignores dependence among features. Undocumented category codes and duplicate profiles were retained, and fairness was not analysed, although \feat{SEX} is in LR's top ten. The protocol was locked internally, not preregistered.

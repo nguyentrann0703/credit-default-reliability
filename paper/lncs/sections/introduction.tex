@@ -15,7 +15,7 @@ The objective is to compare logistic regression (LR), a shallow decision tree (t
 \end{description}
 
 \subsection{Research Contributions}\label{sec:intro-contrib}
-The study makes three contributions. First, it applies a protocol designed to avoid leakage, in which selection, calibration, explanation and testing use separate data partitions. Second, it provides paired evidence on discrimination and calibration for the three model families, reporting training variability and conditional test-sampling uncertainty separately. Third, it measures the stability of global SHAP rankings under controlled resampling of the training data.
+The study makes three contributions. First, it compares three model families on discrimination, calibration and explanation stability under one protocol, using the same training draws and test resamples so that differences are paired. Second, it shows when post-hoc calibration mattered in this setting: under uniform weights only the tree gained a clear ECE improvement, whereas under class-balanced weights calibration removed most of the 0.191--0.204 higher ECE. Third, it measures the stability of global SHAP rankings by varying only the training sample, with the background set, explained clients, feature units and output scale held fixed across all three families, and it accounts for features with zero importance in the tree.
 
 \subsection{Paper Organization}\label{sec:intro-org}
 Section~\ref{sec:related} reviews related work and Section~\ref{sec:method} describes the data, models and evaluation; Section~\ref{sec:results} reports and discusses the results for each research question, and Section~\ref{sec:conclusion} concludes.
