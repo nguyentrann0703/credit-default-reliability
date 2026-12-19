@@ -1,0 +1,218 @@
+\section*{Supplementary Material}\phantomsection\label{sec:appendix}
+
+\subsection*{Data Description}
+
+\begin{table}[htbp]
+\edef\restoretable{\noexpand\setcounter{table}{\number\value{table}}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{data.\arabic{table}}
+\caption{Description of the UCI Default of Credit Card Clients data. Full-file audit; no records removed or modified.}\label{tab:appdata}
+\restoretable
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Characteristic & Value & Limitation / handling \\
+\midrule
+Dataset & Default of Credit Card Clients, UCI Machine Learning Repository~\citep{yeh2009uci} & Taiwanese credit-card clients; external validity limited \\
+Unit of observation & One credit-card client record & Distinct IDs do not prove distinct predictor profiles \\
+Period & Predictors April--September 2005; target is default in the following month & Historical population; no temporal validation \\
+Size & 30{,}000 records; 25 columns (ID, 23 predictors, target) & One fixed stratified split \\
+Target & \feat{default payment next month}: 1 = default (6{,}636; 22.12\%), 0 = non-default (23{,}364) & Not a causal outcome definition \\
+Feature groups & Credit limit; demographics (\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE}, \feat{AGE}); repayment status (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}); bill amounts (\feat{BILL\_AMT1}--\feat{6}); previous payments (\feat{PAY\_AMT1}--\feat{6}) & Amounts in New Taiwan dollars; age in years \\
+Undocumented codes & \feat{PAY} $-2$ and $0$; \feat{EDUCATION} 0, 5, 6; \feat{MARRIAGE} 0 & Retained as observed categories; no meaning is assigned \\
+Duplicates & 56 extra rows repeat another row's predictors (35 also the label); 21 predictor profiles carry conflicting labels & Retained (distinct IDs); duplicates may span partitions \\
+Missing values & 0 missing cells & Audit of the entire file \\
+File integrity & Raw XLS SHA-256 \texttt{30c6be3a\ldots82700933} & Raw file kept outside the repository \\
+Source check & Dataset and variable information re-checked 2026-12-16 & UCI landing page date differs from the 2009 citation year \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Supplementary Results: Primary Uniform Branch}
+
+Paired contrasts underlying Sections~\ref{sec:res-perf} and~\ref{sec:res-cal}, and the full 23-feature importance profile underlying Section~\ref{sec:res-shap}.
+
+\begin{table}[htbp]
+\caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional customer-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
+\label{tab:contrast-models}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/contrast-models-rows.tex}
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (primary uniform branch). Layout as in Table~\ref{tab:contrast-models}.}
+\label{tab:contrast-cal}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/contrast-cal-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/importance-lr-readable.pdf}
+\caption{LR: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\label{fig:importance}
+\label{fig:importance-lr}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/importance-tree-readable.pdf}
+\caption{Tree: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\label{fig:importance-tree}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/importance-xgb-readable.pdf}
+\caption{XGBoost: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\label{fig:importance-xgb}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
+\caption{Uniform branch: Platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:rel-cal-platt}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figure3-panel3.pdf}
+\caption{Uniform branch: isotonic reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:rel-cal-isotonic}
+\end{figure}
+
+\clearpage
+\subsection*{Supplementary Results: Class-Balanced Weighting}
+
+The tables and figures below report the supplementary class-balanced branch (RQ1/RQ2 only). Hyperparameters were selected separately by weighting and happened to coincide. Separate fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
+
+\begin{table}[htbp]
+\caption{Supplementary: predictive performance, class-balanced branch. Layout as in Table~\ref{tab:perf}.}
+\label{tab:S1}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Variant & ROC-AUC mean (SD) & ROC-AUC 95\% CI & AP mean (SD) & AP 95\% CI \\
+\midrule
+\rows{generated/tableS1-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Supplementary: probability calibration, class-balanced branch. Layout as in Table~\ref{tab:cal}.}
+\label{tab:S2}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI \\
+\midrule
+\rows{generated/tableS2-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Supplementary: calibrator minus raw contrasts within the class-balanced branch. Layout as in Table~\ref{tab:contrast-models}.}
+\label{tab:S-contrast}
+\centering\scriptsize\setlength{\tabcolsep}{1pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/contrast-cal-balanced-rows.tex}
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Supplementary: balanced minus uniform weighting for the same model and output variant (paired over the shared test resamples).}
+\label{tab:S-weight}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
+\toprule
+Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{generated/weight-deltas-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figureS1-panel1.pdf}
+\caption{Supplementary balanced branch: ROC. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\label{fig:S1}
+\label{fig:S1-roc}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figureS1-panel2.pdf}
+\caption{Supplementary balanced branch: precision--recall. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\label{fig:S1-pr}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figureS2-panel1.pdf}
+\caption{Supplementary balanced branch: raw reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\label{fig:S2}
+\label{fig:S2-raw}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figureS2-panel2.pdf}
+\caption{Supplementary balanced branch: Platt reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:S2-platt}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/figureS2-panel3.pdf}
+\caption{Supplementary balanced branch: isotonic reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
+\label{fig:S2-iso}
+\end{figure}
+
+
+
+
+
+\clearpage
+\subsection*{Enlarged SHAP Summary Plots}
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel withheld in this build. Private local reconstruction files are required.}}}
+\caption{LR: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\label{fig:shap-summary-large}
+\label{fig:shap-large-lr}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel withheld in this build. Private local reconstruction files are required.}}}
+\caption{Tree: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\label{fig:shap-large-tree}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\IfFileExists{local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel withheld in this build. Private local reconstruction files are required.}}}
+\caption{XGBoost: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\label{fig:shap-large-xgb}
+\end{figure}

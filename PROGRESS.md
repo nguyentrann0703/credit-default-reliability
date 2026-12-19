@@ -17,6 +17,16 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | 96 kiểm thử đạt sau bản sửa PR #14, 20.093 kiểm độc lập trên hiện vật diễn tập đã lưu. Main 10 seeds và test cuối chưa chạy. [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md) |
 | Kho mã GitHub | Kho riêng tư. PR #12 đã merge pipeline dev v0.6. PR #14 đã merge bộ chạy theo stage | [PR #15](https://github.com/nguyentrann0703/credit-default-reliability/pull/15) ghi khóa nội bộ và phân vai, đang hoàn tất bàn giao |
 
+## Ghi nhận 16/12/2026 — Bản thảo paper LaTeX tiếng Anh (issue #42)
+
+Đã soạn bản thảo tiếng Anh đầy đủ trong [paper/](paper/README.md), theo dàn ý §1–§5 của đề cương, trên lớp Springer SVMult (lựa chọn làm việc, chưa vendor vào Git). Bảng 2–8, Hình 1–5, Appendix Table 1 và phụ lục balanced đều có. Mọi số kết quả lấy qua macro sinh từ CSV bằng chứng đã kiểm SHA-256. Hình 2/3/5 và hình importance được vẽ lại bằng tiếng Anh từ aggregate đã lưu, chỉ là trình bày lại. Không có thao tác ML mới.
+
+Build `sh paper/build.sh` (pdflatex + bibtex, không shell escape) cho PDF 40 trang: 0 lỗi, 0 tham chiếu hoặc trích dẫn chưa định nghĩa, 0 overfull box. Các trang bảng/hình đã được xem trực quan.
+
+**Giới hạn:** Hình 4 (beeswarm SHAP) vẫn là placeholder vì chưa có quyền dùng. Tác giả, đơn vị, ORCID và các phần tuyên bố còn ở dạng TODO. Tổng quan chỉ dựa trên 22 công trình theo phạm vi đã đọc. Thư mục run riêng chứa curve grids/reliability không còn trên máy tại thời điểm hoàn tất, nên muốn tái tạo Hình 2/3 cần khôi phục bản sao của thư mục đó.
+
+**Tiếp theo:** chủ sở hữu bổ sung tác giả và tuyên bố, quyết định về Hình 4 và template, rồi rà soát nội dung.
+
 ## Ghi nhận 16/12/2026 — Thực nghiệm chính v0.6 đã chấm và xuất bằng chứng
 
 Run `main-v06-20261216-r01` dùng source sạch
@@ -528,3 +538,20 @@ Recheck chờNeonmedium theo chỉđạo mới; reviewAstra giữlịch sử. PR
 Owner yêu cầu squash merge sau Neon medium recheck PASS. PR32, PR33, PR35 và PR39 đã merge theo phụ thuộc; PR37 đang tích hợp phần trình bày cuối. Review độc lập nằm ngoài repo: DSAI-full-run-fix-review-20261216/fix-review-vi.md, DSAI-final-results-review-20261216/final-results-review-vi.md và DSAI-prereport-neon-recheck-20261216/review-vi.md; không giả lập formal GitHub approval. Các ghi chú chờ review ở mốc trước giữ nguyên như lịch sử.
 
 Chỉ xử lý tích hợp branch và PROGRESS, giữ đủ các mục của cả năm PR; source khoa học/tests/config/protocol vẫn khớp frozen C8abc721, bằng chứng E1fc7077 nguyên byte. Mỗi merge kiểm lại GitHub state, threads, checks và nội dung main. Không có checks được cấu hình, không gọi là CI xanh. G5 vẫn partial: 22 công trình, 20 đọc đoạn toàn văn chọn lọc và 2 abstract-only. Không ML mới, chưa viết/nộp báo cáo, không tự khởi công drafting hoặc nghiệm thu Item156. Receipt và kiểm sau merge lưu ngoài repo tại DSAI-prereport-merge-20261216; coordinator xác nhận đóng các mục phù hợp sau khi kiểm xong.
+
+## Ghi nhận 17/12/2026 — Item166 sửa bản thảo và hình trình bày
+
+Tiếp quản WIP đã sao lưu ngoài Git, tiếp nối PR43/issue42 và PR46/issue45 stacked. Sửa mô tả calibrator fit riêng trên calibration3000 cố định, CI chỉ resample test với models/maps cố định, tình trạng mất artifacts gốc và reconstruction Figure4 riêng. Giới hạn lại ECE/Jensen, literature gap/citations, balanced fits và SHAP zero/ties; giữ đủ ba RQ và ba mô hình. Headings được làm sạch, danh sách câu hỏi đầy đủ giữ nguyên và nhãn RQ in đậm.
+
+Figure1 sửa dataflow; các đường cong còn giữ được tách panel vector có kiểm hash/overlay, không suy lại CSV đã mất. Figure5/importance vẽ từ CSV còn giữ. Figure4 chỉ render saved phi thành tên dẫn xuất mới, đủ ba mô hình, top5 theo cùng quy tắc trong thân và đủ23 ở phụ lục; ba PNG/receipt gốc không đổi. PDF chứa Figure4 chỉ local review, không upload hoặc nộp. Source C8abc721, evidence E1fc7077, protocol và số liệu/CI/SD giữ nguyên; 0 fit, predict, calibration, SHAP compute, CV hoặc bootstrap mới.
+
+Kiểm: generator tái tạo11/11 tệp khớp byte; hai hash-negative guards chặn đúng; các câu hỏi RQ nguyên nghĩa/nguyên câu và macro keys hợp lệ. Cả hai build thành công; không overfull, undefined citations/refs, duplicate anchors, missing glyphs hoặc oversized floats. PDF dài55trang, thân kết thúc35; LNCS40trang, thân kết thúc15, vượt mục tiêu12 ba trang. Còn cảnh báo underfull và khoảng trắng được ghi trong audit, không ép font/lề để đạt12. Hai bảng related-work bản dài dùng trang landscape sau khi kiểm PDF phát hiện caption bị cắt; không đổi nội dung bảng.
+
+Checklist31finding + headings, PDF hashes, build logs, renders và receipts ở hồ sơ local `DSAI-paper-sol-fixes-20261216` ngoài Git. Coordinator nhận frozen heads để tổ chức Neon high review; chưa tự approve/merge hoặc nghiệm thu nghiên cứu. Còn chờ owner chốt metadata/declarations, quyền phát hành Figure4 và venue/thể lệ; reviewer cần xem kích thước kỹ thuật/ngoại lệ theo CONTRIBUTING. Không gọi bản thảo submission-ready hoặc hoàn tất toàn bộ Task nghiên cứu.
+
+
+## Ghi nhận 17/12/2026 — Item166 polish sau Neon high
+
+Sửa 4 Important và 8 Minor từ review frozen PR43 73106ed1 / PR46 5ea216fd: dấu AP/AUC, nhãn/tham chiếu mọi panel tách, caption theo đúng mô hình, routing Figure1, phạm vi đọc chọn lọc 20 toàn văn/2 abstract, lỗi biên tập và fallback Appendix F. Figure4 ghép ba hàng từ phi đã lưu, một trục x/colorbar; Figure5 gọn từ CSV với tên dẫn xuất mới. Giữ ảnh/receipt/phi gốc, source C/evidence E/protocol/generated nguyên byte; 0 model load hoặc ML mới.
+
+Hai bản private local và bản sao public không có paper/local đều được build/kiểm riêng. Không ép font/lề, không chuyển sản phẩm thân bài sang phụ lục; mục tiêu LNCS 12 trang chưa đạt. Hồ sơ `DSAI-paper-sol-fixes-20261216/neon-high-polish` ngoài Git ghi PDF/hash/số trang, log, visual tất cả trang, receipt, checklist12finding và delta diff cho Neon high recheck. Ngoại lệ400 được reviewer đồng ý cho frozen heads cũ; delta mới chờ review riêng, không coi là PR approval hoặc quyền merge. Metadata/declarations, quyền phát hành Figure4 và venue vẫn chờ owner.

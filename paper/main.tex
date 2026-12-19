@@ -1,0 +1,62 @@
+%% Beyond Discrimination -- English manuscript (working draft).
+%% Class: Springer SVMult 5.4 contribution (svmult.cls is NOT vendored; see paper/README.md).
+%% Build without shell escape: see paper/build.sh.
+\documentclass{svmult}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Times text with Latin Modern math/sans/mono (mathptmx small sizes need rsfs, absent here).
+\renewcommand{\rmdefault}{ptm}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{flafter}% floats never precede their position in the text
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{rotating}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.misc}
+\usepackage[round]{natbib}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\input{generated/macros.tex}
+% \V{key} prints a value generated from hash-checked evidence; missing keys print ?? and warn.
+\newcommand{\V}[1]{\ifcsname v:#1\endcsname\csname v:#1\endcsname\else\textbf{??}\PackageWarning{paper}{Missing value #1}\fi}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\feat}[1]{\texttt{#1}}
+% Primitive input so generated rows can sit inside tabular environments.
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+
+\title*{Beyond Discrimination: Evaluating Predictive Performance, Probability Calibration, and Explanation Stability in Credit Default Prediction}
+\titlerunning{Beyond Discrimination}
+\author{\todo{Author names, order and ORCID iDs to be confirmed by the owner}}
+\authorrunning{Local review draft}
+\institute{\todo{Affiliation(s) and corresponding e-mail to be confirmed by the owner}}
+
+\maketitle
+
+\input{sections/abstract.tex}
+
+\input{sections/introduction.tex}
+\input{sections/related_work.tex}
+\input{sections/methodology.tex}
+\input{sections/results.tex}
+\input{sections/conclusion.tex}
+\clearpage
+\input{sections/declarations.tex}
+
+\bibliographystyle{spbasic}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix.tex}
+
+\end{document}

@@ -1,0 +1,186 @@
+"""Emit LaTeX tables and number macros from hash-checked v0.6 aggregates.
+
+Presentation only: reads saved aggregate CSVs, performs no fitting,
+prediction, calibration, SHAP, bootstrap or evaluation.
+"""
+import argparse
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+
+EVID = Path('results/evidence/main-v06-20261216')
+PRE = Path('docs/prereport/v06')
+PINNED = {PRE / 'contrasts.csv': '74904b4b772517c85d124f74fd35463427eb9f1ff0ff296b2b842f0999f99b6b'}
+MODELS = ('lr', 'tree', 'xgb')
+NAME = dict(lr='LR', tree='Tree', xgb='XGBoost')
+VARIANTS = ('raw', 'platt', 'isotonic')
+VNAME = dict(raw='Raw', platt='Platt', isotonic='Isotonic')
+METRICS = ('roc_auc', 'average_precision', 'brier', 'ece')
+MEASURES = ('spearman', 'jaccard_5', 'jaccard_positive_5', 'jaccard_10', 'jaccard_positive_10')
+
+
+def read(path, expected):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError(f'SHA256 mismatch: {path}')
+    return list(csv.DictReader(io.StringIO(data.decode())))
+
+
+def f4(x):
+    text = f'{float(x):.4f}'
+    return '0.0000' if text == '-0.0000' else text.replace('-', '$-$')
+
+
+def sgn(x):
+    x = float(x)
+    if f'{abs(x):.4f}' == '0.0000':
+        return '0.0000'  # rounds to zero: no sign shown
+    return ('$+$' if x >= 0 else '$-$') + f'{abs(x):.4f}'
+
+
+def ci(lo, hi):
+    return f'[{f4(lo)}, {f4(hi)}]'
+
+
+def stack(d, lo, hi):
+    return r'\begin{tabular}[t]{@{}c@{}}' + sgn(d) + r'\\{' + ci(lo, hi) + r'}\end{tabular}'
+
+
+def load():
+    art = json.loads((EVID / 'provenance.json').read_text())['artifacts_sha256']
+    names = ('final-metrics-ci.csv', 'cross-weight-deltas.csv', 'table7.csv', 'table8.csv',
+             'stability-flags.csv')
+    d = {n: read(EVID / n, art[n]) for n in names}
+    d['contrasts'] = read(PRE / 'contrasts.csv', PINNED[PRE / 'contrasts.csv'])
+    return d
+
+
+def macros(d):
+    out = []
+    put = lambda k, v: out.append(f'\\expandafter\\def\\csname v:{k}\\endcsname{{{v}}}')
+    for r in d['final-metrics-ci.csv']:
+        k = f"{r['branch']}/{r['model']}/{r['variant']}/{r['metric']}"
+        put(k + ':mean', f4(r['mean'])); put(k + ':sd', f4(r['sd']))
+        put(k + ':lo', f4(r['ci95_low'])); put(k + ':hi', f4(r['ci95_high']))
+    for r in d['contrasts']:
+        k = f"{r['left']}-{r['right']}/{r['metric']}"
+        put(k + ':d', sgn(r['delta'])); put(k + ':ci', ci(r['low'], r['high']))
+    for r in d['cross-weight-deltas.csv']:
+        k = f"w/{r['model']}/{r['variant']}/{r['measure']}"
+        put(k + ':d', sgn(r['delta'])); put(k + ':ci', ci(r['low'], r['high']))
+    for r in d['table8.csv']:
+        put(f"s/{r['model']}/{r['measure']}:mean", f4(r['mean']))
+        put(f"s/{r['model']}/{r['measure']}:se", f4(r['jackknife_se']))
+    for r in d['table7.csv']:
+        put(f"f/{r['model']}/{r['feature']}:mean", f4(r['mean']))
+        put(f"f/{r['model']}/{r['feature']}:rank", r['rank'])
+    return out
+
+
+def metric_table(d, branch, metrics):
+    idx = {(r['branch'], r['model'], r['variant'], r['metric']): r for r in d['final-metrics-ci.csv']}
+    rows = []
+    for m in MODELS:
+        for i, v in enumerate(VARIANTS):
+            cells = [NAME[m] if i == 0 else '', VNAME[v]]
+            for metric in metrics:
+                r = idx[(branch, m, v, metric)]
+                if int(r['seeds']) != 10:
+                    raise ValueError('expected 10 seeds')
+                cells += [f"{f4(r['mean'])} ({f4(r['sd'])})", ci(r['ci95_low'], r['ci95_high'])]
+            rows.append(' & '.join(cells) + r' \\')
+        rows.append(r'\addlinespace' if m != MODELS[-1] else '')
+    return '\n'.join(rows)
+
+
+def contrast_table(d, scope, pairs):
+    idx = {(r['scope'], r['left'], r['right'], r['metric']): r for r in d['contrasts']}
+    rows = []
+    for label, left, right in pairs:
+        cells = [label]
+        for metric in METRICS:
+            r = idx.get((scope, left, right, metric))
+            cells.append('--' if r is None else stack(r['delta'], r['low'], r['high']))
+        rows.append(' & '.join(cells) + r' \\[2pt]')
+    return '\n'.join(rows)
+
+
+def weight_table(d):
+    idx = {(r['model'], r['variant'], r['measure']): r for r in d['cross-weight-deltas.csv']}
+    if len(idx) != 36:
+        raise ValueError('expected 36 weight deltas')
+    rows = []
+    for m in MODELS:
+        for v in VARIANTS:
+            cells = [f'{NAME[m]} {VNAME[v]}']
+            cells += [stack(idx[(m, v, k)]['delta'], idx[(m, v, k)]['low'], idx[(m, v, k)]['high'])
+                      for k in METRICS]
+            rows.append(' & '.join(cells) + r' \\[2pt]')
+    return '\n'.join(rows)
+
+
+def table7(d):
+    by = {m: sorted((r for r in d['table7.csv'] if r['model'] == m), key=lambda r: int(r['rank']))
+          for m in MODELS}
+    if any(len(v) != 23 for v in by.values()):
+        raise ValueError('expected 23 features per model')
+    esc = lambda s: s.replace('_', r'\_')
+    rows = []
+    for i in range(10):
+        cells = [str(i + 1)]
+        for m in MODELS:
+            r = by[m][i]
+            cells += [r'\texttt{' + esc(r['feature']) + '}', f"{f4(r['mean'])} ({f4(r['std'])})"]
+        rows.append(' & '.join(cells) + r' \\')
+    return '\n'.join(rows)
+
+
+def table8(d):
+    idx = {(r['model'], r['measure']): r for r in d['table8.csv']}
+    rows = []
+    for m in MODELS:
+        cells = [NAME[m]]
+        for k in MEASURES:
+            r = idx[(m, k)]
+            if (r['valid_pairs'], r['na_pairs']) != ('45', '0'):
+                raise ValueError('expected 45 valid pairs')
+            cells.append(f"{f4(r['mean'])} ({f4(r['jackknife_se'])})")
+        flags = [r for r in d['stability-flags.csv'] if r['model'] == m]
+        nz = [int(r['n_nonzero']) for r in flags]
+        cells.append(f'{min(nz)}--{max(nz)}')
+        rows.append(' & '.join(cells) + r' \\')
+    return '\n'.join(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--output', type=Path, default=Path('paper/generated'))
+    out = ap.parse_args().output
+    d = load()
+    pair = lambda b, a, c: (f'{NAME[a]} $-$ {NAME[c]}', f'{b}/{a}/raw', f'{b}/{c}/raw')
+    cal = lambda b: [(f'{NAME[m]} {VNAME[v]} $-$ Raw', f'{b}/{m}/{v}', f'{b}/{m}/raw')
+                     for m in MODELS for v in VARIANTS[1:]]
+    files = {
+        'macros.tex': '\n'.join(macros(d)),
+        'table5-rows.tex': metric_table(d, 'uniform', METRICS[:2]),
+        'table6-rows.tex': metric_table(d, 'uniform', METRICS[2:]),
+        'tableS1-rows.tex': metric_table(d, 'balanced', METRICS[:2]),
+        'tableS2-rows.tex': metric_table(d, 'balanced', METRICS[2:]),
+        'contrast-models-rows.tex': contrast_table(d, 'primary', [pair('uniform', 'xgb', 'lr'),
+                                                                 pair('uniform', 'xgb', 'tree'),
+                                                                 pair('uniform', 'lr', 'tree')]),
+        'contrast-cal-rows.tex': contrast_table(d, 'primary', cal('uniform')),
+        'contrast-cal-balanced-rows.tex': contrast_table(d, 'supplement', cal('balanced')),
+        'weight-deltas-rows.tex': weight_table(d),
+        'table7-rows.tex': table7(d),
+        'table8-rows.tex': table8(d),
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in files.items():
+        (out / name).write_text('% Generated by paper/scripts/make_tables.py; do not edit.\n' + text.rstrip() + '\n')
+
+
+if __name__ == '__main__':
+    main()

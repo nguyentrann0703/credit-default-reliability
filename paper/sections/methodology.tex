@@ -1,0 +1,141 @@
+\section{Methodology}
+\label{sec:method}
+
+This section describes the evaluation design. Every analytic choice reported here was fixed before the test partition was scored. The protocol (version~0.6) was locked internally on 14~December 2026, after the data audit, the historical cross-validation and the development checks, and before the main run and test scoring. It was not preregistered. The scope follows the research questions, dataset, model families and evaluation dimensions of the study outline.
+
+\subsection{Overall Research Framework}
+\label{sec:method-framework}
+
+The evaluation links discrimination and calibration on the fixed test partition with explanation stability on fixed development reference clients, addressing the questions in Section~\ref{sec:intro-rq}.
+
+Figure~\ref{fig:framework} summarises the framework. A single stratified split divides the clients into four fixed partitions with distinct roles. Preprocessing is fitted on training data only. Each model family is refitted on ten stratified bootstrap draws of the training pool, under two sample-weighting schemes. Post-hoc calibrators are fitted on a separate calibration partition. Discrimination and calibration (RQ1, RQ2) are scored on the test partition; SHAP values (RQ3) are computed for the uncalibrated, uniformly weighted models on a fixed explained set drawn from the development partition. The three branches are combined in a comparative analysis (Section~\ref{sec:res-integrated}). No stage learns any quantity from the test partition, and the diagram does not permit one to.
+
+\input{figures/framework.tex}
+
+\subsection{Dataset Description and Preprocessing}
+\label{sec:method-data}
+
+\paragraph{Data.} The study uses the Default of Credit Card Clients dataset of \citet{yeh2009uci}, distributed by the UCI Machine Learning Repository under a {CC~BY}~4.0 licence (DOI 10.24432/C55S3H). Each row is one credit card client in Taiwan; the 23 predictors cover the credit limit, demographics, six monthly repayment-status indicators (April--September 2005), six bill amounts and six previous payments, and the target indicates default in the following month (1 = default). We use the original file and verify its SHA-256 checksum (\texttt{30c6be3a\ldots 82700933}). Table~\ref{tab:data} gives the audited characteristics. The audit is descriptive; none of it is used to fit a preprocessing step.
+
+\begin{table}[tbp]
+\caption{Dataset characteristics measured on the original file.}
+\label{tab:data}
+\centering\scriptsize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Characteristic & Value \\
+\midrule
+Rows (clients) & 30{,}000 \\
+Columns (ID + 23 predictors + target) & 25 \\
+Missing cells & 0 \\
+Class 0 (non-default) & 23{,}364 \\
+Class 1 (default) & 6{,}636 \\
+Default rate & 22.12\% \\
+Extra rows with duplicated ID or full row & 0 \\
+Extra rows duplicating another row's predictors & 56 \\
+\quad of which also duplicating the label & 35 \\
+Predictor profiles with conflicting labels & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The audit identified several features that we retain rather than repair. Fifty-six extra rows repeat the predictor vector of another row under a different ID (35 of them also repeat the label), and 21 predictor profiles carry conflicting labels; distinct IDs do not establish that two records are the same customer, so no row is deleted. Some categorical codes are undocumented in the source (\feat{PAY\_*} values $-2$ and $0$, \feat{EDUCATION} values 0, 5 and 6, \feat{MARRIAGE} value 0); they are kept as observed and no meaning is assigned to them. Negative bill amounts and extreme values are also kept. Because duplicate profiles may fall in different partitions, a small amount of cross-partition overlap remains; this is a limitation (Section~\ref{sec:res-limits}), and no client is moved after seeing any score.
+
+\paragraph{Preprocessing.} Table~\ref{tab:prep} summarises the treatment. The same pipeline is used for all three model families: the identifier is excluded; \feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE} and all six repayment-status variables (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}) are one-hot encoded with levels learned from the fitting sample; categories unseen at fit time map to an all-zero group and are counted; the remaining numeric variables are standardised. There is no clipping, deletion, imputation or oversampling (SMOTE). Encoder and scaler are fitted on the training sample of the stage in question (a cross-validation fold-train sample or a bootstrap training draw), never on calibration, development or test clients, and preprocessing is always fitted without sample weights. Fitting preprocessing inside the training stage is the standard guard against leakage \citep{sklearnpitfalls}.
+
+\begin{table}[tbp]
+\caption{Data preprocessing summary (internally locked protocol v0.6).}
+\label{tab:prep}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Component & Handling & Fit scope \\
+\midrule
+ID and target & ID excluded from the predictors; the target is used only for fitting and scoring & ID never a predictor \\
+Raw audit & All 30{,}000 records audited; non-finite values would stop the run & Descriptive; not a preprocessing fit \\
+\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE} & Undocumented levels retained; one-hot, not scaled & Training sample of each stage \\
+Six \feat{PAY} variables & Codes $-2$ and $0$ retained without interpretation; one-hot for every family & Training sample of each stage \\
+Unseen categories & Mapped to an all-zero group; counts, rates and codes reported & Categories learned on training data only \\
+Numeric variables & Negative bills and extremes retained; standardised; no clipping, deletion or imputation & Training sample, unweighted \\
+Sample weights & Uniform (primary) or class-balanced (supplementary), passed to the estimator's fit; balanced weights $w_i=N/(2N_{c(i)})$ sum to $N$; no second class weighting & Computed from the fitting labels only \\
+Class imbalance & Retained; no SMOTE; stratified bootstrap of the training pool & Pool of 17{,}872 clients, B128 excluded \\
+Hyper-parameter selection & Six configurations chosen once from stored train-pool cross-validation; no new tuning & Train-pool cross-validation only \\
+Calibration & Platt and isotonic fitted separately for every base model & Fixed 3{,}000-client calibration partition; no test use \\
+Duplicates & 56 extra predictor-duplicate rows and 21 mixed-label groups retained; cross-partition overlap remains & No test-driven deletion \\
+SHAP units & One-hot columns masked jointly as 23 original features & Fixed B128 and E512; uniform raw models only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Partitions and their roles.} A fixed stratified split (random seed 271828; row order of the original file preserved) divides the 30{,}000 clients into four partitions that are identical for all models and seeds. \emph{Train} (18{,}000) is used for cross-validated configuration choice and for drawing training samples. A \emph{SHAP background set} B of 128 clients is reserved from Train (nested stratified draws, seeds 271833 and 271933) and removed, leaving a \emph{training pool} of 17{,}872 clients; B is therefore never used to fit a model. \emph{Calibration} (3{,}000) is used only to fit the calibrators. \emph{Development set} (3{,}000) was used for development checks, including the sensitivity checks that fixed the SHAP settings, and supplies the \emph{explained set} E of 512 clients (seeds 271834 and 271934). \emph{Test} (6{,}000) is used only for the final evaluation of discrimination and calibration. The realised proportions are 60/10/10/20, separating model hyperparameter selection, calibration, development checks and final evaluation.
+
+\subsection{Machine Learning Models}
+\label{sec:method-models}
+
+Three model families are compared. \emph{Logistic Regression} (LR) is the linear baseline, with regularisation strength controlled by the inverse penalty $C$. The \emph{Shallow Decision Tree} limits depth and leaf size. \emph{XGBoost} \citep{xgbapi} is a gradient-boosted tree ensemble with a fixed number of trees and no early stopping. All three are trained on the same fixed partitions and, for each seed, on the same bootstrap draw.
+
+Hyper-parameters were chosen once, before the main run, using five-fold stratified cross-validation on the training pool (seed 57721) with a stored grid (LR: $C\in\{0.01,0.1,1,10,100\}$; Tree: depth $\{2,3,4\}\times$ minimum leaf size $\{20,50\}$; XGBoost: depth $\{2,3\}\times$ learning rate $\{0.05,0.10\}\times$ trees $\{100,200\}$). The rule keeps all candidates whose mean ROC-AUC is within $10^{-4}$ of the best, then takes the highest mean AP, then the lowest complexity. Selection was carried out separately for each weighting scheme. The selected values are LR $C=0.1$; Tree maximum depth 4 and minimum leaf size 50; XGBoost depth 3, learning rate 0.05 and 200 trees; they coincide across the two weighting schemes, but selection was separate and the pipelines are fitted and calibrated separately. The model seed is 31415. The test partition played no role in this choice, nor in any other design decision. Earlier development used other encodings of the repayment-status variables; those results are historical and are not part of the reported experiment.
+
+\paragraph{Sample weighting.} The primary branch (RQ1--RQ3) uses uniform sample weights. A supplementary branch (RQ1 and RQ2 only) uses class-balanced weights computed on the fitting labels, with separately selected hyper-parameters that coincide with the primary branch; it has no SHAP analysis. Calibration and evaluation data always keep uniform weights and the natural class prevalence.
+
+\subsection{Predictive Performance Evaluation}
+\label{sec:method-perf}
+
+Discrimination is measured on the test partition by the area under the ROC curve (ROC-AUC) and by average precision (AP), the sum of precision weighted by recall increments for the default class \citep{saito2015}. Both are computed for every model, weighting scheme, probability variant (raw, Platt, isotonic) and seed, using the class-1 probability. Prediction is evaluated over ten training draws, and each metric is computed per seed before averaging; we do not compute a metric on probabilities averaged over seeds. ROC and precision--recall curves for the figures are interpolated on a fixed grid and are not used to define the headline metrics. Neither metric depends on a decision threshold, and no threshold is selected or reported.
+
+\subsection{Probability Calibration Evaluation}
+\label{sec:method-cal}
+
+\paragraph{Metrics.} For test clients $i=1,\dots,N$ with class-1 probability $p_i$ and label $y_i\in\{0,1\}$, the Brier score is
+\begin{equation}
+\mathrm{Brier}=\frac{1}{N}\sum_{i=1}^{N}(p_i-y_i)^2 ,
+\end{equation}
+the single-event form without a factor of two. The expected calibration error (ECE) \citep{guo2017} is computed on the class-1 probability, not on top-label confidence. We use $M=10$ equal-width bins on $[0,1]$, $B_m=[(m-1)/10,\,m/10)$ for $m<10$ and $B_{10}=[0.9,1]$, so each bin is closed on its left edge and the last bin includes 1:
+\begin{equation}
+\mathrm{ECE}=\sum_{m=1}^{M}\frac{|B_m|}{N}\,\bigl|\bar p_m-\bar y_m\bigr| ,
+\end{equation}
+where $\bar p_m$ and $\bar y_m$ are the mean predicted probability and the observed default rate in $B_m$; empty bins contribute zero. Reliability diagrams use the same bins for every model, variant and seed. Binned ECE depends on the binning scheme and is a biased estimator whose value changes under resampling \citep{roelofs2022,kumar2019}; we therefore report it together with the Brier score and reliability diagrams and read it as a descriptive summary. For surveys of calibration assessment see \citet{silvafilho2023}.
+
+\paragraph{Post-hoc calibration.} For each fitted base model the underlying model is held fixed and two calibrators are fitted independently on the 3{,}000-client calibration partition with uniform weights \citep{niculescu2005icml,sklearncal}. \emph{Platt scaling} fits a logistic regression with intercept on the logit of the clipped probability,
+\begin{equation}
+\tilde p=\sigma\bigl(a\,\mathrm{logit}(\mathrm{clip}(p,\epsilon,1-\epsilon))+b\bigr),\qquad \epsilon=10^{-6},
+\end{equation}
+with a negligible penalty ($C=10^{6}$). \emph{Isotonic regression} fits a monotone non-decreasing mapping to the raw probability; prediction uses linear interpolation between fitted knots, with flat segments, with out-of-bounds inputs clipped to the fitted range. Platt clipping and its fitted slope do not guarantee strict ranking preservation over the full domain. Because isotonic flat segments can produce ties, it can change ranking-based metrics, so all four metrics are reported for all three variants. The calibration partition is also used for no other purpose, and the choice between calibrators is not made on the test partition: both are always reported. With three model families, two weighting schemes and ten draws there are 60 base fits and 120 calibrators.
+
+\subsection{SHAP-Based Explainability Analysis}
+\label{sec:method-shap}
+
+Explanations follow \citet{lundberg2017}. To use one algorithm and one output space for all families we explain the fitted pipeline (preprocessing plus model) with the model-agnostic permutation explainer \citep{shapperm}. The output explained is the uncalibrated class-1 probability with the identity link, so that the base value plus the SHAP contributions of a client reproduces the raw probability (additivity tolerance $10^{-5}$). Calibrated outputs are not explained, which separates model variability from the effect of calibration. The explainer uses an independent masker over the 23 original features: when a feature is masked, its one-hot columns are replaced jointly by values from a background client before the preprocessing is applied, so the explanation unit is the original feature. Masking with independent background values can create implausible combinations among correlated variables such as the bill amounts; SHAP values describe model behaviour, not causal effects.
+
+The background set is B (128 clients from Train, outside the training pool), the explained set is E (512 clients from the development partition), and 10 permutations are used (SHAP seed 161803). These sizes were fixed after development sensitivity checks on the development partition that compared rankings across settings; B, E and the seed are identical for all three families and all ten training draws. Only the primary branch (uniform weights, raw probabilities) is explained: 30 explanation runs. The global importance of feature $j$ for draw $s$ is
+\begin{equation}
+I_j^{(s)}=\frac{1}{|E|}\sum_{x\in E}\bigl|\phi_j^{(s)}(x)\bigr| ,
+\end{equation}
+and features are ranked in decreasing $I_j^{(s)}$, ties broken by feature name. Table~\ref{tab:shap} orders features by decreasing mean importance, not mean rank, and reports the mean and sample SD (denominator $n-1$) of $I_j^{(s)}$ over the ten draws. The summary plot in Figure~\ref{fig:shap-summary} shows signed per-client attributions for a representative draw that was fixed in advance (seed 2101), not chosen after inspection.
+
+\subsection{Global Explanation Stability Evaluation}
+\label{sec:method-stab}
+
+Stability is assessed by retraining each model on ten controlled perturbations of the training sample (below) while keeping E, B, the model seed and the SHAP seed fixed. Changing only an algorithmic seed would not perturb the sample, so it is not used. For every pair of draws $(s,t)$ of the same family, three quantities are computed from the 23 importances. The Spearman rank correlation is the Pearson correlation of the midranks of $I^{(s)}$ and $I^{(t)}$. For $k\in\{5,10\}$, with $T_k^{(s)}$ the set of the $k$ highest-ranked features of draw $s$,
+\begin{equation}
+J_k(s,t)=\frac{\bigl|T_k^{(s)}\cap T_k^{(t)}\bigr|}{\bigl|T_k^{(s)}\cup T_k^{(t)}\bigr|}.
+\end{equation}
+Fixed top-$k$ sets are the primary Jaccard measure. A secondary \emph{positive} variant restricts $T_k$ to features with importance exactly greater than zero; it equals zero if exactly one set is empty and is undefined if both are. The motivation is that a shallow tree assigns zero importance to many features, so a fixed top-$k$ set may contain zero-importance features selected by the name tie-break and the fixed measure then partly reflects that rule. Spearman is undefined for a constant importance vector, and undefined values are reported as such rather than set to zero. Comparing top-$k$ subsets follows the feature-selection perspective of \citet{nogueira2018}.
+
+With ten draws there are 45 pairs per model. Pairs share draws, so they are dependent and must not be treated as 45 independent observations. We report the mean over pairs and, as an exploratory indicator only, a leave-one-seed-out jackknife standard error: with $\bar U_{-i}$ the mean over the 36 pairs that exclude draw $i$ and $\bar U_{\cdot}$ their average,
+\begin{equation}
+\mathrm{SE}_{\mathrm{jk}}=\sqrt{\tfrac{R-1}{R}\sum_{i=1}^{R}\bigl(\bar U_{-i}-\bar U_{\cdot}\bigr)^2},\qquad R=10 .
+\end{equation}
+This is not a confidence interval; no interval for stability is claimed, and the quantity is conditional on the fixed B and E.
+
+\subsection{Experimental Design and Evaluation Procedure}
+\label{sec:method-design}
+
+\paragraph{Training draws.} After B is removed, ten training samples are generated with seeds 2101--2110. Each is a stratified bootstrap: within each class, clients of the 17{,}872-client pool are sampled with replacement, keeping the number of draws per class equal to the class size in the pool. The same ordered draw (including repeated IDs) is used for all three families and both weighting schemes under a given seed, and each preprocessor and base model is refitted on it. Both calibrators are then fitted separately to that model's predictions and labels on the fixed 3,000-client calibration partition. Draws overlap, so the ten fits are not independent replications.
+
+\paragraph{Training variability and test-sample uncertainty.} Training variability is the sample standard deviation (denominator $n-1$) of the per-seed metric over the ten draws, conditional on the split, configurations, calibration partition, B and E. It describes how much results change with the training sample. A different quantity is the sampling uncertainty of the test clients: the fitted models and predictions are held fixed and 1{,}000 stratified bootstrap resamples of the 6{,}000 test clients are drawn (seed 271835), each preserving the class counts \citep{hesterberg2015}. In each resample every metric is computed per training seed and averaged over seeds; the 2.5th and 97.5th percentiles define a 95\% interval, with linear interpolation. The same resamples are shared by every model, variant and weighting scheme, so differences are paired and a contrast interval is the percentile interval of the paired differences. These intervals are conditional on the fitted models: they do not include training variability, and because the ten fits overlap we do not use $t$-intervals over seeds. For fixed bins, Jensen's inequality implies that the conditional bootstrap expectation of ECE is at least its observed value. This does not establish the position of any bootstrap draw or percentile, or the direction of bias relative to population miscalibration. We report the observed percentile anomaly without adjustment (specifically for the isotonic Tree, whose mean ECE of \V{uniform/tree/isotonic/ece:mean} lies below the interval \V{uniform/tree/isotonic/ece:lo}--\V{uniform/tree/isotonic/ece:hi}).
+
+\paragraph{Leakage controls and use of the test partition.} (i) Preprocessing, models and calibrators are fitted on training or calibration data only. (ii) Hyper-parameters were selected by cross-validation inside the training pool. (iii) The background set B is removed from the pool before any fit. (iv) The explained set E comes from the development partition, not from test. (v) Calibrator choice is not made on test data. (vi) The test partition was scored in the authorised main run, after the fitted model package had been checked and accepted, and no configuration, threshold, calibrator or setting was changed after test scores were seen. Changes after the lock require a separate amendment record made before test scores are viewed. One such implementation amendment was reviewed and applied before the main run: it corrected the assignment of probabilities just below the 0.9 boundary to the locked equal-width ECE bins and the feature-name tie order in Table~\ref{tab:shap}, so that the code matched the locked definitions; the design itself was unchanged.
+
+\paragraph{Reproducibility.} Original run \texttt{main-v06-20261216-r01}: 1{,}080{,}000 prediction rows. The environment is Python 3.11.15, NumPy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, XGBoost 3.1.2 and SHAP 0.49.1 on macOS (Apple M3 Pro, ARM64) with four threads. The measured-source commit is \texttt{8abc721} and the evidence commit is \texttt{1fc7077}. Before the subsequent artifact loss, an independent verifier re-read the original saved artifacts and passed 5{,}187 assertions; this is a historical check, not a re-verification of those files now. Hash-checked aggregate tables, retained vector figures and verification records remain, but the original models, per-client predictions, per-seed SHAP arrays and curve/reliability CSVs are no longer retrievable for client-level checks. Figure~\ref{fig:shap-summary} and its enlargement use a separate reconstruction of draw 2101 (three base fits and three SHAP runs; no new CV, calibration or test scoring), excluded from the original ledger of 60 base fits, 120 calibrators and 30 SHAP runs. \todo{Add the public data and code availability statement and archive identifier once decided by the authors.}
