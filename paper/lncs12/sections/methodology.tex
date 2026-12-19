@@ -1,0 +1,28 @@
+\section{Methodology}\label{sec:method}
+
+\subsection{Data and Models}\label{sec:method-data}
+We use the UCI Default of Credit Card Clients data~\cite{yeh2009uci}: 30,000 credit card holders in Taiwan, 23 predictors observed from April to September 2005, and a binary target for default in the following month (22.12\% defaults). One stratified split (base seed 271828) creates four partitions with separate roles (Fig.~\ref{fig:framework}). There are no missing values, and no records are deleted. Undocumented category codes are kept as observed, and 15 predictor profiles occur in both the training and the test partition.
+
+\input{sections/framework.tex}
+
+Categorical and repayment-status predictors are one-hot encoded and numeric predictors standardised, with every transformer fitted only on the training sample of its stage. All three families receive the same encoding, so that differences between them do not come from the input representation. This encoding was chosen after cross-validation had compared three encodings of the repayment codes and before any test score was computed. It gave the tree its lowest cross-validated AUC of the three, so the comparison does not show the tree at its best.
+
+Five-fold cross-validation on the training pool selected LR with $C=0.1$, a tree of depth 4 with at least 50 observations per leaf, and XGBoost~\cite{chen2016} with depth 3, learning rate 0.05 and 200 trees. The grids were $C$ from 0.01 to 100; tree depth 2--4 and leaf size 20 or 50; and XGBoost depth 2 or 3, learning rate 0.05 or 0.10 and 100 or 200 trees. Both selected depths are the largest in their grids, so the results describe these shallow settings. Uniform sample weights are the primary setting; class-balanced weights are a supplementary setting for RQ1 and RQ2 and selected the same hyper-parameters.
+
+\subsection{Discrimination and Calibration}\label{sec:method-cal}
+Discrimination is measured by ROC-AUC and average precision (AP). Calibration is assessed with reliability diagrams, the Brier score and ECE. For $n$ test clients with predicted probability $\hat p_i$ and outcome $y_i\in\{0,1\}$,
+\begin{equation}
+\mathrm{Brier}=\frac{1}{n}\sum_{i=1}^{n}(\hat p_i-y_i)^2,\qquad
+\mathrm{ECE}=\sum_{b=1}^{10}\frac{n_b}{n}\,\bigl|\bar y_b-\bar p_b\bigr|,
+\end{equation}
+where $n_b$, $\bar y_b$ and $\bar p_b$ are the number of clients, the observed default rate and the mean predicted probability in the $b$-th of ten equal-width bins. The Brier score measures overall probability error, not calibration alone. Platt scaling, applied to the logit of the raw probability, and isotonic regression are fitted on the calibration partition with each base model held fixed.
+
+\subsection{Explanations and Their Stability}\label{sec:method-shap}
+We explain the raw default probability of the uniformly weighted models with the permutation SHAP explainer~\cite{lundberg2017,strumbelj2014}, using 10 permutations and an independent masker over the 23 original features, so that the one-hot columns of a feature are masked together. The background set $B$ holds 128 training clients that are never used for fitting, and the explained set $E$ holds 512 development clients. Both stay fixed. In a development check on one draw with earlier model settings, rankings from 5 and 10 permutations had a Spearman correlation of at least 0.997, so approximation noise is probably small. The global importance of feature $j$ in training draw $s$ is the mean absolute SHAP value $I_j^{(s)}=\frac{1}{|E|}\sum_{x\in E}|\phi_j^{(s)}(x)|$.
+
+Stability compares these importances over all 45 pairs of the ten draws, with the Spearman correlation of the 23 importances and the Jaccard index of the top-$k$ feature sets, $J_k=|T_k^{(s)}\cap T_k^{(s')}|/|T_k^{(s)}\cup T_k^{(s')}|$ for $k\in\{5,10\}$. Because a tree can give zero importance to many features, we also report a variant that keeps only features with positive importance. The pairs share draws and are dependent, so we give leave-one-draw-out jackknife standard errors (SEs) as an exploratory measure, not as confidence intervals.
+
+\subsection{Experimental Procedure}\label{sec:method-design}
+From the 17,872 training clients outside $B$ we take ten stratified bootstrap draws (seeds 2101--2110). Each model family is refitted on every draw under both weightings, which gives 60 base models and 120 calibrators. The standard deviation (SD) over draws describes training variability. For test-sample uncertainty, we resample the test clients 1,000 times within class, holding models and calibrators fixed~\cite{hesterberg2015}. Shared resamples give paired 95\% percentile intervals for differences. These intervals exclude retraining, calibration-client and split variability and are not adjusted for multiplicity.
+
+The protocol was locked internally, not preregistered, after cross-validation and development checks and before any test score was computed; one amendment before the main run aligned the code with the locked definitions. Three checks were added after the test results were known: the SEs of stability differences, a second type of bootstrap interval for ECE, and ECE under other binnings. The fitted models and predictions of the main run were later lost. We therefore repeated the complete run with the same code, configuration and environment (Python 3.11, scikit-learn 1.7.2, XGBoost 3.1.2, SHAP 0.49.1; model seed 31415, SHAP seed 161803), which scored the test partition a second time. All archived values were reproduced without numerical difference. This shows that the computation is repeatable; it is not an independent replication.

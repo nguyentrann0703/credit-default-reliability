@@ -10,6 +10,7 @@ Working draft of the English paper for the DSAI study. The structure follows the
 | `sections/*.tex` | Abstract, §1–§5, declarations (TODO), appendix and supplementary floats |
 | `sections/floats_results_*.tex` | Result tables and figures, one file per results subsection |
 | `references.bib` | Works from `docs/prereport/v06/source-log.csv`; read scope is in `docs/related_work_matrix.csv` |
+| `lncs12/` | Submission version: at most 12 pages including references, no appendix. Build with `sh paper/lncs12/build.sh`. It shares numbers, figures and `references.bib` with the full versions |
 | `generated/` | Table rows and `\V{...}` number macros produced by `scripts/make_tables.py` (do not edit by hand) |
 | `figures/` | English, presentation-only re-renders produced by `scripts/render_figures.py` |
 

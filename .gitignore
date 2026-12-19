@@ -39,4 +39,7 @@ __pycache__/
 /paper/lncs/*.log
 /paper/lncs/*.out
 /paper/lncs/*.pdf
+/paper/lncs12/main.*
+!/paper/lncs12/main.tex
 /paper/lncs/DescriptionTexts.txt
+/paper/lncs12/DescriptionTexts.txt

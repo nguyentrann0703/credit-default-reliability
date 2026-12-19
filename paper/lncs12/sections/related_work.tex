@@ -1,0 +1,28 @@
+\section{Related Work}\label{sec:related}
+\paragraph{Probability calibration.} Probability quality is commonly assessed with the Brier score, reliability diagrams and the expected calibration error (ECE)~\cite{silvafilho2023}. Post-hoc methods such as Platt scaling~\cite{platt2000} and isotonic regression~\cite{zadrozny2002} map model scores to probabilities and are fitted on data not used for training~\cite{niculescu2005icml}. In credit scoring, Bequ\'e et al.~\cite{beque2017} compare six calibration methods for five classifiers on eight datasets. They find that a high AUC does not guarantee good probabilities and that isotonic regression lowers the Brier score less than Platt scaling. On the Taiwan data used here, Yeh and Lien~\cite{yeh2009} already argued that the accuracy of the estimated probability matters more for risk management than the binary classification, and Mallireddy et al.~\cite{mallireddy2026} report nearly identical Brier scores for Platt scaling and isotonic regression. Binned ECE is itself a biased estimator~\cite{roelofs2022}, so we treat it as descriptive.
+
+\paragraph{Stability of explanations.} Credit-scoring studies of explanation stability vary different sources of change. Chen et al.~\cite{chen2024} resample training sets at default rates from 1\% to 50\% and find that local LIME and SHAP rankings become less stable as class imbalance grows; Ballegeer et al.~\cite{ballegeer2025} follow a similar design for cost-sensitive classifiers. Mallireddy et al.~\cite{mallireddy2026} recompute SHAP values under a stress scenario without retraining. Lin and Wang~\cite{lin2025} are closest to us: they train 100 XGBoost models on the Taiwan data with different random seeds. The agreement of their global SHAP rankings, measured by Kendall's $W$, is 0.98 over all 79 encoded features but only 0.34 for the six features whose ranks vary most. Two further works, which we could read only as abstracts, assess SHAP stability under repeated runs, input perturbations or data perturbations~\cite{mofokeng2026,sepulveda2025crc}; neither abstract mentions probability calibration.
+
+\begin{table}[tbp]
+\caption{Closest credit-scoring studies. $^{*}$: read as abstract only.}
+\label{tab:related}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Data & Post-hoc calibration & Stability of explanations \\
+\midrule
+Bequ\'e et al.~\cite{beque2017} & Eight credit datasets & Six methods & None \\
+Chen et al.~\cite{chen2024} & Mortgages, South German, Taiwan & None & Local LIME/SHAP; changed default rates \\
+Ballegeer et al.~\cite{ballegeer2025} & Four public datasets & Not applied & Local LIME/SHAP; changed default rates \\
+Lin and Wang~\cite{lin2025} & Taiwan & None & Global SHAP; 100 random seeds of XGBoost \\
+Mallireddy et al.~\cite{mallireddy2026} & Taiwan & Platt, isotonic & SHAP ranks under a stress scenario \\
+Mofokeng et al.~\cite{mofokeng2026}$^{*}$ & Three credit datasets & Not mentioned & SHAP/LIME; repeated runs, input perturbation \\
+Sep\'ulveda et al.~\cite{sepulveda2025crc}$^{*}$ & Synthetic and real data & Not mentioned & SHAP, global and local; data perturbation \\
+\midrule
+This study & Taiwan & Platt, isotonic & Global SHAP; ten resampled training sets, three model families \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Research gap.} Table~\ref{tab:related} summarises the closest studies. Resampling the training data is therefore not new in itself, and neither is post-hoc calibration. Among the studies above whose full text we consulted, however, we found none that combines post-hoc calibration with the stability of global SHAP rankings for a linear model, a single tree and a boosted model fitted to the same resampled training sets. Because datasets, features and perturbations differ between studies, we compare patterns with them rather than numerical values.

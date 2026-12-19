@@ -1,0 +1,11 @@
+\section{Introduction}\label{sec:intro}
+Machine learning models for credit default prediction are usually compared by how well they separate defaulting from non-defaulting clients, typically through the area under the ROC curve (ROC-AUC)~\cite{ayari2026}. Discrimination alone does not cover every use of a model. When a predicted default probability enters pricing or provisioning, its value matters as well as the order it induces, and a model can rank clients well while its probabilities are systematically too high or too low~\cite{niculescu2005icml,silvafilho2023}. Explanations raise a similar concern. Attribution methods such as SHAP~\cite{lundberg2017} summarise which features drive a fitted model, but a feature ranking that changes when the training data are resampled is a weak basis for discussion.
+
+We ask whether models with stronger discrimination also provide better probabilities and more stable explanations, or whether these properties can diverge. We compare logistic regression (LR), a shallow decision tree (tree) and XGBoost on one public dataset. Three research questions structure the study.
+\begin{description}[font=\bfseries,leftmargin=!,labelwidth=1cm,itemsep=1pt,topsep=2pt]
+\item[RQ1] How do Logistic Regression, Shallow Decision Tree, and XGBoost compare in terms of predictive discrimination?
+\item[RQ2] Do models with stronger predictive discrimination also provide better-calibrated probabilities, and how do post-hoc calibration techniques affect probability reliability?
+\item[RQ3] How stable are SHAP-based global feature explanations across repeated training samples, and how does explanation stability differ among the evaluated models?
+\end{description}
+
+The study makes three contributions. First, it compares three model families on discrimination, calibration and explanation stability under one protocol, with the same training draws and test resamples, so that differences are paired. Second, it shows what post-hoc calibration gained and cost in this setting, with uniform and with class-balanced sample weights. Third, it measures the stability of global SHAP rankings by varying only the training sample, while the background set, the explained clients, the feature units and the output scale stay fixed across the three families.

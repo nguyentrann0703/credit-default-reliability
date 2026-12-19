@@ -1,0 +1,100 @@
+\section{Results and Discussion}\label{sec:results}
+
+\begin{table}[tbp]
+\caption{Discrimination and calibration on the 6,000 test clients (uniform weights): mean over ten training draws, SD in parentheses. The last column is the 95\% test-client bootstrap interval of ECE.}
+\label{tab:metrics}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Model & Variant & ROC-AUC & AP & Brier & ECE & ECE 95\% CI \\
+\midrule
+\rows{../generated/short-metrics-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\caption{Paired differences between the raw models (uniform weights), with 95\% percentile intervals from shared test resamples. Negative Brier and ECE differences favour the first model.}
+\label{tab:contrasts}
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
+\midrule
+\rows{../generated/contrast-models-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Predictive Discrimination (RQ1)}\label{sec:res-perf}
+XGBoost has the highest raw ROC-AUC and AP, LR is close behind and the tree is lowest (Table~\ref{tab:metrics}). The XGBoost--LR difference in AUC is small but its interval excludes zero, while the interval for AP includes zero (Table~\ref{tab:contrasts}). Both models exceed the tree clearly on both measures. The AUC of the tree also varies most across training draws. Platt scaling leaves AUC and AP unchanged. Isotonic regression lowers AP by 0.022 for LR and XGBoost and by 0.004 for the tree, with all three intervals below zero. The isotonic map cannot reverse the order of two clients, so this loss comes from the ties that its flat segments create.
+
+\subsection{Probability Calibration (RQ2)}\label{sec:res-cal}
+\paragraph{Discrimination and calibration.} In point estimates, better discrimination does not consistently come with better calibration. XGBoost has the highest AUC and the lowest raw ECE, but the tree, with the lowest AUC, has a lower ECE than LR, and this holds in nine of the ten draws. The Brier score ranks the models as AUC does. The test sample does not clearly resolve the ECE differences, since all three paired intervals include zero. This is not evidence that the models are equally calibrated: the XGBoost--LR difference has the same sign in all ten draws, and a basic bootstrap interval from the same resamples excludes zero for this pair, though not for the other two. Percentile intervals are also hard to read for small ECE values, because resampling tends to increase binned ECE. The estimate for the isotonic tree even falls below its own interval (Table~\ref{tab:metrics}).
+
+Because ECE depends on the binning, we recomputed it with 5, 10, 15 and 20 equal-width and equal-frequency bins (Table~\ref{tab:binning}). The tree has a lower mean ECE than LR in all eight cases. XGBoost is lower than the tree in only three of them, so its lead over the tree depends on the binning. The calibration slope, whose ideal value is 1, gives a different order: 1.01 for XGBoost, 0.97 for LR and 0.95 for the tree, where values below 1 mean that predictions are too extreme. Our answer for LR and the tree therefore holds for ECE, not for every aspect of calibration. In Fig.~\ref{fig:rel}, the curves broadly follow the diagonal where most clients lie. Bins above 0.9 hold on average only 3 to 22 clients per draw, which explains the scatter there.
+
+\begin{table}[tbp]
+\caption{Post hoc check of calibration under other measures (uniform weights). Left: means over ten draws. Right: number of draws in which the first model is closer to the ideal value (0 for ECE and intercept, 1 for slope).}
+\label{tab:binning}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Measure & LR & Tree & XGB & \shortstack{Tree\\isotonic} & \shortstack{Tree\\vs LR} & \shortstack{XGB\\vs LR} & \shortstack{XGB\\vs Tree} & \shortstack{Isotonic\\vs raw tree} \\
+\midrule
+\rows{../generated/binning-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/reliability-uniform-raw.pdf}
+\caption{Reliability of the raw, uniformly weighted models on the test partition. Top: observed default rate against mean predicted probability, one line per training draw. Bottom: mean number of test clients per bin (log scale).}
+\label{fig:rel}
+\end{figure}
+
+\paragraph{Effect of post-hoc calibration.} With uniform weights, Platt scaling changes little. Isotonic regression lowers the tree's ECE by 0.0073 (interval \V{uniform/tree/isotonic-uniform/tree/raw/ece:ci}), the only ECE change whose interval excludes zero. The gain is limited, because the interval for the tree's Brier score includes zero and its AP falls. Calibration matters far more with class-balanced weights. These weights raise raw ECE by 0.191--0.204 while changing AUC by less than 0.004. This is expected: they fit the models as if both classes were equally frequent, which inflates the predicted probabilities, as van den Goorbergh et al.~\cite{goorbergh2022} report for resampling corrections of class imbalance. Both calibrators, fitted on clients with the natural default rate, bring ECE back to within 0.0012 of its level under uniform weights.
+
+\subsection{Global Explanations and Their Stability (RQ3)}\label{sec:res-stab}
+\begin{table}[tbp]
+\caption{Top five features by mean absolute SHAP value (probability units, mean over ten draws) and stability of the importance rankings over the 45 pairs of draws (exploratory jackknife SE in parentheses).}
+\label{tab:shap}
+\centering\scriptsize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & LR & Tree & XGBoost \\
+\midrule
+\rows{../generated/short-shap-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\feat{PAY\_0}, the repayment status in September 2005, has the highest importance in all three models and in every draw (Table~\ref{tab:shap}). Below it the models differ: LR spreads importance over repayment statuses, bill amounts and \feat{SEX} (ninth), XGBoost also uses the credit limit and payment amounts, and the tree relies on few features. In the signed plots, larger \feat{PAY\_0} codes, whose positive values count months of payment delay, tend to raise the predicted default probability (Fig.~\ref{fig:shap}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.8\textwidth]{figures/shap-top5.png}
+\caption{SHAP values of the 512 explained clients for one training draw fixed in advance (2101). Each dot is one client; colour shows the feature value or code. The order can differ from Table~\ref{tab:shap}, which averages ten draws.}
+\label{fig:shap}
+\end{figure}
+
+XGBoost has the most stable ranking on every measure (Table~\ref{tab:shap}, Fig.~\ref{fig:stab}). Its paired differences from LR and the tree are 2.0 to 4.4 jackknife SEs, largest for the Spearman correlation against LR; several top-$k$ differences are close to 2 SEs, with only ten draws. The tree has the lowest point estimates, but it differs from LR by at most 1.5 SEs, so we do not rank these two models.
+
+An average agreement can hide large movements of single features. In LR, \feat{BILL\_AMT4} ranges from second to 23rd across draws and \feat{SEX} from third to 21st, so a statement about either feature based on one fitted model could mislead. The bill amounts are strongly correlated, and the importances at ranks 9 to 15 lie close together, so small changes can reorder them. In the tree, only 7 to 12 features have non-zero importance per draw, and ties at zero are broken by name; counting only positive importances lowers its top-10 agreement slightly. Averaging over 200 trees may explain the advantage of XGBoost, since a single tree can switch splits and LR can shift weight among correlated inputs, but we did not test this.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.92\textwidth]{figures/figure5-stability.pdf}
+\caption{Explanation stability: mean agreement over the 45 pairs of draws, with bars of $\pm$1 exploratory jackknife SE. The hollow marker keeps only features with positive importance in the tree.}
+\label{fig:stab}
+\end{figure}
+
+\subsection{Discussion}\label{sec:discussion}
+XGBoost leads on discrimination, Brier score and explanation stability, and only its ECE lead over the tree depends on the binning. The other two models are not ordered consistently: LR discriminates clearly better than the tree, yet it has the higher ECE, and their stability cannot be separated. AUC alone would have hidden this, as well as the AP cost of isotonic regression.
+
+The results agree only in part with earlier work. Bequ\'e et al.~\cite{beque2017} advise calibrating routinely, whereas our uniformly weighted models left little to gain; calibration helped mainly where the raw scores were distorted. In Yeh and Lien~\cite{yeh2009}, the classification tree ranks clients better than LR. The encoding is a plausible reason: in our cross-validation, the order also reversed when the repayment codes entered as numbers (AUC 0.726 for LR against 0.743 for the tree). Like Lin and Wang~\cite{lin2025}, we find a stable leading feature and unstable ranks in the middle of the list. Their leading feature is \feat{LIMIT\_BAL}, probably because their encoding splits each repayment status into several features, whereas we explain it as one. Our results add that instability under resampling depends on the model family.

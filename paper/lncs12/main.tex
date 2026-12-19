@@ -1,0 +1,65 @@
+%% Beyond Discrimination -- submission version: at most 12 pages including references, no appendix.
+%% Numbers, table rows, figures and references are shared with the full versions in ../ (hash-checked).
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../}}
+\usepackage{flafter}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.92}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+% Anonymous switch for double-blind submission.
+\newif\ifanonymous
+\anonymousfalse
+\input{../generated/macros.tex}
+% \V{key} prints a value generated from hash-checked evidence; missing keys print ?? and warn.
+\newcommand{\V}[1]{\ifcsname v:#1\endcsname\csname v:#1\endcsname\else\textbf{??}\PackageWarning{paper}{Missing value #1}\fi}
+\newcommand{\feat}[1]{\texttt{#1}}
+\makeatletter\newcommand{\rows}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+
+\title{Beyond Discrimination: Evaluating Predictive Performance, Probability Calibration, and Explanation Stability in Credit Default Prediction}
+\titlerunning{Beyond Discrimination}
+\ifanonymous
+  \author{Anonymous Authors}
+  \authorrunning{Anonymous Authors}
+  \institute{Anonymous Institution}
+\else
+  \author{Quoc Hung Nguyen\thanks{Corresponding author.}\orcidID{0000-0002-6363-0160} \and
+    Tat Nguyen Tran\orcidID{0009-0009-5017-1493} \and
+    Phuc Lam Truong\orcidID{0009-0005-4745-6659} \and
+    \mbox{Thi Thanh Uyen Nguyen}\orcidID{0009-0008-4186-5103} \and
+    \mbox{Dang Khoi Tran}\orcidID{0009-0005-9070-9295}}
+  \authorrunning{Q. H. Nguyen et al.}
+  \institute{University of Economics Ho Chi Minh City (UEH), Ho Chi Minh City, Vietnam\\
+    \email{hungngq@ueh.edu.vn}}
+\fi
+
+\maketitle
+
+\input{sections/abstract.tex}
+\input{sections/introduction.tex}
+\input{sections/related_work.tex}
+\input{sections/methodology.tex}
+\input{sections/results.tex}
+\input{sections/conclusion.tex}
+
+\begin{credits}
+\subsubsection{\discintname}
+The authors have no competing interests to declare that are relevant to the content of this article.
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{../references}
+\end{document}
