@@ -615,6 +615,6 @@ Các lỗi nhỏ về diễn giải, tài liệu, đánh số bảng hình phụ
 
 Giảng viên báo hội nghị chỉ nhận tối đa 12 trang, tính cả phụ lục và References. Đã soạn bản riêng `paper/lncs12/`, không có phụ lục; `paper/lncs/` (38 trang) và bản dài giữ làm bản đầy đủ. Số liệu, hình và tài liệu tham khảo dùng chung nguồn có kiểm hash; không có thao tác ML hay phân tích mới.
 
-Bản ngắn có 5 bảng, 4 hình và 20 tài liệu. So với dàn ý, đã bỏ đường ROC/PR, bảng đặc điểm dữ liệu và bảng tiền xử lý; gộp bảng phân biệt với hiệu chuẩn, và bảng SHAP với độ ổn định; bỏ tiểu mục ở §1, §2 và §5. Đã điền tuyên bố không có xung đột lợi ích ở cả ba bản.
+Bản ngắn có 5 bảng, 3 hình và 18 tài liệu, giữ đủ 28 tiểu mục theo danh sách chủ sở hữu gửi. So với dàn ý, đã bỏ đường ROC/PR, hình độ ổn định (số nằm trong bảng), bảng đặc điểm dữ liệu và bảng tiền xử lý; gộp bảng phân biệt với hiệu chuẩn, và bảng SHAP với độ ổn định. Đã điền tuyên bố không có xung đột lợi ích ở cả ba bản. Sau một lượt phản biện độc lập, đã đưa lại điều kiện one-hot, cảnh báo về ECE của cây, tiêu chí chọn siêu tham số và định nghĩa slope.
 
 **Còn lại:** giảng viên xác nhận các phần đã bỏ so với dàn ý, yêu cầu ẩn danh và hạn nộp; năm tác giả xác nhận tuyên bố xung đột lợi ích.
