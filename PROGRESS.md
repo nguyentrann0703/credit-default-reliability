@@ -613,8 +613,10 @@ Các lỗi nhỏ về diễn giải, tài liệu, đánh số bảng hình phụ
 
 ## Ghi nhận 19/12/2026: bản nộp 12 trang tính cả References (issue #47)
 
-Giảng viên báo hội nghị chỉ nhận tối đa 12 trang, tính cả phụ lục và References. Đã soạn bản riêng `paper/lncs12/`, không có phụ lục; `paper/lncs/` (38 trang) và bản dài giữ làm bản đầy đủ. Số liệu, hình và tài liệu tham khảo dùng chung nguồn có kiểm hash; không có thao tác ML hay phân tích mới.
+Giảng viên báo hội nghị chỉ nhận tối đa 12 trang, tính cả phụ lục và References. Đã soạn bản riêng `paper/lncs12/`, kèm Appendix 1 (dữ liệu) dạng gọn theo đề cương; `paper/lncs/` (38 trang) và bản dài giữ làm bản đầy đủ. Số liệu, hình và tài liệu tham khảo dùng chung nguồn có kiểm hash; không có thao tác ML hay phân tích mới.
 
-Bản ngắn có 5 bảng, 3 hình và 18 tài liệu, giữ đủ 28 tiểu mục theo danh sách chủ sở hữu gửi. So với dàn ý, đã bỏ đường ROC/PR, hình độ ổn định (số nằm trong bảng), bảng đặc điểm dữ liệu và bảng tiền xử lý; gộp bảng phân biệt với hiệu chuẩn, và bảng SHAP với độ ổn định. Đã điền tuyên bố không có xung đột lợi ích ở cả ba bản. Sau một lượt phản biện độc lập, đã đưa lại điều kiện one-hot, cảnh báo về ECE của cây, tiêu chí chọn siêu tham số và định nghĩa slope.
+Bản ngắn có 6 bảng (1 ở phụ lục), 3 hình và 18 tài liệu, giữ đủ 28 tiểu mục theo danh sách chủ sở hữu gửi. So với dàn ý, đã bỏ đường ROC/PR, hình độ ổn định (số nằm trong bảng) và bảng tiền xử lý; gộp bảng phân biệt với hiệu chuẩn, và bảng SHAP với độ ổn định. Đã điền tuyên bố không có xung đột lợi ích ở cả ba bản. Sau một lượt phản biện độc lập, đã đưa lại điều kiện one-hot, cảnh báo về ECE của cây, tiêu chí chọn siêu tham số và định nghĩa slope.
 
-**Còn lại:** giảng viên xác nhận các phần đã bỏ so với dàn ý, yêu cầu ẩn danh và hạn nộp; năm tác giả xác nhận tuyên bố xung đột lợi ích.
+Đối chiếu với `01_De_cuong.docm`: đã bổ sung tác giả thứ sáu (Minh Dan Phan) bị sót và đổi tên bài theo đề cương ở cả ba bản.
+
+**Còn lại:** giảng viên xác nhận các phần đã bỏ so với dàn ý, yêu cầu ẩn danh và hạn nộp; sáu tác giả xác nhận tuyên bố xung đột lợi ích.
