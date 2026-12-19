@@ -1,0 +1,28 @@
+% Table 1 (condensed). The full matrix with read scope is in Appendix B (Table~\ref{tab:related-full}).
+\begin{table}[tbp]
+\caption{Related credit-scoring studies compared on the three evaluation dimensions (expanded version in \app{B}). ``None'': not part of the study; $^{*}$: abstract only.}
+\label{tab:related}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Data & Metrics; calibration & Explanation; stability \\
+\midrule
+Yeh and Lien~\cite{yeh2009} & Taiwan (25,000 clients) & Error rate, lift area ratio, accuracy of default probability; no post-hoc calibration & None \\
+Bequ\'e et al.~\cite{beque2017} & Eight credit datasets, not Taiwan & AUC, Brier, log loss; six calibrators incl.\ Platt and isotonic & None \\
+Bussmann et al.~\cite{bussmann2021} & 15{,}045 European SMEs & ROC; no calibration & Shapley values; similarity across clients, not retraining \\
+Vakrani et al.~\cite{vakrani2026} & UCI German (1{,}000) & Accuracy, F1, ROC-AUC; no calibration & SHAP for XGBoost; stress test of AUC only \\
+Bulut and Arslan~\cite{bulut2024} & UCI German (1{,}000) & Accuracy, F1, AUC; no calibration & None \\
+Hlongwane et al.~\cite{hlongwane2024} & Taiwan (7 engineered variables), Home Credit & AUC, scorecard metrics; no calibration & Shapley-based scorecards; stability not assessed \\
+Chen et al.~\cite{chen2024} & UK mortgages, South German, Taiwan & H-measure; no calibration & Local LIME/SHAP; stability under changed default rates \\
+Ballegeer et al.~\cite{ballegeer2025} & Four public credit datasets & AUC, AP, Brier, cost; calibration not applied & Local LIME/SHAP; stability under changed default rates \\
+Lin and Wang~\cite{lin2025} & UCI Taiwan, 79 encoded features & AUC, KS; no calibration & Global SHAP; Kendall's $W$ over 100 XGBoost seeds \\
+Mallireddy et al.~\cite{mallireddy2026} & UCI Taiwan, WoE features & AUC, KS, Brier, PSI; Platt and isotonic & TreeExplainer; SHAP ranks under stress shift \\
+Mofokeng et al.~\cite{mofokeng2026}$^{*}$ & Three credit datasets & Predictive performance; calibration not mentioned & SHAP/LIME; repeated runs, input perturbation, similar applicants \\
+Sep\'ulveda et al.~\cite{sepulveda2025crc}$^{*}$ & Synthetic and real credit data & Calibration not mentioned & SHAP; global and local stability under data perturbation \\
+\midrule
+This study & UCI Taiwan, 23 original features & ROC-AUC, AP, Brier, ECE; Platt and isotonic on a separate partition & Permutation SHAP on fixed background and explained sets; ten controlled training draws \\
+\bottomrule
+\end{tabularx}
+\end{table}

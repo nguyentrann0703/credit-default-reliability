@@ -1,14 +1,11 @@
 \section*{Supplementary Material}\phantomsection\label{sec:appendix}
+\setcounter{table}{0}\renewcommand{\thetable}{A\arabic{table}}\renewcommand{\theHtable}{A.\arabic{table}}
+\setcounter{figure}{0}\renewcommand{\thefigure}{A\arabic{figure}}\renewcommand{\theHfigure}{A.\arabic{figure}}
 
 \subsection*{Data Description}
 
 \begin{table}[htbp]
-\edef\restoretable{\noexpand\setcounter{table}{\number\value{table}}}
-\setcounter{table}{0}
-\renewcommand{\thetable}{A\arabic{table}}
-\renewcommand{\theHtable}{data.\arabic{table}}
 \caption{Description of the UCI Default of Credit Card Clients data. Full-file audit; no records removed or modified.}\label{tab:appdata}
-\restoretable
 \centering\scriptsize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -16,25 +13,24 @@ Characteristic & Value & Limitation / handling \\
 \midrule
 Dataset & Default of Credit Card Clients, UCI Machine Learning Repository~\citep{yeh2009uci} & Taiwanese credit-card clients; external validity limited \\
 Unit of observation & One credit-card client record & Distinct IDs do not prove distinct predictor profiles \\
-Period & Predictors April--September 2005; target is default in the following month & Historical population; no temporal validation \\
+Period & Predictors April--September 2005; target is default in the following month & Data from 2005 only; no temporal validation \\
 Size & 30{,}000 records; 25 columns (ID, 23 predictors, target) & One fixed stratified split \\
 Target & \feat{default payment next month}: 1 = default (6{,}636; 22.12\%), 0 = non-default (23{,}364) & Not a causal outcome definition \\
 Feature groups & Credit limit; demographics (\feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE}, \feat{AGE}); repayment status (\feat{PAY\_0}, \feat{PAY\_2}--\feat{PAY\_6}); bill amounts (\feat{BILL\_AMT1}--\feat{6}); previous payments (\feat{PAY\_AMT1}--\feat{6}) & Amounts in New Taiwan dollars; age in years \\
 Undocumented codes & \feat{PAY} $-2$ and $0$; \feat{EDUCATION} 0, 5, 6; \feat{MARRIAGE} 0 & Retained as observed categories; no meaning is assigned \\
-Duplicates & 56 extra rows repeat another row's predictors (35 also the label); 21 predictor profiles carry conflicting labels & Retained (distinct IDs); duplicates may span partitions \\
+Duplicates & 56 extra rows repeat another row's predictors (35 also the label); 21 predictor profiles carry conflicting labels & Retained (distinct IDs); 15 profiles occur in both training and test partitions \\
 Missing values & 0 missing cells & Audit of the entire file \\
-File integrity & Raw XLS SHA-256 \texttt{30c6be3a\ldots82700933} & Raw file kept outside the repository \\
-Source check & Dataset and variable information re-checked 2026-12-16 & UCI landing page date differs from the 2009 citation year \\
+Source file & Raw XLS, SHA-256 \texttt{30c6be3a\ldots82700933} & Not redistributed with the code \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection*{Supplementary Results: Primary Uniform Branch}
+\subsection*{Supplementary Results: Uniform Weights}
 
-Paired contrasts underlying Sections~\ref{sec:res-perf} and~\ref{sec:res-cal}, and the full 23-feature importance profile underlying Section~\ref{sec:res-shap}.
+Paired contrasts underlying Sections~\ref{sec:res-perf} and~\ref{sec:res-cal}, the checks of the ECE intervals and of the binning, the paired stability differences underlying Section~\ref{sec:res-stab}, the effect of the repayment-code encoding in cross-validation, and the full 23-feature importance profile underlying Section~\ref{sec:res-shap}.
 
 \begin{table}[htbp]
-\caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional customer-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
+\caption{Paired test-set contrasts between model families on raw uniform scores. Each entry is the difference in the 10-draw mean metric with its conditional client-bootstrap 95\% percentile interval in brackets below; the same 1{,}000 resamples are shared by both sides of every contrast. Negative Brier/ECE differences favour the left-hand model.}
 \label{tab:contrast-models}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -50,7 +46,7 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 
 \begin{table}[htbp]
 \centering\scriptsize
-\caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (primary uniform branch). Layout as in Table~\ref{tab:contrast-models}.}
+\caption{Paired test-set contrasts between each post-hoc calibrator and the raw scores of the same base models (uniform weights). Layout as in Table~\ref{tab:contrast-models}.}
 \label{tab:contrast-cal}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
 \toprule
@@ -61,46 +57,83 @@ Contrast & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \\
 \end{tabular}
 \end{table}
 
+\begin{table}[htbp]
+\caption{Sensitivity of the ECE contrasts to the interval method (uniform weights). The percentile intervals are those of Tables~\ref{tab:contrast-models} and~\ref{tab:contrast-cal}; the basic bootstrap intervals use the same percentiles, reflected around the estimate. The comparison was added after the test results were known, and neither method guarantees coverage for binned ECE.}
+\label{tab:ece-interval}
+\centering\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & $\Delta$ECE & Percentile 95\% & Basic 95\% \\
+\midrule
+\rows{generated/ece-interval-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Post hoc sensitivity of calibration to the measure (uniform weights): means over ten draws for the raw models and the isotonic tree, then the number of draws in which the first model is closer to the ideal value than the second (0 for ECE and intercept, 1 for slope). The ten equal-width bins are the primary measure.}
+\label{tab:binning}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Mean over ten draws} & \multicolumn{4}{c@{}}{Draws closer to ideal} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Measure & LR & Tree & XGB & \shortstack{Tree\\isotonic} & \shortstack{Tree\\vs LR} & \shortstack{XGB\\vs LR} & \shortstack{XGB\\vs Tree} & \shortstack{Isotonic\\vs raw tree} \\
+\midrule
+\rows{generated/binning-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Paired differences in explanation stability between models: difference in mean agreement, with the leave-one-draw-out jackknife SE of the difference in parentheses. The SEs are exploratory, because the 45 pairs of draws are dependent. The comparison was added after the main run, from its saved leave-one-out means. Measures as in Table~\ref{tab:stab}; the positive top-5 differences equal the fixed ones.}
+\label{tab:stab-diff}
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Difference & Spearman & \shortstack{Top-5\\fixed} & \shortstack{Top-10\\fixed} & \shortstack{Top-10\\positive} \\
+\midrule
+\rows{generated/stability-diff-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Encoding of the six repayment-status variables and model order: mean ROC-AUC in five-fold cross-validation on the training pool, uniform weights, for the configuration with the highest AUC in each cell. \emph{Numeric} standardises the codes; \emph{hybrid} standardises the positive delays and adds indicators for codes $-2$, $-1$ and $0$. The last column counts the folds in which LR exceeds the tree. Exploratory results obtained before the main run; no test data are involved.}
+\label{tab:encoding}
+\centering\scriptsize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Encoding & LR & Tree & XGBoost & LR $-$ Tree & LR higher \\
+\midrule
+\rows{generated/encoding-rows.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/importance-lr-readable.pdf}
-\caption{LR: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
+\includegraphics[width=\textwidth]{figures/importance-all.pdf}
+\caption{Mean absolute SHAP importance of all 23 original features over ten training draws, ordered separately for each model. Whiskers show $\pm$1 SD, not a confidence interval, and can extend below zero when the SD exceeds the mean.}
 \label{fig:importance}
-\label{fig:importance-lr}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/importance-tree-readable.pdf}
-\caption{Tree: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
-\label{fig:importance-tree}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/importance-xgb-readable.pdf}
-\caption{XGBoost: all 23 original-feature mean absolute SHAP importances over ten training draws; whiskers are $\pm$SD, not CI. A negative whisker endpoint means SD exceeds the mean, not negative importance.}
-\label{fig:importance-xgb}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/figure3-panel2.pdf}
-\caption{Uniform branch: Platt reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
-\label{fig:rel-cal-platt}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/figure3-panel3.pdf}
-\caption{Uniform branch: isotonic reliability. Retained vector panel of Fig.~\ref{fig:rel}, unchanged curves, bins and axes. Both axes span 0--1; line conventions follow the raw panel.}
-\label{fig:rel-cal-isotonic}
+\includegraphics[width=\textwidth]{figures/reliability-uniform-calibrated.pdf}
+\caption{Reliability after Platt scaling (upper half) and isotonic regression (lower half) for the uniformly weighted models; layout as in Fig.~\ref{fig:rel}.}
+\label{fig:rel-cal}
 \end{figure}
 
 \clearpage
 \subsection*{Supplementary Results: Class-Balanced Weighting}
 
-The tables and figures below report the supplementary class-balanced branch (RQ1/RQ2 only). Hyperparameters were selected separately by weighting and happened to coincide. Separate fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
+The tables and figures below report the results for class-balanced weights (RQ1 and RQ2 only). Hyperparameters were selected separately for each weighting, and the selected values coincide. The fits share the same training draws, fixed calibration partition and test resamples; calibration and test prevalence remain natural.
 
 \begin{table}[htbp]
-\caption{Supplementary: predictive performance, class-balanced branch. Layout as in Table~\ref{tab:perf}.}
+\caption{Supplementary: predictive performance, class-balanced weights. Layout as in Table~\ref{tab:perf}.}
 \label{tab:S1}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -114,7 +147,7 @@ Model & Variant & ROC-AUC mean (SD) & ROC-AUC 95\% CI & AP mean (SD) & AP 95\% C
 \end{table}
 
 \begin{table}[htbp]
-\caption{Supplementary: probability calibration, class-balanced branch. Layout as in Table~\ref{tab:cal}.}
+\caption{Supplementary: probability calibration, class-balanced weights. Layout as in Table~\ref{tab:cal}.}
 \label{tab:S2}
 \centering\scriptsize
 \setlength{\tabcolsep}{1.5pt}
@@ -128,7 +161,7 @@ Model & Variant & Brier mean (SD) & Brier 95\% CI & ECE mean (SD) & ECE 95\% CI 
 \end{table}
 
 \begin{table}[htbp]
-\caption{Supplementary: calibrator minus raw contrasts within the class-balanced branch. Layout as in Table~\ref{tab:contrast-models}.}
+\caption{Supplementary: calibrator minus raw contrasts for the models with class-balanced weights. Layout as in Table~\ref{tab:contrast-models}.}
 \label{tab:S-contrast}
 \centering\scriptsize\setlength{\tabcolsep}{1pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}cccc@{}}
@@ -157,35 +190,29 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel1.pdf}
-\caption{Supplementary balanced branch: ROC. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{ROC curves for the models fitted with class-balanced weights (supplementary analysis); layout as in Fig.~\ref{fig:roc}. The calibration and test partitions keep the natural default rate.}
 \label{fig:S1}
 \label{fig:S1-roc}
 \end{figure}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/figureS1-panel2.pdf}
-\caption{Supplementary balanced branch: precision--recall. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\caption{Precision--recall curves for the class-balanced models; layout as in Fig.~\ref{fig:roc}.}
 \label{fig:S1-pr}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/figureS2-panel1.pdf}
-\caption{Supplementary balanced branch: raw reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights.}
+\includegraphics[width=\textwidth]{figures/reliability-balanced-raw.pdf}
+\caption{Reliability diagram for the uncalibrated class-balanced models; layout as in Fig.~\ref{fig:rel}.}
 \label{fig:S2}
 \label{fig:S2-raw}
 \end{figure}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/figureS2-panel2.pdf}
-\caption{Supplementary balanced branch: Platt reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
-\label{fig:S2-platt}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/figureS2-panel3.pdf}
-\caption{Supplementary balanced branch: isotonic reliability. Retained vector panel, unchanged curves and axes. Calibration and test prevalence remain natural; models were fitted separately with balanced weights. Both axes span 0--1; line conventions follow the raw panel.}
-\label{fig:S2-iso}
+\includegraphics[width=\textwidth]{figures/reliability-balanced-calibrated.pdf}
+\caption{Reliability after Platt scaling (upper half) and isotonic regression (lower half) for the class-balanced models; layout as in Fig.~\ref{fig:rel}.}
+\label{fig:S2-cal}
 \end{figure}
 
 
@@ -193,26 +220,26 @@ Model and variant & $\Delta$ROC-AUC & $\Delta$AP & $\Delta$Brier & $\Delta$ECE \
 
 
 \clearpage
-\subsection*{Enlarged SHAP Summary Plots}
+\subsection*{Full SHAP Summary Plots}
 
 \begin{figure}[!htbp]
 \centering
-\IfFileExists{local/figure4-draw2101-top23-lr-readable.png}{\includegraphics[width=0.80\textwidth]{local/figure4-draw2101-top23-lr-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature LR SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{LR: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\includegraphics[width=0.80\textwidth]{figures/shap-full-lr.png}
+\caption{LR: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). In the variable names, the suffixes 1--6 run from September back to April 2005, and \feat{PAY\_0} is the September repayment status. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-summary-large}
 \label{fig:shap-large-lr}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\IfFileExists{local/figure4-draw2101-top23-tree-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-tree-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature Tree SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{Tree: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\includegraphics[width=0.84\textwidth]{figures/shap-full-tree.png}
+\caption{Tree: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). In the variable names, the suffixes 1--6 run from September back to April 2005, and \feat{PAY\_0} is the September repayment status. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-large-tree}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\IfFileExists{local/figure4-draw2101-top23-xgb-readable.png}{\includegraphics[width=0.84\textwidth]{local/figure4-draw2101-top23-xgb-readable.png}}{\fbox{\parbox{0.9\textwidth}{Full 23-feature XGBoost SHAP panel withheld in this build. Private local reconstruction files are required.}}}
-\caption{XGBoost: all 23 original predictors, reconstructed draw 2101: raw class-1 probability contributions, $B=128$, $E=512$, 10 permutations. Month indices 1--6 map September--April 2005; repayment September is \feat{PAY\_0}, then \feat{PAY\_2}--\feat{PAY\_6}. Amounts are NTD. Colors show original feature values/codes, without causal meaning or a natural ordering of all categories. Separate post-loss reconstruction; original per-client equality cannot be verified. Local review only; not for redistribution.}
+\includegraphics[width=0.84\textwidth]{figures/shap-full-xgb.png}
+\caption{XGBoost: SHAP summary plot for all 23 original predictors (same draw and settings as Fig.~\ref{fig:shap-summary}). In the variable names, the suffixes 1--6 run from September back to April 2005, and \feat{PAY\_0} is the September repayment status. Amounts are in NTD; colours as in Fig.~\ref{fig:shap-summary}.}
 \label{fig:shap-large-xgb}
 \end{figure}

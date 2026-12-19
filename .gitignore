@@ -31,3 +31,12 @@ __pycache__/
 /paper/*.toc
 /paper/*.pdf
 /paper/local/
+/paper/lncs/*.aux
+/paper/lncs/*.bbl
+/paper/lncs/*.blg
+/paper/lncs/*.fdb_latexmk
+/paper/lncs/*.fls
+/paper/lncs/*.log
+/paper/lncs/*.out
+/paper/lncs/*.pdf
+/paper/lncs/DescriptionTexts.txt

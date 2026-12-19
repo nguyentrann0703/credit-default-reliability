@@ -1,0 +1,48 @@
+\section{Methodology}\label{sec:method}
+
+\subsection{Overall Research Framework}\label{sec:method-framework}
+The study uses one dataset, split once by stratified sampling into four partitions with distinct roles (Fig.~\ref{fig:framework}). Each model family is refitted on ten bootstrap draws of the training pool under two sample weightings, and the post-hoc calibrators are fitted on a separate calibration partition. Discrimination and calibration are measured on the held-out test partition to answer RQ1 and RQ2, while SHAP explanations of the uncalibrated, uniformly weighted models are computed on a fixed explained set to answer RQ3. No stage learns from the test partition.
+
+\input{floats_method.tex}
+
+\subsection{Dataset Description and Preprocessing}\label{sec:method-data}
+We use the UCI Default of Credit Card Clients data~\cite{yeh2009uci} ({CC BY} 4.0), which describes 30,000 credit card holders in Taiwan, with 23 predictors observed from April to September 2005 and a binary target for default in the following month (Table~\ref{tab:data}; full description in Table~\ref{tab:appdata}).
+
+ID is excluded. Categorical and repayment-status predictors are one-hot encoded and numeric predictors standardised (Table~\ref{tab:prep}; details in \app{B}). All three families receive the same encoding, so that differences between them do not come from the input representation. We chose one-hot encoding after cross-validation had compared three encodings of the repayment codes and before any test score was computed. It gave the tree its lowest cross-validated AUC of the three (Table~\ref{tab:encoding}), so the comparison does not show the tree at its best. No records are deleted or imputed, and no resampling for class rebalancing is used. Each transformer is fitted only on the training sample of its stage, which avoids leakage~\cite{kaufman2012}; sample weights are not used in this step.
+
+\subsection{Machine Learning Models}\label{sec:method-models}
+We compare LR ($C=0.1$), a shallow tree (depth 4, at least 50 training observations per leaf, including bootstrap repeats) and XGBoost~\cite{chen2016} (depth 3, learning rate 0.05, 200 trees, no early stopping). Five-fold training-pool CV selected hyperparameters separately by weighting before the main run; the selected values coincide (\app{C}). The chosen tree and XGBoost depths are the largest in their grids, so the results describe these shallow settings rather than each family at its best. The model seed is 31415. Uniform weights are primary for RQ1--RQ3; class-balanced fits supplement RQ1/RQ2 (\app{E}).
+
+\subsection{Predictive Performance Evaluation}\label{sec:method-perf}
+Discrimination is measured by ROC-AUC and average precision (AP), computed from class-1 probabilities on 6,000 test clients per draw, then averaged. AP sums precision weighted by recall increments, rather than trapezoidal area. The PR view complements ROC when defaults comprise 22.12\% of clients. No decision threshold is selected.
+
+\subsection{Probability Calibration Evaluation}\label{sec:method-cal}
+Calibration is assessed with the Brier score, the expected calibration error (ECE) and reliability diagrams. For $n$ test clients with predicted probability $\hat p_i$ and outcome $y_i\in\{0,1\}$,
+\begin{equation}
+\mathrm{Brier}=\frac{1}{n}\sum_{i=1}^{n}(\hat p_i-y_i)^2,\qquad
+\mathrm{ECE}=\sum_{b=1}^{10}\frac{n_b}{n}\,\bigl|\bar y_b-\bar p_b\bigr|,
+\end{equation}
+where the ten bins are equal-width on $[0,1]$ (the last includes 1), $n_b$ is the number of clients in bin $b$, $\bar y_b$ and $\bar p_b$ are its observed default rate and mean predicted probability, and empty bins contribute zero. Because ECE depends on the binning, we also recomputed it after the main run with 5, 10, 15 and 20 equal-width and equal-frequency bins, together with the calibration slope and intercept (\app{C}).
+
+Both calibrators are fitted separately on the fixed 3,000-client calibration partition, holding each base model fixed~\cite{niculescu2005icml}. Platt scaling~\cite{platt2000} fits $\tilde p=\sigma(a\,\mathrm{logit}(q)+c)$, where $q$ clips input probabilities to $[10^{-6},1-10^{-6}]$, with $C=10^6$. Isotonic regression~\cite{zadrozny2002} interpolates linearly between fitted knots, with flat segments and clipping outside the fitted domain; ties can affect ranking metrics. Brier measures overall probability error, including calibration and refinement, rather than calibration alone~\cite{silvafilho2023}.
+
+\subsection{SHAP-Based Explainability Analysis}\label{sec:method-shap}
+Explanations use the permutation explainer~\cite{lundberg2017,strumbelj2014} with an independent masker over the 23 original features, so that one-hot groups are masked together. They are expressed on the raw class-1 probability, with a background set $B$ of 128 training clients reserved before any fitting and an explained set $E$ of 512 development clients, using 10 permutations and checking additivity. Only uniformly weighted, uncalibrated models are explained. The global importance of feature $j$ in draw $s$ is
+\begin{equation}
+I_j^{(s)}=\frac{1}{|E|}\sum_{x\in E}\bigl|\phi_j^{(s)}(x)\bigr|,
+\end{equation}
+and Table~\ref{tab:shap} reports its mean and SD over draws, ordered by decreasing mean importance rather than mean rank. Signed plots use draw 2101, fixed in advance (Fig.~\ref{fig:shap-summary}). Independent masking can create rare combinations of correlated predictors; attributions describe model output, without causal interpretation. The SHAP seed is 161803.
+
+\subsection{Global Explanation Stability Evaluation}\label{sec:method-stab}
+Stability compares the importance vectors of all 45 pairs of the ten draws. For each pair we compute the Spearman correlation of the 23 importances (midranks for ties) and the Jaccard index of the fixed top-$k$ feature sets,
+\begin{equation}
+J_k=\frac{|T_k^{(s)}\cap T_k^{(s')}|}{|T_k^{(s)}\cup T_k^{(s')}|},\qquad k\in\{5,10\},
+\end{equation}
+together with a positive variant containing at most $k$ features with importance $>0$. Fixed top-$k$ uses decreasing importance and ascending feature name for ties, distinct from Spearman midranks. Subset comparison follows the feature-selection perspective of Nogueira et al.~\cite{nogueira2018}. The 45 pairs share draws and are dependent; we therefore report a leave-one-draw-out jackknife standard error (SE), for each model and for paired differences between models, as an exploratory measure rather than a confidence interval. The SEs of the differences were added after the main run (\app{C}). Spearman correlation gives all 23 ranks equal weight, including those of features with little importance, so the top-$k$ sets complement it.
+
+\subsection{Experimental Design and Evaluation Procedure}\label{sec:method-design}
+The stratified split (base seed 271828) allocates 18,000 clients to training, 3,000 to calibration, 3,000 to development and 6,000 to testing; removing the 128 background clients leaves a training pool of 17,872. From this pool we take ten stratified bootstrap draws (seeds 2101--2110), giving 60 base fits and 120 calibrators.
+
+SD over ten draws describes training variability. Conditional bootstrap intervals resample test clients 1,000 times within class, holding models and calibration maps fixed~\cite{hesterberg2015}; shared resamples give paired contrasts (\app{C}). They do not include retraining, calibration-client sampling or split variability.
+
+The protocol was locked internally after the audit, cross-validation and development stages and before the main and test runs; a single implementation amendment was made before the main run. \app{C} gives the amendment, the software environment and the settings needed to repeat the run.

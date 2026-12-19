@@ -17,6 +17,16 @@ Thông tin từ trao đổi được phân biệt với bằng chứng tệp t�
 | Huấn luyện, hiệu chuẩn, SHAP, độ ổn định | CV570/dev v0.4 lịch sử, dev v0.6 Item121 và diễn tập Item123 | 96 kiểm thử đạt sau bản sửa PR #14, 20.093 kiểm độc lập trên hiện vật diễn tập đã lưu. Main 10 seeds và test cuối chưa chạy. [Bằng chứng Item123](results/evidence/main-toolkit-20261214/report.md) |
 | Kho mã GitHub | Kho riêng tư. PR #12 đã merge pipeline dev v0.6. PR #14 đã merge bộ chạy theo stage | [PR #15](https://github.com/nguyentrann0703/credit-default-reliability/pull/15) ghi khóa nội bộ và phân vai, đang hoàn tất bàn giao |
 
+## Ghi nhận 16/12/2026 — Bản nộp hội nghị LNCS 12 trang (issue #45)
+
+Đã soạn `paper/lncs/` theo khuôn Springer LNCS, rút gọn từ bản dài theo dàn ý §1.1–§5.4 với Bảng 2–8 và Hình 1–5. Các phần chi tiết được chuyển xuống phụ lục A–F, không bị bỏ. Số liệu, bảng và hình dùng chung nguồn sinh có kiểm hash với bản dài; không có thao tác ML mới.
+
+Build `sh paper/lncs/build.sh` cho PDF 25 trang: thân §1–§5 vừa đủ 12 trang. Mục Disclosure of Interests (2 dòng) và References bắt đầu ở trang 13. Log có 0 lỗi, 0 tham chiếu chưa định nghĩa, 0 overfull. Script đối chiếu dàn ý xác nhận đủ và đúng thứ tự mục, bảng, hình. Checklist 14 cảnh báo phương pháp đạt; bản ẩn danh build được. Đã chạy một vòng phản biện mô phỏng; các sửa câu chữ đã áp dụng, các đề xuất cần quyết định hoặc thí nghiệm mới để lại cho chủ sở hữu.
+
+**Giới hạn:** chưa xác nhận thể lệ hội nghị (ẩn danh, phụ lục, mục Disclosure có tính vào 12 trang hay không). Hình 4 là bản tái tạo cục bộ. Hình 2/3 chưa vẽ lại được ở cỡ gọn vì thiếu aggregate của run gốc.
+
+**Tiếp theo:** chủ sở hữu gửi thầy bản 12 trang kèm phụ lục để xin góp ý; quyết định các điểm (b)/(c) của vòng phản biện mô phỏng.
+
 ## Ghi nhận 16/12/2026 — Bản thảo paper LaTeX tiếng Anh (issue #42)
 
 Đã soạn bản thảo tiếng Anh đầy đủ trong [paper/](paper/README.md), theo dàn ý §1–§5 của đề cương, trên lớp Springer SVMult (lựa chọn làm việc, chưa vendor vào Git). Bảng 2–8, Hình 1–5, Appendix Table 1 và phụ lục balanced đều có. Mọi số kết quả lấy qua macro sinh từ CSV bằng chứng đã kiểm SHA-256. Hình 2/3/5 và hình importance được vẽ lại bằng tiếng Anh từ aggregate đã lưu, chỉ là trình bày lại. Không có thao tác ML mới.
@@ -555,3 +565,48 @@ Checklist31finding + headings, PDF hashes, build logs, renders và receipts ở 
 Sửa 4 Important và 8 Minor từ review frozen PR43 73106ed1 / PR46 5ea216fd: dấu AP/AUC, nhãn/tham chiếu mọi panel tách, caption theo đúng mô hình, routing Figure1, phạm vi đọc chọn lọc 20 toàn văn/2 abstract, lỗi biên tập và fallback Appendix F. Figure4 ghép ba hàng từ phi đã lưu, một trục x/colorbar; Figure5 gọn từ CSV với tên dẫn xuất mới. Giữ ảnh/receipt/phi gốc, source C/evidence E/protocol/generated nguyên byte; 0 model load hoặc ML mới.
 
 Hai bản private local và bản sao public không có paper/local đều được build/kiểm riêng. Không ép font/lề, không chuyển sản phẩm thân bài sang phụ lục; mục tiêu LNCS 12 trang chưa đạt. Hồ sơ `DSAI-paper-sol-fixes-20261216/neon-high-polish` ngoài Git ghi PDF/hash/số trang, log, visual tất cả trang, receipt, checklist12finding và delta diff cho Neon high recheck. Ngoại lệ400 được reviewer đồng ý cho frozen heads cũ; delta mới chờ review riêng, không coi là PR approval hoặc quyền merge. Metadata/declarations, quyền phát hành Figure4 và venue vẫn chờ owner.
+
+## Ghi nhận 18/12/2026: sửa bản thảo theo phản biện độc lập (issue #45, PR #46)
+
+Một lượt phản biện độc lập đề nghị major revision và không thấy số liệu nào sai. Đợt này sửa kết luận ở cả bản LNCS và bản dài:
+
+- RQ3: XGBoost ổn định nhất; chênh lệch giữa LR và cây tối đa 1,5 sai số chuẩn jackknife nên không xếp hạng hai mô hình này. Thêm bảng hiệu ghép cặp tính từ `leave_means` trong `table8.csv`.
+- RQ2: trả lời thẳng là phân biệt tốt hơn không nhất quán đi kèm hiệu chuẩn tốt hơn. Nêu cách đọc khoảng ECE nhỏ và cái giá về AP của isotonic.
+- Đưa vào bài kiểm tra độ nhạy SHAP đã lưu ở giai đoạn dev, biên lưới siêu tham số và 15 hồ sơ trùng giữa train và test.
+- Bảng đánh số lại từ 1 (trước đây bắt đầu từ 2 theo dàn ý). Hình 5 có thanh sai số.
+
+Kiểm: `make_tables.py` tái tạo các bảng cũ không đổi số; SE jackknife từng mô hình tính lại khớp bảng đã lưu; hai bản build sạch. Không fit, dự đoán, hiệu chuẩn, SHAP hay bootstrap mới. Mô hình và dự đoán gốc vẫn không còn; việc chạy lại cấu hình đã khóa chờ chủ sở hữu và giảng viên quyết.
+
+Đợt hai cùng ngày: viết lại Related Work và phần so sánh ở §4.5.
+
+- Đọc toàn văn Chen et al. (2024), đọc lại toàn văn Lin & Wang (2025), Vakrani et al. (2026), Bulut & Arslan (2024) và Hlongwane et al. (2024); kiểm phát biểu về hiệu chuẩn của Ballegeer et al. (2025). Các ô "not checked" đã được điền; phạm vi đọc ghi trong `docs/related_work_matrix.csv`.
+- Thêm Yeh & Lien (2009) và Bequé et al. (2017). Đã đọc toàn văn cả hai (chủ sở hữu cung cấp PDF) và bổ sung vào Related Work, các bảng so sánh và §4.5. Yeh & Lien báo cáo 25.000 khách hàng, còn tệp UCI có 30.000; cây của họ xếp hạng tốt hơn LR, ngược với kết quả của nhóm.
+- Bản ẩn danh không còn in mã commit.
+- Không tìm thấy bản đầy đủ của tóm tắt hội nghị KU Leuven (Sepúlveda et al., 2025). Phát hiện thêm Mofokeng et al. (2026), đăng 08/12/2026. Cả hai mới đọc tóm tắt và được trích đúng mức đó; cần toàn văn Mofokeng trước khi nộp.
+
+Đợt ba cùng ngày: sửa theo lượt phản biện độc lập thứ hai (cả hai bản).
+
+- Sửa một phát biểu sai về quy trình: sai số chuẩn jackknife của hiệu độ ổn định được thêm ngày 18/12, sau khi đã chấm test. Bài nay ghi rõ điều này.
+- Thêm bảng CV train-pool theo cách mã hóa PAY (từ `pipeline-v04-20261214`, kiểm hash): với mã dạng số, cây có AUC cao hơn LR ở 5/5 fold; với one-hot thì ngược lại. Kết luận RQ1 nêu điều kiện one-hot.
+- RQ2 trả lời ở mức ước lượng điểm. Thêm bảng hậu nghiệm so khoảng percentile với khoảng basic cho hiệu ECE: riêng XGBoost − LR đổi kết luận theo phương pháp.
+- Bỏ phép so R² của Yeh & Lien; thu hẹp research gap; thêm hai công trình chỉ đọc tóm tắt vào các bảng so sánh. Hình và bảng kết quả của bản dài được đặt theo từng mục.
+
+Kiểm: `make_tables.py` không đổi số nào trong các tệp sinh cũ, hai bản build sạch, bảng thay đổi đã xem bằng ảnh.
+
+Đợt bốn cùng ngày: chạy lại chính xác cấu hình đã khóa và vẽ lại hình reliability.
+
+- Chủ sở hữu đồng ý chạy lại, gồm chấm lại test. 60 fit, 120 calibrator, 30 lượt SHAP; mọi giá trị đã lưu được tái tạo với chênh lệch 0. Biên bản ở [results/evidence/main-v06-rerun-20261218](results/evidence/main-v06-rerun-20261218/README.md). Các ghi chú cũ nói mô hình và dự đoán gốc đã mất vẫn đúng với lần chạy gốc; nay có bản tương đương giữ ngoài Git.
+- Các hình reliability tách theo mô hình và có số khách mỗi bin, vẽ từ dữ liệu trùng SHA-256 với bản gốc. Số liệu trong bài không đổi.
+- Còn lại: toàn văn Mofokeng et al. (2026) và các mục TODO của tác giả.
+
+## Ghi nhận 19/12/2026: sửa theo phản biện vòng 3 và kiểm độ nhạy của ECE (issue #45, PR #46)
+
+Phản biện độc lập vòng 3 đề nghị minor revision với ba điểm lớn. Cả ba đã xử lý ở hai bản:
+
+- **Khoảng trống nghiên cứu:** đọc nốt toàn văn Mallireddy, Ballegeer (bản arXiv) và Bussmann. Sửa mô tả Mallireddy: hiệu chuẩn được so trên tập test thường, tách khỏi stress test.
+- **One-hot:** nêu lý do và thời điểm chọn (sau CV, trước khi chấm test), và nói rõ đây là mã hóa cho cây AUC thấp nhất khi CV.
+- **RQ2:** thêm kiểm hậu nghiệm với 8 cách chia bin, slope và intercept ([bằng chứng](results/evidence/ece-sensitivity-20261219/README.md)). Cây có ECE thấp hơn LR ở cả 8 cách; XGBoost chỉ thấp hơn cây ở 3/8 cách; theo slope thì cây xa giá trị lý tưởng nhất. Kết luận đã viết lại theo cả ba điểm.
+
+Các lỗi nhỏ về diễn giải, tài liệu, đánh số bảng hình phụ lục và trình bày cũng đã sửa. Chủ sở hữu cho phép đọc dự đoán đã lưu của lần chạy lại. Không fit, hiệu chuẩn, dự đoán, SHAP hay bootstrap mới; chỉ số chính vẫn là ECE 10 bin đều nhau.
+
+**Còn lại:** các mục TODO của tác giả; đọc toàn văn Mofokeng et al. khi có; gắn tag cho commit `8abc721` và `1fc7077` để không mất khi xóa nhánh; người khác người viết rà soát PR #43 và #46.

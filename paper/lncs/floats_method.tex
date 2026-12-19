@@ -1,0 +1,39 @@
+% Figure 1, Table 3 and Table 4 (condensed) for the LNCS version.
+\input{../figures/framework.tex}
+
+\begin{table}[tbp]
+\caption{Dataset characteristics measured on the original file (full description in Table~\ref{tab:appdata}).}
+\label{tab:data}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Characteristic & Value \\
+\midrule
+Clients (rows); predictors & 30{,}000; 23 \\
+Missing cells & 0 \\
+Default rate (defaults / non-defaults) & 22.12\% (6{,}636 / 23{,}364) \\
+Extra rows repeating another row's predictors (of which also the label) & 56 (35) \\
+Predictor profiles with conflicting labels & 21 \\
+Undocumented codes retained & \feat{PAY} $-2$, $0$; \feat{EDUCATION} 0, 5, 6; \feat{MARRIAGE} 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[tbp]
+\caption{Data preprocessing summary (condensed; full summary in \app{B}, Table~\ref{tab:prep-full}).}
+\label{tab:prep}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Component & Handling & Fit scope \\
+\midrule
+Categorical and \feat{PAY} & \feat{SEX}, \feat{EDUCATION}, \feat{MARRIAGE} and six \feat{PAY} variables one-hot; undocumented levels kept; unseen levels map to zero & Training sample of each stage \\
+Numeric variables & Standardised; no clipping, deletion or imputation & Training sample, unweighted \\
+Sample weights & Uniform (primary) or class-balanced (supplementary), passed to the estimator's fit & Fitting labels only \\
+Imbalance and sampling & Prevalence retained, no SMOTE; stratified bootstrap of the training pool & Pool of 17{,}872 clients \\
+Calibration & Platt and isotonic per base model & Calibration partition only \\
+SHAP units & One-hot columns masked jointly as 23 original features & Fixed sets of 128 background and 512 explained clients \\
+\bottomrule
+\end{tabularx}
+\end{table}
