@@ -615,8 +615,10 @@ Các lỗi nhỏ về diễn giải, tài liệu, đánh số bảng hình phụ
 
 Giảng viên báo hội nghị chỉ nhận tối đa 12 trang, tính cả phụ lục và References. Đã soạn bản riêng `paper/lncs12/`, kèm Appendix 1 (dữ liệu) dạng gọn theo đề cương; `paper/lncs/` (38 trang) và bản dài giữ làm bản đầy đủ. Số liệu, hình và tài liệu tham khảo dùng chung nguồn có kiểm hash; không có thao tác ML hay phân tích mới.
 
-Bản ngắn có 6 bảng (1 ở phụ lục), 3 hình và 18 tài liệu, giữ đủ 28 tiểu mục theo danh sách chủ sở hữu gửi. So với dàn ý, đã bỏ đường ROC/PR, hình độ ổn định (số nằm trong bảng) và bảng tiền xử lý; gộp bảng phân biệt với hiệu chuẩn, và bảng SHAP với độ ổn định. Đã điền tuyên bố không có xung đột lợi ích ở cả ba bản. Sau một lượt phản biện độc lập, đã đưa lại điều kiện one-hot, cảnh báo về ECE của cây, tiêu chí chọn siêu tham số và định nghĩa slope.
+Bản ngắn có 6 bảng (1 ở phụ lục), 3 hình và 19 tài liệu (11 bài từ 2021–2026), giữ đủ 28 tiểu mục theo danh sách chủ sở hữu gửi. So với dàn ý, đã bỏ đường ROC/PR, hình độ ổn định (số nằm trong bảng) và bảng tiền xử lý; gộp bảng phân biệt với hiệu chuẩn, và bảng SHAP với độ ổn định. Đã điền tuyên bố không có xung đột lợi ích ở cả ba bản. Sau một lượt phản biện độc lập, đã đưa lại điều kiện one-hot, cảnh báo về ECE của cây, tiêu chí chọn siêu tham số và định nghĩa slope.
 
 Đối chiếu với `01_De_cuong.docm`: đã bổ sung tác giả thứ sáu (Minh Dan Phan) bị sót và đổi tên bài theo đề cương ở cả ba bản.
+
+Đã kiểm 18 tài liệu tham khảo với bản tải về máy (14 toàn văn, thêm Chen et al. 2024), đọc toàn văn Mofokeng et al., và sửa theo một lượt review mạch bài: nêu đủ các khoảng ECE trong RQ2, viết lại §2.1, §2.3 và §4.6, nêu chi phí AP ở trọng số cân bằng.
 
 **Còn lại:** giảng viên xác nhận các phần đã bỏ so với dàn ý, yêu cầu ẩn danh và hạn nộp; sáu tác giả xác nhận tuyên bố xung đột lợi ích.
