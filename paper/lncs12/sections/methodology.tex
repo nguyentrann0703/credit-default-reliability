@@ -14,7 +14,7 @@ Categorical and repayment-status predictors are one-hot encoded and numeric pred
 Five-fold cross-validation on training clients selected LR with $C=0.1$, a tree of depth 4 with at least 50 observations per leaf, and XGBoost~\cite{chen2016} with depth 3, learning rate 0.05 and 200 trees. The grids were $C$ from 0.01 to 100; tree depth 2--4 and leaf size 20 or 50; and XGBoost depth 2 or 3, learning rate 0.05 or 0.10 and 100 or 200 trees. The rule kept candidates within $10^{-4}$ of the best mean ROC-AUC, then preferred higher AP and lower complexity. Both selected depths are the largest in their grids. Uniform sample weights are primary; class-balanced weights supplement RQ1 and RQ2 and led to the same hyper-parameters.
 
 \subsection{Predictive Performance Evaluation}\label{sec:method-perf}
-Discrimination is measured by ROC-AUC and average precision (AP) on the test clients, averaged over training draws. No decision threshold is selected.
+Discrimination is measured by ROC-AUC and average precision (AP) on the test clients, averaged over training draws.
 
 \subsection{Probability Calibration Assessment}\label{sec:method-cal}
 Calibration is assessed with reliability diagrams, the Brier score and ECE. For $n$ test clients with predicted probability $\hat p_i$ and outcome $y_i\in\{0,1\}$,
