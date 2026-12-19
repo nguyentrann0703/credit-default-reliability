@@ -1,0 +1,21 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Research Background and Motivation}\label{sec:intro-bg}
+Machine learning models for credit default prediction are usually compared by how well they separate defaulting from non-defaulting clients, typically through the area under the ROC curve (ROC-AUC)~\cite{ayari2026}. When a predicted default probability enters pricing or provisioning, however, its value matters as well as the order it induces, and a model can rank clients well with probabilities that are systematically wrong~\cite{niculescu2005icml,silvafilho2023}. Explanations raise a similar concern: SHAP~\cite{lundberg2017} shows which features drive a fitted model, but a ranking that changes when the training data are resampled is a weak basis for discussion.
+
+\subsection{Research Problem and Research Gap}\label{sec:intro-gap}
+We ask whether models with stronger discrimination also provide better probabilities and more stable explanations, or whether these properties can diverge. Section~\ref{sec:rw-gap} shows that the three are rarely examined together. The scope is one public dataset and global explanations.
+
+\subsection{Research Objectives and Research Questions}\label{sec:intro-rq}
+We compare logistic regression (LR), a shallow decision tree (tree) and XGBoost. Three questions structure the study.
+\begin{description}[font=\bfseries,leftmargin=!,labelwidth=1cm,itemsep=1pt,topsep=2pt]
+\item[RQ1] How do Logistic Regression, Shallow Decision Tree, and XGBoost compare in terms of predictive discrimination?
+\item[RQ2] Do models with stronger predictive discrimination also provide better-calibrated probabilities, and how do post-hoc calibration techniques affect probability reliability?
+\item[RQ3] How stable are SHAP-based global feature explanations across repeated training samples, and how does explanation stability differ among the evaluated models?
+\end{description}
+
+\subsection{Research Contributions}\label{sec:intro-contrib}
+First, we compare three model families on all three properties under one protocol, with shared training draws and test resamples, so that differences are paired. Second, we show what post-hoc calibration gained and cost under uniform and class-balanced sample weights. Third, we measure the stability of global SHAP rankings by varying only the training sample and holding the rest of the SHAP setting fixed.
+
+\subsection{Organization of the Paper}\label{sec:intro-org}
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:method} describes the study design, Section~\ref{sec:results} reports and discusses the results, and Section~\ref{sec:conclusion} concludes.

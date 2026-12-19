@@ -185,6 +185,36 @@ def metric_table(d, branch, metrics):
     return '\n'.join(rows)
 
 
+def short_metrics(d):
+    """Discrimination and calibration in one table (12-page version, uniform weights)."""
+    idx = {(r['model'], r['variant'], r['metric']): r for r in d['final-metrics-ci.csv'] if r['branch'] == 'uniform'}
+    rows = []
+    for m in MODELS:
+        for i, v in enumerate(VARIANTS):
+            cells = [NAME[m] if i == 0 else '', VNAME[v]]
+            cells += [f"{f4(idx[m, v, k]['mean'])} ({f4(idx[m, v, k]['sd'])})" for k in METRICS]
+            cells.append(ci(idx[m, v, 'ece']['ci95_low'], idx[m, v, 'ece']['ci95_high']))
+            rows.append(' & '.join(cells) + r' \\')
+        rows.append(r'\addlinespace' if m != MODELS[-1] else '')
+    return '\n'.join(rows)
+
+
+def short_shap(d):
+    """Top five features, then stability, with one column per model (12-page version)."""
+    top = {(r['model'], int(r['rank'])): r for r in d['table7.csv']}
+    stab = {(r['model'], r['measure']): r for r in d['table8.csv']}
+    name = lambda r: r['feature'].replace('_', r'\_')
+    rows = [' & '.join([f'Rank {i}'] + [rf"\texttt{{{name(top[m, i])}}} {f4(top[m, i]['mean'])}" for m in MODELS])
+            + r' \\' for i in range(1, 6)] + [r'\midrule']
+    for k, label in (('spearman', 'Spearman correlation'), ('jaccard_5', 'Top-5 Jaccard'),
+                     ('jaccard_10', 'Top-10 Jaccard'), ('jaccard_positive_10', 'Top-10 Jaccard, positive only')):
+        cells = [f"{f4(stab[m, k]['mean'])} ({f4(stab[m, k]['jackknife_se'])})" for m in MODELS]
+        rows.append(' & '.join([label] + cells) + r' \\')
+    nz = {m: [int(r['n_nonzero']) for r in d['stability-flags.csv'] if r['model'] == m] for m in MODELS}
+    rows.append(' & '.join(['Non-zero features per draw'] + [f'{min(v)}--{max(v)}' for v in nz.values()]) + r' \\')
+    return '\n'.join(rows)
+
+
 def contrast_table(d, scope, pairs):
     idx = {(r['scope'], r['left'], r['right'], r['metric']): r for r in d['contrasts']}
     rows = []
@@ -271,6 +301,8 @@ def main():
                                                     + [cal('uniform')[3]]),
         'encoding-rows.tex': encoding_table(d),
         'binning-rows.tex': binning_table(d),
+        'short-metrics-rows.tex': short_metrics(d),
+        'short-shap-rows.tex': short_shap(d),
     }
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():

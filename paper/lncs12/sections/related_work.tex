@@ -1,0 +1,36 @@
+\section{Related Work}\label{sec:related}
+\subsection{Machine Learning for Credit Default Prediction}\label{sec:rw-ml}
+A recent review documents the breadth of models and metrics in credit scoring~\cite{ayari2026}. The dataset used here was introduced by Yeh and Lien~\cite{yeh2009}, who compared six classifiers and argued that the accuracy of the estimated probability matters more for risk management than the binary classification.
+
+\subsection{Predictive Performance and Probability Calibration}\label{sec:rw-calib}
+Common measures of probability quality are the Brier score, reliability diagrams and the expected calibration error (ECE)~\cite{silvafilho2023}. Post-hoc methods such as Platt scaling~\cite{platt2000} and isotonic regression~\cite{zadrozny2002} are fitted on data not used for training~\cite{niculescu2005icml}. In credit scoring, Bequ\'e et al.~\cite{beque2017} compare six calibration methods for five classifiers on eight datasets. They find that a high AUC does not guarantee good probabilities and that isotonic regression lowers the Brier score less than Platt scaling. On the Taiwan data, Mallireddy et al.~\cite{mallireddy2026} report nearly identical Brier scores for the two methods. Binned ECE is itself a biased estimator~\cite{roelofs2022}, so we treat it as descriptive.
+
+\subsection{Explainable Artificial Intelligence in Credit Scoring}\label{sec:rw-xai}
+SHAP assigns each feature an additive contribution to a prediction~\cite{lundberg2017}. It is local when it concerns one client and global when aggregated over clients. Its properties hold for a given model and do not make a ranking stable under retraining.
+
+\subsection{Global Explanation Stability}\label{sec:rw-stab}
+Credit-scoring studies of explanation stability vary different sources of change. Chen et al.~\cite{chen2024} resample training sets at default rates from 1\% to 50\% and find that local LIME and SHAP rankings become less stable as class imbalance grows; Ballegeer et al.~\cite{ballegeer2025} follow a similar design for cost-sensitive classifiers. Mallireddy et al.~\cite{mallireddy2026} recompute SHAP values under a stress scenario without retraining. Lin and Wang~\cite{lin2025} are closest to us: they train 100 XGBoost models on the Taiwan data with different random seeds. Their global SHAP rankings agree well over all 79 encoded features (Kendall's $W=0.98$) but poorly for the six least stable ones (0.34). The abstract of Mofokeng et al.~\cite{mofokeng2026}, all we could read, also covers SHAP stability but not calibration.
+
+\begin{table}[tbp]
+\caption{Closest credit-scoring studies; the last column gives the scope of the explanations and what was varied. $^{*}$: read as abstract only.}
+\label{tab:related}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.6cm}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Data & Calibration & Explanation stability \\
+\midrule
+Bequ\'e et al.~\cite{beque2017} & Eight credit datasets & Six methods & None \\
+Chen et al.~\cite{chen2024} & Mortgages; two public sets & None & Local; default rates \\
+Ballegeer et al.~\cite{ballegeer2025} & Four public datasets & Not applied & Local; default rates \\
+Lin and Wang~\cite{lin2025} & Taiwan & None & Global; random seeds \\
+Mallireddy et al.~\cite{mallireddy2026} & Taiwan & Platt, isotonic & Stress scenario \\
+Mofokeng et al.~\cite{mofokeng2026}$^{*}$ & Three credit datasets & Not mentioned & Repeated runs, inputs \\
+\midrule
+This study & Taiwan & Platt, isotonic & Global; training samples \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Research Gap and Comparative Analysis}\label{sec:rw-gap}
+Resampling the training data is not new in itself, and neither is post-hoc calibration (Table~\ref{tab:related}). Among the studies above whose full text we consulted, we found none that combines post-hoc calibration with the stability of global SHAP rankings for a linear model, a single tree and a boosted model fitted to the same resampled training sets.
